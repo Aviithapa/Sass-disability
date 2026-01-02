@@ -1,0 +1,33 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+
+Route::prefix('dashboard')
+    ->name('dashboard')
+    ->group(function () {
+        Route::get('/', App\Livewire\Dashboard\Dashboard::class);
+        Route::prefix('disability')
+            ->name('.disability.')
+            ->group(function () {
+                Route::get('/group', App\Livewire\Disability\Group::class)->name('group');
+                Route::get('/type', App\Livewire\Disability\Type::class)->name('type');
+                Route::prefix('applicant')
+                    ->name('applicant.')
+                    ->group(function () {
+                        Route::get('/', App\Livewire\Disability\Applicant\Index::class)->name('index');
+                    });
+            });
+
+        Route::get('/provinces', App\Livewire\Admin\Province::class)->name('.province');
+        Route::get('/districts', App\Livewire\Admin\Districts::class)->name('.district');
+        Route::get('/municipalities', App\Livewire\Admin\Municipalities::class)->name('.municipality');
+        Route::get('/wards', App\Livewire\Admin\Wards::class)->name('.ward');
+
+        Route::prefix('customers')
+            ->name('.customers.')
+            ->group(function () {
+                Route::get('/', App\Livewire\Customers\Customer::class)->name('index');
+                Route::get('/create', App\Livewire\Customers\CustomerForm::class)->name('create');
+
+            });
+    });
