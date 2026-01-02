@@ -27,9 +27,60 @@ class DatabaseSeeder extends Seeder
                 'add_users',
                 'edit_users',
                 'delete_users',
-                'view_profile',
+                'show_users',
                 'suspend_users',
             ],
+            'customers' => [
+                'view_customers',
+                'add_customers',
+                'edit_customers',
+                'delete_customers',
+                'suspend_customers',
+            ],
+            'applicants' => [
+                'view_disable_applicants',
+                'add_disable_applicants',
+                'edit_disable_applicants',
+                'delete_disable_applicants',
+                'print_disable_applicants',
+                'approve_disable_applicants',
+            ],
+            'type' => [
+                'view_disable_type',
+                'add_disable_type',
+                'edit_disable_type',
+                'delete_disable_type',
+            ],
+            'group' => [
+                'view_disable_group',
+                'add_disable_group',
+                'edit_disable_group',
+                'delete_disable_group',
+            ],
+            'provinces' => [
+                'view_provinces',
+                'add_provinces',
+                'edit_provinces',
+                'delete_provinces',
+            ],
+            'districts' => [
+                'view_districts',
+                'add_districts',
+                'edit_districts',
+                'delete_districts',
+            ],
+            'municipalities' => [
+                'view_municipalities',
+                'add_municipalities',
+                'edit_municipalities',
+                'delete_municipalities',
+            ],
+            'wards' => [
+                'view_wards',
+                'add_wards',
+                'edit_wards',
+                'delete_wards',
+            ]
         ];
 
         $permissions = Arr::collapse($permissions);
