@@ -84,7 +84,7 @@ return [
             'route' => 'dashboard.customers.index',
         ],
 
-        ['header' => 'disability.identity_details', 'can' => 'view_disability_applicants'],
+        ['header' => 'disability.identity_details', 'can' => 'view_disable_applicants'],
 
         [
             'text' => 'disability.details',

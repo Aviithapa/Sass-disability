@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\AuthPermission;
 use App\Http\Middleware\RedirectIfAuthenticatedUser;
 use App\Http\Middleware\SetLocale;
 use Illuminate\Foundation\Application;
@@ -13,12 +14,13 @@ return Application::configure(basePath: dirname(__DIR__))
         commands: __DIR__ . '/../routes/console.php',
         health: '/up',
         then: function () {
-            Route::middleware(['web', 'auth', 'auth.session'])->group([base_path('routes/backend.php')]);
+            Route::middleware(['web', 'auth', 'auth.session', 'auto.permission'])->group([base_path('routes/backend.php')]);
         },
     )
 
     ->withMiddleware(function (Middleware $middleware): void {
-        $middleware->alias(['redirect.authenticated' => RedirectIfAuthenticatedUser::class]);
+        $middleware->alias(['redirect.authenticated' => RedirectIfAuthenticatedUser::class, 'auto.permission' => AuthPermission::class]);
+
         $middleware->appendToGroup('web', SetLocale::class);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
