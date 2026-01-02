@@ -6,6 +6,7 @@ use App\Models\Applicant;
 use Livewire\Attributes\Computed;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Title;
+use Livewire\Attributes\Url;
 use Livewire\Component;
 use Livewire\WithPagination;
 
@@ -36,7 +37,11 @@ class ApplicantIndex extends Component
     public function applicants()
     {
         return Applicant::where(function ($q) {
-            $q->where('full_name_np', 'like', "%{$this->search}%");
+            $q->where('full_name_np', 'like', "%{$this->search}%")
+                ->orWhere('full_name_en', 'like', "%{$this->search}%")
+                ->orWhere('citizenship_number', 'like', "%{$this->search}%")
+                ->orWhere('blood_group', 'like', "%{$this->search}%")
+                ->orWhere('status', 'like', "%{$this->search}%");
         })
             ->latest()
             ->paginate($this->perPage);

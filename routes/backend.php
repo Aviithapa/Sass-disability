@@ -16,6 +16,7 @@ Route::prefix('dashboard')
                     ->group(function () {
                         Route::get('/', App\Livewire\Disability\Applicants\ApplicantIndex::class)->name('index');
                         Route::get('/create', App\Livewire\Disability\Applicants\ApplicantForm::class)->name('create');
+                        Route::get('/{applicant}/show', App\Livewire\Disability\Applicants\ApplicantShow::class)->name('show');
 
                     });
             });
