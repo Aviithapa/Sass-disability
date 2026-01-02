@@ -28,6 +28,7 @@ Route::prefix('dashboard')
             ->group(function () {
                 Route::get('/', App\Livewire\Customers\Customer::class)->name('index');
                 Route::get('/create', App\Livewire\Customers\CustomerForm::class)->name('create');
+                Route::get('/{customer}/show', App\Livewire\Customers\CustomerShow::class)->name('show');
 
             });
     });

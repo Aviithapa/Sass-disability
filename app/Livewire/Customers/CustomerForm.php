@@ -38,12 +38,12 @@ class CustomerForm extends Component
     {
         return [
             'name' => ['required', 'string', 'max:255'],
-            'email' => ['nullable', 'email', Rule::unique('customers', 'email')->ignore($this->editingId)],
-            'phone' => ['nullable', 'string', 'max:20'],
+            'email' => ['required', 'email', Rule::unique('customers', 'email')->ignore($this->editingId)],
+            'phone' => ['required', 'string', 'max:20'],
             'website' => ['nullable', 'url'],
-            'address' => ['nullable', 'string'],
+            'address' => ['required', 'string'],
 
-            'municipality_id' => ['nullable', 'exists:municipalities,id'],
+            'municipality_id' => ['required', 'exists:municipalities,id'],
 
             'status' => ['required', Rule::in(array_column(CustomerStatus::cases(), 'value'))],
         ];
@@ -67,14 +67,15 @@ class CustomerForm extends Component
 
         if ($this->editingId) {
             Customer::findOrFail($this->editingId)->update($data);
-            session()->flash('message', __('customer.edit_customer') . ' ' . __('updated'));
+            $this->dispatch('alert', status: 'success', message: 'Customer has been created successfully.');
         } else {
             Customer::create($data);
-            session()->flash('message', __('customer.add_customer') . ' ' . __('successfully'));
+            $this->dispatch('alert', status: 'success', message: 'Customer has been updated successfully.');
         }
 
         $this->resetInput();
-        $this->emit('customerSaved'); // optional event
+
+        return redirect()->route('dashboard.customers.index');
     }
 
     public function edit(Customer $customer)

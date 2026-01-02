@@ -55,7 +55,7 @@
                                                         <th>{{ __('email') }}</th>
                                                         <th>{{ __('phone') }}</th>
                                                         <th>{{ __('status') }}</th>
-
+                                                        <th>{{ __('actions') }}</th>
                                                     </tr>
                                                 </thead>
                                                 <tbody>
@@ -71,13 +71,38 @@
 
                                                             <td>{{ $customer->name }}
                                                             </td>
-                                                            <td>{{ app()->getLocale() === 'en' ? $customer->municipality->name_en : $customer->municipality->name_np }}
+                                                            <td>{{ app()->getLocale() === 'en' ? $customer->municipality?->name_en : $customer->municipality?->name_np }}
                                                             </td>
                                                             <td>{{ $customer->email }}
                                                             </td>
                                                             <td>{{ $customer->phone }}
                                                             </td>
                                                             <td>{{ $customer->status }}
+                                                            </td>
+                                                            <td class="flex gap-2">
+                                                                <div wire:ignore>
+                                                                    <a href="{{ route('dashboard.customers.show', $customer) }}"
+                                                                        class="btn-icon font-success">
+                                                                        <i data-feather="eye"></i>
+                                                                    </a>
+                                                                </div>
+
+                                                                <!-- Edit -->
+                                                                <div wire:ignore>
+                                                                    <a wire:click="edit({{ $customer->id }})"
+                                                                        class="btn-icon font-info">
+                                                                        <i data-feather="edit"></i>
+                                                                    </a>
+                                                                </div>
+
+                                                                <!-- Delete -->
+                                                                <div wire:ignore>
+                                                                    <button
+                                                                        wire:click="confirmDelete({{ $customer->id }})"
+                                                                        class="btn-icon font-danger">
+                                                                        <i data-feather="trash-2"></i>
+                                                                    </button>
+                                                                </div>
                                                             </td>
 
 

@@ -1,17 +1,3 @@
-@script
-<script>
-    $(document).ready(function() {
-        $('.select2').select2({
-            theme: 'classic', // or 'bootstrap-5' if you use Bootstrap
-            width: '100%',
-            allowClear: true,
-            placeholder: $(this).data('placeholder')
-        });
-    });
-</script>
-@script
-
-
 <div class="container">
     <div class="grid grid-cols-12 card-gap">
 
@@ -21,7 +7,7 @@
                     <h5>Customer Registration Form</h5>
                     <p class="f-m-light mt-1">Please register new customer.</p>
                 </div>
-                <div class="card-body custom-input">
+                <div class="card-body">
 
                     @if (session()->has('message'))
                         <div class="alert alert-success">{{ session('message') }}</div>
@@ -34,7 +20,7 @@
                             <label>Name <span class="txt-danger">*</span></label>
                             <input type="text" wire:model.defer="name" class="form-control">
                             @error('name')
-                                <span class="text-danger">{{ $message }}</span>
+                                <span class="font-danger">{{ $message }}</span>
                             @enderror
                         </div>
 
@@ -43,7 +29,7 @@
                             <label>Email</label>
                             <input type="email" wire:model.defer="email" class="form-control">
                             @error('email')
-                                <span class="text-danger">{{ $message }}</span>
+                                <span class="font-danger">{{ $message }}</span>
                             @enderror
                         </div>
 
@@ -52,7 +38,7 @@
                             <label>Phone</label>
                             <input type="text" wire:model.defer="phone" class="form-control">
                             @error('phone')
-                                <span class="text-danger">{{ $message }}</span>
+                                <span class="font-danger">{{ $message }}</span>
                             @enderror
                         </div>
 
@@ -61,7 +47,7 @@
                             <label>Website</label>
                             <input type="text" wire:model.defer="website" class="form-control">
                             @error('website')
-                                <span class="text-danger">{{ $message }}</span>
+                                <span class="font-danger">{{ $message }}</span>
                             @enderror
                         </div>
 
@@ -86,7 +72,7 @@
                                 @endforeach
                             </select>
                             @error('municipality_id')
-                                <span class="text-danger">{{ $message }}</span>
+                                <span class="font-danger">{{ $message }}</span>
                             @enderror
                         </div>
 
