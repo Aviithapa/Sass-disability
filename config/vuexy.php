@@ -138,9 +138,16 @@ return [
             'route' => 'dashboard.ward',
         ],
         [
+            'text'   => 'users',
+            'icon'   => 'user',
+            'can'    => 'view_users',
+            'active' => ['dashboard.users.*'],
+            'route'  => 'dashboard.users.index',
+        ],
+        [
             'text'   => 'roles',
-            'icon'   => 'user-check', // Feather icon name for roles
-            'can'    => 'view_roles', // permission to view this menu
+            'icon'   => 'user-check',
+            'can'    => 'view_roles',
             'active' => ['dashboard.role'],
             'route'  => 'dashboard.role',
         ],

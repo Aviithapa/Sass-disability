@@ -23,13 +23,22 @@ Route::prefix('dashboard')
         Route::get('/municipalities', App\Livewire\Admin\Municipalities::class)->name('.municipality');
         Route::get('/wards', App\Livewire\Admin\Wards::class)->name('.ward');
         Route::get('/roles', App\Livewire\Roles\Role::class)->name('.role');
-        
+
         Route::prefix('customers')
             ->name('.customers.')
             ->group(function () {
                 Route::get('/', App\Livewire\Customers\Customer::class)->name('index');
                 Route::get('/create', App\Livewire\Customers\CustomerForm::class)->name('create');
                 Route::get('/{customer}/show', App\Livewire\Customers\CustomerShow::class)->name('show');
+
+            });
+
+        Route::prefix('users')
+            ->name('.users.')
+            ->group(function () {
+                Route::get('/', App\Livewire\Users\User::class)->name('index');
+                Route::get('/create', App\Livewire\Users\UserForm::class)->name('create');
+                Route::get('/{user}/show', App\Livewire\Users\UserShow::class)->name('show');
 
             });
 

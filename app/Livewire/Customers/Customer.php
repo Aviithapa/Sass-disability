@@ -13,7 +13,7 @@ use Livewire\WithPagination;
 #[Layout('livewire.layouts.app')]
 class Customer extends Component
 {
-     use WithPagination;
+    use WithPagination;
 
     #[Url]
     public $search = '';

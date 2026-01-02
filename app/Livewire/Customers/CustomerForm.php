@@ -78,20 +78,6 @@ class CustomerForm extends Component
         return redirect()->route('dashboard.customers.index');
     }
 
-    public function edit(Customer $customer)
-    {
-        $this->editingId = $customer->id;
-        $this->name = $customer->name;
-        $this->email = $customer->email;
-        $this->phone = $customer->phone;
-        $this->website = $customer->website;
-        $this->address = $customer->address;
-        $this->province_id = $customer->province_id;
-        $this->updatedProvinceId();
-        $this->district_id = $customer->district_id;
-        $this->updatedDistrictId();
-        $this->municipality_id = $customer->municipality_id;
-    }
 
     public function resetInput()
     {
