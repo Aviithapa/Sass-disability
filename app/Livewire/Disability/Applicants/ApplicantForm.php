@@ -39,6 +39,10 @@ class ApplicantForm extends Component
     {
         $this->editingId = $editingId;
         $this->provinces = Province::all();
+        $this->districts = District::all();
+        $this->municipalities = Municipality::all();
+        $this->wards = Ward::all();
+
         $this->guardians[] = ['name' => '', 'relation' => '', 'phone' => ''];
         $this->trainings[] = ['name' => '', 'year' => ''];
 
@@ -166,7 +170,7 @@ class ApplicantForm extends Component
         if ($this->video) $applicant->addMedia($this->video)->toMediaCollection('video');
 
         session()->flash('message', 'Applicant saved successfully.');
-        return redirect()->route('dashboard.applicants.index');
+        return redirect()->route('dashboard.disability.applicants.index');
     }
 
     protected function getApplicantData()

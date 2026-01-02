@@ -121,7 +121,7 @@
                             <select wire:model.defer="permanentProvinceId" class="form-control">
                                 <option value="">Select Province</option>
                                 @foreach ($provinces as $province)
-                                    <option value="{{ $province->id }}">{{ $province->name }}
+                                    <option value="{{ $province->id }}">{{ $province->name_en }}
                                     </option>
                                 @endforeach
                             </select>
@@ -134,10 +134,10 @@
                             <label>District</label>
                             <select wire:model.defer="permanentDistrictId" class="form-control">
                                 <option value="">Select District</option>
-                                {{-- @foreach ($this->districts as $district)
-                                                        <option value="{{ $district->id }}">{{ $district->name }}
-                                                        </option>
-                                                    @endforeach --}}
+                                @foreach ($this->districts as $district)
+                                    <option value="{{ $district->id }}">{{ $district->name_en }}
+                                    </option>
+                                @endforeach
                             </select>
                             @error('permanentDistrictId')
                                 <small class="font-danger">{{ $message }}</small>

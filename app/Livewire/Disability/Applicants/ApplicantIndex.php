@@ -2,13 +2,46 @@
 
 namespace App\Livewire\Disability\Applicants;
 
+use App\Models\Applicant;
+use Livewire\Attributes\Computed;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Title;
 use Livewire\Component;
+use Livewire\WithPagination;
 
 #[Layout('livewire.layouts.app')]
 class ApplicantIndex extends Component
 {
+    use WithPagination;
+
+    #[Url]
+    public $search = '';
+
+    #[Url]
+    public $perPage = 10;
+
+    protected $queryString = ['search', 'perPage'];
+
+    public function updatingSearch()
+    {
+        $this->resetPage();
+    }
+
+    public function updatingPerPage()
+    {
+        $this->resetPage();
+    }
+
+    #[Computed]
+    public function applicants()
+    {
+        return Applicant::where(function ($q) {
+            $q->where('full_name_np', 'like', "%{$this->search}%");
+        })
+            ->latest()
+            ->paginate($this->perPage);
+    }
+
     #[Title('disability.group')]
     public function render()
     {
