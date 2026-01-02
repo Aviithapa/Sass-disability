@@ -137,5 +137,12 @@ return [
             'active' => ['dashboard.ward'],
             'route' => 'dashboard.ward',
         ],
+        [
+            'text'   => 'roles',
+            'icon'   => 'user-check', // Feather icon name for roles
+            'can'    => 'view_roles', // permission to view this menu
+            'active' => ['dashboard.role'],
+            'route'  => 'dashboard.role',
+        ],
     ],
 ];
