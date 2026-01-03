@@ -9,6 +9,8 @@ use Livewire\Component;
 #[Layout('livewire.layouts.app')]
 class Dashboard extends Component
 {
+
+
     #[Title('dashboard')]
     public function render()
     {

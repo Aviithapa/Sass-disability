@@ -514,7 +514,7 @@
                         <span>
                             परिचय पत्रको प्रकार :
                             <strong class="text-base">
-                                {{ $applicant->disabilityType->name_nepali }}
+                                {{ $applicant->disabilityType?->name_nepali }}
                             </strong>
                         </span>
                     </div>
@@ -548,11 +548,11 @@
                     <div class="flex justify-between">
                         <span>
                             प्रकृतिको आधारमा :
-                            <strong>{{ $applicant->incapacitatedBaseDisabilityType->name_nepali }}</strong>
+                            <strong>{{ $applicant->incapacitatedBaseDisabilityType?->name_nepali }}</strong>
                         </span>
                         <span>
                             गम्भीरता :
-                            <strong>{{ $applicant->incapacitatedBaseDisabilityType->severity_name_nepali }}</strong>
+                            <strong>{{ $applicant->incapacitatedBaseDisabilityType?->severity_name_nepali }}</strong>
                         </span>
                     </div>
 
@@ -646,7 +646,7 @@
                         <span>
                             परिचय पत्रको प्रकार :
                             <strong class="text-base">
-                                {{ $applicant->disabilityType->name_nepali }}
+                                {{ $applicant->disabilityType?->name_nepali }}
                             </strong>
                         </span>
                     </div>
@@ -680,11 +680,11 @@
                     <div class="flex justify-between">
                         <span>
                             प्रकृतिको आधारमा :
-                            <strong>{{ $applicant->incapacitatedBaseDisabilityType->name_nepali }}</strong>
+                            <strong>{{ $applicant->incapacitatedBaseDisabilityType?->name_nepali }}</strong>
                         </span>
                         <span>
                             गम्भीरता :
-                            <strong>{{ $applicant->incapacitatedBaseDisabilityType->severity_name_nepali }}</strong>
+                            <strong>{{ $applicant->incapacitatedBaseDisabilityType?->severity_name_nepali }}</strong>
                         </span>
                     </div>
 
