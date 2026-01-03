@@ -1,9 +1,13 @@
 <div class="sidebar-wrapper" data-sidebar-layout="stroke-svg">
     <div>
         <div class="logo-wrapper">
-            <a href="index.html"><img class="max-w-full h-[50px] for-light" src="../assets/images/logo/logo.png"
-                    alt="" style="height: 50px;" /><img class="max-w-full h-auto for-dark"
-                    src="../assets/images/logo/logo_dark.png" alt="" /></a>
+            <a href="dashboard">
+                {{-- <img class="max-w-full h-[50px] for-light" src="#" alt=""
+                    style="height: 50px;" /><img class="max-w-full h-auto for-dark"
+                    src="../assets/images/logo/logo_dark.png" alt="" /> --}}
+                Disability Management System <br />
+                <span>{{ auth()->user()->customer?->name }}</span>
+            </a>
             <div class="back-btn"><i class="fa-solid fa-angle-left"></i></div>
             <div class="toggle-sidebar">
                 <i class="status_toggle middle sidebar-toggle" data-feather="grid">
@@ -11,8 +15,7 @@
             </div>
         </div>
         <div class="logo-icon-wrapper">
-            <a href="dashboard"><img class="max-w-full h-auto" src="../assets/images/logo/logo-icon.png"
-                    alt="" /></a>
+            <a href="dashboard"><img class="max-w-full h-auto" src" alt="" /></a>
         </div>
         <nav class="sidebar-main">
             <div class="left-arrow" id="left-arrow">
@@ -21,8 +24,6 @@
             <div id="sidebar-menu">
                 <ul class="sidebar-links" id="simple-bar">
                     <li class="back-btn">
-                        <a href="index.html"><img class="max-w-full h-auto" src="../assets/images/logo/logo-icon.png"
-                                alt="" /></a>
                         <div class="mobile-back text-end">
                             <span>Back</span><i class="fa-solid fa-angle-right ps-2" aria-hidden="true"></i>
                         </div>
