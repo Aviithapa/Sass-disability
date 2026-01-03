@@ -100,7 +100,8 @@ class CustomerForm extends Component
             ];
 
             if ($this->editingId) {
-                $customer = Customer::findOrFail($this->editingId)->update($data);
+                $customer = Customer::findOrFail($this->editingId);
+                $customer->update($data);
             } else {
                 $customer = Customer::create($data);
                 $user = User::where('email', $this->email)->first();
@@ -119,6 +120,7 @@ class CustomerForm extends Component
                     $user->assignRole('admin');
                 }
             }
+
 
             if ($this->logo) {
                 $customer->clearMediaCollection('logo');

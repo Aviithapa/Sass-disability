@@ -52,11 +52,25 @@
                         </div>
 
                         <!-- Address -->
-                        <div class="col-span-12 sm:col-span-12">
+                        <div class="col-span-6 sm:col-span-12">
                             <label>Address</label>
                             <input type="text" wire:model.defer="address" class="form-control">
                             @error('address')
                                 <span class="text-danger">{{ $message }}</span>
+                            @enderror
+                        </div>
+
+                        <div class="col-span-6 sm:col-span-12">
+                            <label>Status</label>
+                            <select wire:model.defer="status" class="form-control">
+                                <option value="">Select Status</option>
+                                <option value="active">Active</option>
+                                <option value="inactive">In-Active</option>
+                                <option value="suspended">Suspended</option>
+                                <option value="quoted">Quoted</option>
+                            </select>
+                            @error('status')
+                                <span class="font-danger">{{ $message }}</span>
                             @enderror
                         </div>
 

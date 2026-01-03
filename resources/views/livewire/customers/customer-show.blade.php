@@ -82,7 +82,7 @@
                                                 <div class="product-icons"><i class="fa-solid fa-timeline"></i></div>
                                             </div>
                                             <div class="product-tab-content">
-                                                <h6>Recent Activity</h6>
+                                                <h6>Users</h6>
                                             </div>
                                         </a></li>
                                     <li class="nav-item"><a class="tab-link" data-tabfilter="2">
@@ -99,7 +99,7 @@
                                                 <div class="product-icons"><i class="fa-regular fa-bell"></i></div>
                                             </div>
                                             <div class="product-tab-content">
-                                                <h6>Users</h6>
+                                                <h6>Recent Activity</h6>
                                             </div>
                                         </a></li>
                                     <li class="nav-item"><a class="tab-link" data-tabfilter="4">
@@ -119,155 +119,55 @@
                             <div class="col-span-12">
                                 <div class="tab-content">
                                     <div class="tab-pan fade active show" data-tabcontent="1">
-                                        <div class="notification">
-                                            <div class="card">
-                                                <div class="card-header">
-                                                    <h5>Recent Activity</h5>
-                                                </div>
-                                                <div class="card-body dark-timeline">
-                                                    <ul>
-                                                        <li class="flex">
-                                                            <div class="activity-dot-primary"></div>
-                                                            <div class="w-full ms-3">
-                                                                <p class="flex justify-between mb-2"><span
-                                                                        class="date-content light-background">12th Feb,
-                                                                        2025 </span><span>Today</span></p>
-                                                                <h6>Freelance Project Discussion<span
-                                                                        class="dot-notification"></span></h6><span
-                                                                    class="c-o-light">worked hard with the client to
-                                                                    make sure the design reflects their objectives and
-                                                                    brand identity.</span><span
-                                                                    class="c-o-light">Optimised the website for quicker
-                                                                    loads by implementing a responsive layout.</span>
-                                                            </div>
-                                                        </li>
-                                                        <li class="flex">
-                                                            <div class="activity-dot-warning"></div>
-                                                            <div class="w-full ms-3">
-                                                                <p class="flex justify-between mb-2"><span
-                                                                        class="date-content light-background">12th Feb,
-                                                                        2025 </span><span>02:00 PM</span></p>
-                                                                <h6>Brand Collaboration<span
-                                                                        class="dot-notification"></span></h6><span
-                                                                    class="c-o-light">improved the user experience by
-                                                                    using a sleek, contemporary style that matches the
-                                                                    brand's urban, smart look.</span><span
-                                                                    class="c-o-light">Multimedia components, including
-                                                                    infographic and films, were used to improve user
-                                                                    interaction and communicate the campaign's
-                                                                    impact.</span>
-                                                                <div class="recent-images">
-                                                                    <ul>
-                                                                        <li>
-                                                                            <div class="recent-img-wrap"><img
-                                                                                    src="../assets/images/dashboard-2/order/sub-product/4.png"
-                                                                                    alt="chair"></div>
-                                                                        </li>
-                                                                        <li>
-                                                                            <div class="recent-img-wrap"><img
-                                                                                    src="../assets/images/dashboard-2/order/sub-product/8.png"
-                                                                                    alt="neckless"></div>
-                                                                        </li>
-                                                                        <li>
-                                                                            <div class="recent-img-wrap"><img
-                                                                                    src="../assets/images/dashboard-2/order/sub-product/11.png"
-                                                                                    alt="slipper"></div>
-                                                                        </li>
-                                                                        <li>
-                                                                            <div class="recent-img-wrap"><img
-                                                                                    src="../assets/images/dashboard-2/order/sub-product/7.png"
-                                                                                    alt="earings"></div>
-                                                                        </li>
-                                                                        <li>
-                                                                            <div class="recent-img-wrap"><img
-                                                                                    src="../assets/images/dashboard-2/order/sub-product/3.png"
-                                                                                    alt="men t-shirt"></div>
-                                                                        </li>
-                                                                        <li>
-                                                                            <div class="recent-img-wrap"><img
-                                                                                    src="../assets/images/dashboard-2/order/sub-product/9.png"
-                                                                                    alt="men shorts"></div>
-                                                                        </li>
-                                                                    </ul>
-                                                                </div>
-                                                            </div>
-                                                        </li>
-                                                        <li class="flex">
-                                                            <div class="activity-dot-primary"></div>
-                                                            <div class="w-full ms-3">
-                                                                <p class="flex justify-between mb-2"><span
-                                                                        class="date-content light-background">08th Feb,
-                                                                        2025 </span><span>5 days ago</span></p>
-                                                                <h6>Review of Project and Milestones<span
-                                                                        class="dot-notification"></span></h6><span
-                                                                    class="c-o-light">Having the objective of
-                                                                    developing an aesthetically attractive and intuitive
-                                                                    e-commerce platform for "Multikart and
-                                                                    Fastkart."</span><span class="c-o-light">This
-                                                                    entails being aware of the target market, the
-                                                                    brand's goal, and the particular features that the
-                                                                    website must have.</span>
-                                                            </div>
-                                                        </li>
-                                                        <li class="flex">
-                                                            <div class="activity-dot-warning"></div>
-                                                            <div class="w-full ms-3">
-                                                                <p class="flex justify-between mb-2"><span
-                                                                        class="date-content light-background">05th Feb,
-                                                                        2025 </span><span>8 days ago</span></p>
-                                                                <h6>Wireframing Designs<span
-                                                                        class="dot-notification"></span></h6><span
-                                                                    class="c-o-light mb-1">Any type of group project
-                                                                    could have a central idea. Transfer information
-                                                                    using the theme so that members of your team can
-                                                                    comprehend it.</span>
-                                                                <div class="project-teammate">
-                                                                    <ul class="common-f-start">
-                                                                        <li data-bs-toggle="tooltip"
-                                                                            data-bs-placement="top"
-                                                                            data-tooltip="Sarah Wilson"
-                                                                            style="position: relative;"><img
-                                                                                class="common-circle"
-                                                                                src="../assets/images/dashboard-11/user/11.jpg"
-                                                                                alt="user"></li>
-                                                                        <li data-bs-toggle="tooltip"
-                                                                            data-bs-placement="top"
-                                                                            data-tooltip="Richard Taylor"
-                                                                            style="position: relative;"><img
-                                                                                class="common-circle"
-                                                                                src="../assets/images/dashboard-11/user/9.jpg"
-                                                                                alt="user"></li>
-                                                                        <li data-bs-toggle="tooltip"
-                                                                            data-bs-placement="top"
-                                                                            data-tooltip="Manuel Gilmore"
-                                                                            style="position: relative;">
-                                                                            <div
-                                                                                class="common-circle bg-lighter-secondary">
-                                                                                M</div>
-                                                                        </li>
-                                                                        <li data-bs-toggle="tooltip"
-                                                                            data-bs-placement="top"
-                                                                            data-tooltip="Jessica Anderson"
-                                                                            style="position: relative;"><img
-                                                                                class="common-circle"
-                                                                                src="../assets/images/dashboard-11/user/3.jpg"
-                                                                                alt="user"></li>
-                                                                        <li data-bs-toggle="tooltip"
-                                                                            data-bs-placement="top"
-                                                                            data-tooltip="9+ More"
-                                                                            style="position: relative;">
-                                                                            <div
-                                                                                class="common-circle bg-lighter-primary">
-                                                                                9+</div>
-                                                                        </li>
-                                                                    </ul>
-                                                                </div>
-                                                            </div>
-                                                        </li>
-                                                    </ul>
+                                        <div class="card">
+                                            <div class="card-header">
+                                                <h5>Users</h5>
+                                            </div>
+                                            <div class="card-body">
+                                                <div class="user-notifications">
+                                                    <div class="card heading-space">
+
+                                                        <table class="table dataTable"
+                                                            aria-describedby="main-task-table_info">
+
+                                                            <thead>
+                                                                <tr role="row">
+                                                                    <th>{{ __('name') }}</th>
+                                                                    <th>{{ __('email') }}</th>
+                                                                    <th>{{ __('phone') }}</th>
+                                                                    <th>{{ __('status') }}</th>
+                                                                    <th>{{ __('role') }}</th>
+
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody>
+                                                                @foreach ($this->customer->users as $index => $customer)
+                                                                    <tr>
+                                                                        <td>{{ $customer->name }}
+                                                                        </td>
+                                                                        <td>{{ $customer->email }}
+                                                                        </td>
+                                                                        <td>{{ $customer->phone }}
+                                                                        </td>
+                                                                        <td>{{ $customer->status }}
+                                                                        </td>
+                                                                        <td>{{ $customer->getRoleNames()->first() }}
+                                                                        </td>
+
+
+
+
+                                                                    </tr>
+                                                                @endforeach
+
+                                                            </tbody>
+                                                            <tfoot></tfoot>
+                                                        </table>
+                                                    </div>
                                                 </div>
                                             </div>
                                         </div>
+
                                     </div>
                                     <div class="tab-pan fade" data-tabcontent="2">
                                         <div class="card">
@@ -612,80 +512,152 @@
                                         </div>
                                     </div>
                                     <div class="tab-pan fade" data-tabcontent="3">
-                                        <div class="card">
-                                            <div class="card-header">
-                                                <h5>Users</h5>
-                                            </div>
-                                            <div class="card-body">
-                                                <div class="user-notifications">
-                                                    <div class="card heading-space">
-
-                                                        <table class="table dataTable"
-                                                            aria-describedby="main-task-table_info">
-
-                                                            <thead>
-                                                                <tr role="row">
-                                                                    <th>#</th>
-                                                                    <th>{{ __('name') }}</th>
-                                                                    <th>{{ __('email') }}</th>
-                                                                    <th>{{ __('phone') }}</th>
-                                                                    <th>{{ __('status') }}</th>
-                                                                    <th>{{ __('actions') }}</th>
-                                                                </tr>
-                                                            </thead>
-                                                            <tbody>
-                                                                @foreach ($this->customer->users as $index => $customer)
-                                                                    <tr>
-                                                                        <td>
-
-
-
-                                                                        </td>
-
-                                                                        <td>{{ $customer->name }}
-                                                                        </td>
-                                                                        <td>{{ $customer->email }}
-                                                                        </td>
-                                                                        <td>{{ $customer->phone }}
-                                                                        </td>
-                                                                        <td>{{ $customer->status }}
-                                                                        </td>
-                                                                        <td class="flex gap-2">
-                                                                            <div wire:ignore>
-                                                                                <a href="{{ route('dashboard.users.show', $customer) }}"
-                                                                                    class="btn-icon font-success">
-                                                                                    <i data-feather="eye"></i>
-                                                                                </a>
-                                                                            </div>
-
-                                                                            <!-- Edit -->
-                                                                            <div wire:ignore>
-                                                                                <a wire:click="edit({{ $customer->id }})"
-                                                                                    class="btn-icon font-info">
-                                                                                    <i data-feather="edit"></i>
-                                                                                </a>
-                                                                            </div>
-
-                                                                            <!-- Delete -->
-                                                                            <div wire:ignore>
-                                                                                <button
-                                                                                    wire:click="confirmDelete({{ $customer->id }})"
-                                                                                    class="btn-icon font-danger">
-                                                                                    <i data-feather="trash-2"></i>
-                                                                                </button>
-                                                                            </div>
-                                                                        </td>
-
-
-
-
-                                                                    </tr>
-                                                                @endforeach
-
-                                                            </tbody>
-                                                            <tfoot></tfoot>
-                                                        </table>
-                                                    </div>
+                                        <div class="notification">
+                                            <div class="card">
+                                                <div class="card-header">
+                                                    <h5>Recent Activity</h5>
+                                                </div>
+                                                <div class="card-body dark-timeline">
+                                                    <ul>
+                                                        <li class="flex">
+                                                            <div class="activity-dot-primary"></div>
+                                                            <div class="w-full ms-3">
+                                                                <p class="flex justify-between mb-2"><span
+                                                                        class="date-content light-background">12th Feb,
+                                                                        2025 </span><span>Today</span></p>
+                                                                <h6>Freelance Project Discussion<span
+                                                                        class="dot-notification"></span></h6><span
+                                                                    class="c-o-light">worked hard with the client to
+                                                                    make sure the design reflects their objectives and
+                                                                    brand identity.</span><span
+                                                                    class="c-o-light">Optimised the website for quicker
+                                                                    loads by implementing a responsive layout.</span>
+                                                            </div>
+                                                        </li>
+                                                        <li class="flex">
+                                                            <div class="activity-dot-warning"></div>
+                                                            <div class="w-full ms-3">
+                                                                <p class="flex justify-between mb-2"><span
+                                                                        class="date-content light-background">12th Feb,
+                                                                        2025 </span><span>02:00 PM</span></p>
+                                                                <h6>Brand Collaboration<span
+                                                                        class="dot-notification"></span></h6><span
+                                                                    class="c-o-light">improved the user experience by
+                                                                    using a sleek, contemporary style that matches the
+                                                                    brand's urban, smart look.</span><span
+                                                                    class="c-o-light">Multimedia components, including
+                                                                    infographic and films, were used to improve user
+                                                                    interaction and communicate the campaign's
+                                                                    impact.</span>
+                                                                <div class="recent-images">
+                                                                    <ul>
+                                                                        <li>
+                                                                            <div class="recent-img-wrap"><img
+                                                                                    src="../assets/images/dashboard-2/order/sub-product/4.png"
+                                                                                    alt="chair"></div>
+                                                                        </li>
+                                                                        <li>
+                                                                            <div class="recent-img-wrap"><img
+                                                                                    src="../assets/images/dashboard-2/order/sub-product/8.png"
+                                                                                    alt="neckless"></div>
+                                                                        </li>
+                                                                        <li>
+                                                                            <div class="recent-img-wrap"><img
+                                                                                    src="../assets/images/dashboard-2/order/sub-product/11.png"
+                                                                                    alt="slipper"></div>
+                                                                        </li>
+                                                                        <li>
+                                                                            <div class="recent-img-wrap"><img
+                                                                                    src="../assets/images/dashboard-2/order/sub-product/7.png"
+                                                                                    alt="earings"></div>
+                                                                        </li>
+                                                                        <li>
+                                                                            <div class="recent-img-wrap"><img
+                                                                                    src="../assets/images/dashboard-2/order/sub-product/3.png"
+                                                                                    alt="men t-shirt"></div>
+                                                                        </li>
+                                                                        <li>
+                                                                            <div class="recent-img-wrap"><img
+                                                                                    src="../assets/images/dashboard-2/order/sub-product/9.png"
+                                                                                    alt="men shorts"></div>
+                                                                        </li>
+                                                                    </ul>
+                                                                </div>
+                                                            </div>
+                                                        </li>
+                                                        <li class="flex">
+                                                            <div class="activity-dot-primary"></div>
+                                                            <div class="w-full ms-3">
+                                                                <p class="flex justify-between mb-2"><span
+                                                                        class="date-content light-background">08th Feb,
+                                                                        2025 </span><span>5 days ago</span></p>
+                                                                <h6>Review of Project and Milestones<span
+                                                                        class="dot-notification"></span></h6><span
+                                                                    class="c-o-light">Having the objective of
+                                                                    developing an aesthetically attractive and intuitive
+                                                                    e-commerce platform for "Multikart and
+                                                                    Fastkart."</span><span class="c-o-light">This
+                                                                    entails being aware of the target market, the
+                                                                    brand's goal, and the particular features that the
+                                                                    website must have.</span>
+                                                            </div>
+                                                        </li>
+                                                        <li class="flex">
+                                                            <div class="activity-dot-warning"></div>
+                                                            <div class="w-full ms-3">
+                                                                <p class="flex justify-between mb-2"><span
+                                                                        class="date-content light-background">05th Feb,
+                                                                        2025 </span><span>8 days ago</span></p>
+                                                                <h6>Wireframing Designs<span
+                                                                        class="dot-notification"></span></h6><span
+                                                                    class="c-o-light mb-1">Any type of group project
+                                                                    could have a central idea. Transfer information
+                                                                    using the theme so that members of your team can
+                                                                    comprehend it.</span>
+                                                                <div class="project-teammate">
+                                                                    <ul class="common-f-start">
+                                                                        <li data-bs-toggle="tooltip"
+                                                                            data-bs-placement="top"
+                                                                            data-tooltip="Sarah Wilson"
+                                                                            style="position: relative;"><img
+                                                                                class="common-circle"
+                                                                                src="../assets/images/dashboard-11/user/11.jpg"
+                                                                                alt="user"></li>
+                                                                        <li data-bs-toggle="tooltip"
+                                                                            data-bs-placement="top"
+                                                                            data-tooltip="Richard Taylor"
+                                                                            style="position: relative;"><img
+                                                                                class="common-circle"
+                                                                                src="../assets/images/dashboard-11/user/9.jpg"
+                                                                                alt="user"></li>
+                                                                        <li data-bs-toggle="tooltip"
+                                                                            data-bs-placement="top"
+                                                                            data-tooltip="Manuel Gilmore"
+                                                                            style="position: relative;">
+                                                                            <div
+                                                                                class="common-circle bg-lighter-secondary">
+                                                                                M</div>
+                                                                        </li>
+                                                                        <li data-bs-toggle="tooltip"
+                                                                            data-bs-placement="top"
+                                                                            data-tooltip="Jessica Anderson"
+                                                                            style="position: relative;"><img
+                                                                                class="common-circle"
+                                                                                src="../assets/images/dashboard-11/user/3.jpg"
+                                                                                alt="user"></li>
+                                                                        <li data-bs-toggle="tooltip"
+                                                                            data-bs-placement="top"
+                                                                            data-tooltip="9+ More"
+                                                                            style="position: relative;">
+                                                                            <div
+                                                                                class="common-circle bg-lighter-primary">
+                                                                                9+</div>
+                                                                        </li>
+                                                                    </ul>
+                                                                </div>
+                                                            </div>
+                                                        </li>
+                                                    </ul>
                                                 </div>
                                             </div>
                                         </div>

@@ -51,7 +51,7 @@ class Customer extends Model implements HasMedia
      */
     public function users()
     {
-        return $this->belongsToMany(User::class);
+        return $this->hasMany(User::class, 'customer_id');
     }
 
     /**
