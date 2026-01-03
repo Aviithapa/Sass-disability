@@ -34,11 +34,11 @@ class ApplicantForm extends Component
 
     public $provinces, $districts, $municipalities, $wards;
 
-    public $photo, $citizenship, $ward_recommendation, $health_report, $video;
+    public $photo, $citizenship, $ward_recommendation, $health_report, $video, $full_photo;
 
-    public function mount($editingId = null)
+    public function mount($id = null)
     {
-        $this->editingId = $editingId;
+        $this->editingId = $id;
         $this->provinces = Province::all();
         $this->districts = District::all();
         $this->municipalities = Municipality::all();
@@ -47,8 +47,8 @@ class ApplicantForm extends Component
         $this->guardians[] = ['name' => '', 'relation' => '', 'phone' => ''];
         $this->trainings[] = ['name' => '', 'year' => ''];
 
-        if ($editingId) {
-            $this->applicant = Applicant::with(['addresses', 'guardians', 'trainings'])->findOrFail($editingId);
+        if ($this->editingId) {
+            $this->applicant = Applicant::with(['addresses', 'guardians', 'trainings'])->findOrFail($this->editingId);
             $this->loadData();
         }
     }
@@ -95,11 +95,17 @@ class ApplicantForm extends Component
             'material_used_description' => 'required_if:material_used,true',
             'material_used_name' => 'required_if:already_material_used,true',
 
-            'photo' => 'required|image|mimes:jpg,jpeg,png|max:2048',
-            'ward_recommendation' => 'required|mimes:jpg,jpeg,png,pdf|max:4096',
-            'health_report' => 'required|mimes:jpg,jpeg,png,pdf|max:4096',
+            'photo' => $this->editingId ? 'nullable|image|mimes:jpg,jpeg,png|max:2048' : 'required|image|mimes:jpg,jpeg,png|max:2048',
+
+            'ward_recommendation' => $this->editingId ? 'nullable|mimes:jpg,jpeg,png,pdf|max:4096' : 'required|mimes:jpg,jpeg,png,pdf|max:4096',
+
+            'health_report' => $this->editingId ? 'nullable|mimes:jpg,jpeg,png,pdf|max:4096' : 'required|mimes:jpg,jpeg,png,pdf|max:4096',
+
             'citizenship' => 'nullable|mimes:jpg,jpeg,png,pdf|max:4096',
-            'video' => 'nullable|mimetypes:video/mp4,video/avi,video/mpeg|max:20480',
+
+            'video' => $this->editingId ? 'nullable|mimetypes:video/mp4,video/avi,video/mpeg|max:20480' : 'required|mimetypes:video/mp4,video/avi,video/mpeg|max:20480',
+
+            'full_photo' => $this->editingId ? 'nullable|image|mimes:jpg,jpeg,png|max:2048' : 'required|image|mimes:jpg,jpeg,png|max:2048',
         ];
     }
 
@@ -118,6 +124,22 @@ class ApplicantForm extends Component
         $this->blood_group = $a->blood_group;
         $this->status = $a->status;
         $this->customer_id = $a->customer_id;
+        $this->disability_description = $a->disability_description;
+        $this->daily_effected_description = $a->daily_effected_description;
+        $this->disability_cause = $a->disability_cause;
+
+        $this->material_used = (bool) $a->material_used;
+        $this->material_used_description = $a->material_used_description;
+
+        $this->already_material_used = (bool) $a->already_material_used;
+        $this->material_used_name = $a->material_used_name;
+
+        // TEXT fields (no casting)
+        $this->daily_work_without_other_help = $a->daily_work_without_other_help;
+        $this->daily_work_with_other_help = $a->daily_work_with_other_help;
+
+        $this->education_level = $a->education_level;
+        $this->current_work = $a->current_work;
 
         // Addresses
         $permanent = $a->permanentAddress()->first();
@@ -257,7 +279,7 @@ class ApplicantForm extends Component
         $this->syncMedia($applicant);
 
         session()->flash('message', 'Applicant saved successfully.');
-        return redirect()->route('dashboard.disability.applicants.index');
+        return redirect()->route('dashboard.disability.applicant.index');
     }
 
     protected function syncMedia($applicant)
@@ -268,6 +290,7 @@ class ApplicantForm extends Component
             'ward_recommendation' => 'ward_recommendation',
             'health_report' => 'health_report',
             'video' => 'video',
+            'full_photo' => 'full_photo',
         ];
 
         foreach ($mediaMap as $property => $collection) {
@@ -350,11 +373,6 @@ class ApplicantForm extends Component
     #[Title('disability.group')]
     public function render()
     {
-        return view('livewire.disability.applicants.applicant-form', [
-            'provinces' => $this->provinces,
-            'districts' => District::get(),
-            'municipalities' => Municipality::get(),
-            'wards' => Ward::get(),
-        ]);
+        return view('livewire.disability.applicants.applicant-form');
     }
 }

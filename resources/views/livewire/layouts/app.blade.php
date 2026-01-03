@@ -8,7 +8,7 @@
     <link rel="icon" href="../assets/images/favicon.png" type="image/x-icon" />
     <link rel="shortcut icon" href="../assets/images/favicon.png" type="image/x-icon" />
     <title>
-        config('app.name') | Training
+        {{ config('app.name') }}
     </title>
     @stack('styles')
     @include('livewire.layouts.partials.style')

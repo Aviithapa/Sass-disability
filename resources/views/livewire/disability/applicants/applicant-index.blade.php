@@ -92,7 +92,7 @@
 
                                                                 <!-- Edit -->
                                                                 <div wire:ignore>
-                                                                    <a wire:click="edit({{ $applicant->id }})"
+                                                                    <a href="{{ route('dashboard.disability.applicant.edit', ['id' => $applicant->id]) }}"
                                                                         class="btn-icon font-info">
                                                                         Edit
                                                                     </a>
