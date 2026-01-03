@@ -30,8 +30,34 @@
                             @enderror
                         </div>
 
-                        {{-- Sex, Age, Phone --}}
+
                         <div class="col-span-4 sm:col-span-12">
+                            <label class="form-label">Age</label>
+                            <input type="number" wire:model.live="age" class="form-control">
+                            @error('age')
+                                <small class="font-danger">{{ $message }}</small>
+                            @enderror
+                        </div>
+
+                        {{-- DOB & Citizenship --}}
+                        <div class="col-span-4 sm:col-span-12">
+                            <label class="form-label">DOB (Eng)</label>
+                            <input type="date" wire:model.live="dob_eng" class="form-control">
+                            @error('dob_eng')
+                                <small class="font-danger">{{ $message }}</small>
+                            @enderror
+                        </div>
+
+                        <div class="col-span-4 sm:col-span-12">
+                            <label class="form-label">DOB (Nepali)</label>
+                            <input type="text" wire:model.live="dob_nep" class="form-control">
+                            @error('dob_nep')
+                                <small class="font-danger">{{ $message }}</small>
+                            @enderror
+                        </div>
+
+                        {{-- Sex, Age, Phone --}}
+                        <div class="col-span-6 sm:col-span-12">
                             <label class="form-label">Sex</label>
                             <select wire:model.defer="sex" class="form-control">
                                 <option value="">Select Sex</option>
@@ -44,35 +70,11 @@
                             @enderror
                         </div>
 
-                        <div class="col-span-4 sm:col-span-12">
-                            <label class="form-label">Age</label>
-                            <input type="number" wire:model.defer="age" class="form-control">
-                            @error('age')
-                                <small class="font-danger">{{ $message }}</small>
-                            @enderror
-                        </div>
 
-                        <div class="col-span-4 sm:col-span-12">
+                        <div class="col-span-6 sm:col-span-12">
                             <label class="form-label">Phone Number</label>
                             <input type="text" wire:model.defer="phone_number" class="form-control">
                             @error('phone_number')
-                                <small class="font-danger">{{ $message }}</small>
-                            @enderror
-                        </div>
-
-                        {{-- DOB & Citizenship --}}
-                        <div class="col-span-6 sm:col-span-12">
-                            <label class="form-label">DOB (Eng)</label>
-                            <input type="date" wire:model.defer="dob_eng" class="form-control">
-                            @error('dob_eng')
-                                <small class="font-danger">{{ $message }}</small>
-                            @enderror
-                        </div>
-
-                        <div class="col-span-6 sm:col-span-12">
-                            <label class="form-label">DOB (Nepali)</label>
-                            <input type="text" wire:model.defer="dob_nep" class="form-control">
-                            @error('dob_nep')
                                 <small class="font-danger">{{ $message }}</small>
                             @enderror
                         </div>
@@ -118,7 +120,7 @@
 
                         <div class="col-span-3 sm:col-span-12">
                             <label>Province</label>
-                            <select wire:model.defer="permanentProvinceId" class="form-control">
+                            <select wire:model.live="permanentProvinceId" class="form-control">
                                 <option value="">Select Province</option>
                                 @foreach ($provinces as $province)
                                     <option value="{{ $province->id }}">{{ $province->name_en }}
@@ -132,7 +134,7 @@
 
                         <div class="col-span-3 sm:col-span-12">
                             <label>District</label>
-                            <select wire:model.defer="permanentDistrictId" class="form-control">
+                            <select wire:model.live="permanentDistrictId" class="form-control">
                                 <option value="">Select District</option>
                                 @foreach ($this->districts as $district)
                                     <option value="{{ $district->id }}">{{ $district->name_en }}
@@ -146,12 +148,12 @@
 
                         <div class="col-span-3 sm:col-span-12">
                             <label>Municipality</label>
-                            <select wire:model.defer="permanentMunicipalityId" class="form-control">
+                            <select wire:model.live="permanentMunicipalityId" class="form-control">
                                 <option value="">Select Municipality</option>
-                                {{-- @foreach ($municipalities as $municipality)
-                                                        <option value="{{ $municipality->id }}">
-                                                            {{ $municipality->name_en }}</option>
-                                                    @endforeach --}}
+                                @foreach ($this->municipalities as $municipality)
+                                    <option value="{{ $municipality->id }}">
+                                        {{ $municipality->name_en }}</option>
+                                @endforeach
                             </select>
                             @error('permanentMunicipalityId')
                                 <small class="font-danger">{{ $message }}</small>
@@ -160,12 +162,12 @@
 
                         <div class="col-span-3 sm:col-span-12">
                             <label>Ward</label>
-                            <select wire:model.defer="permanentWardId" class="form-control">
+                            <select wire:model.live="permanentWardId" class="form-control">
                                 <option value="">Select Ward</option>
-                                {{-- @foreach ($wards as $ward)
-                                                        <option value="{{ $ward->id }}">{{ $ward->name }}
-                                                        </option>
-                                                    @endforeach --}}
+                                @foreach ($this->wards as $ward)
+                                    <option value="{{ $ward->id }}">{{ $ward->ward_number }}
+                                    </option>
+                                @endforeach
                             </select>
                             @error('permanentWardId')
                                 <small class="font-danger">{{ $message }}</small>
@@ -189,10 +191,10 @@
 
                         <div class="col-span-3 sm:col-span-12">
                             <label>Province</label>
-                            <select wire:model.defer="temporaryProvinceId" class="form-control">
+                            <select wire:model.live="temporaryProvinceId" class="form-control">
                                 <option value="">Select Province</option>
-                                @foreach ($provinces as $province)
-                                    <option value="{{ $province->id }}">{{ $province->name }}
+                                @foreach ($this->provinces as $province)
+                                    <option value="{{ $province->id }}">{{ $province->name_en }}
                                     </option>
                                 @endforeach
                             </select>
@@ -200,34 +202,34 @@
 
                         <div class="col-span-3 sm:col-span-12">
                             <label>District</label>
-                            <select wire:model.defer="temporaryDistrictId" class="form-control">
+                            <select wire:model.live="temporaryDistrictId" class="form-control">
                                 <option value="">Select District</option>
-                                {{-- @foreach ($districts as $district)
-                                                        <option value="{{ $district->id }}">{{ $district->name }}
-                                                        </option>
-                                                    @endforeach --}}
+                                @foreach ($this->districts as $district)
+                                    <option value="{{ $district->id }}">{{ $district->name_en }}
+                                    </option>
+                                @endforeach
                             </select>
                         </div>
 
                         <div class="col-span-3 sm:col-span-12">
                             <label>Municipality</label>
-                            <select wire:model.defer="temporaryMunicipalityId" class="form-control">
+                            <select wire:model.live="temporaryMunicipalityId" class="form-control">
                                 <option value="">Select Municipality</option>
-                                {{-- @foreach ($municipalities as $municipality)
-                                                        <option value="{{ $municipality->id }}">
-                                                            {{ $municipality->name_en }}</option>
-                                                    @endforeach --}}
+                                @foreach ($this->municipalities as $municipality)
+                                    <option value="{{ $municipality->id }}">
+                                        {{ $municipality->name_en }}</option>
+                                @endforeach
                             </select>
                         </div>
 
                         <div class="col-span-3 sm:col-span-12">
                             <label>Ward</label>
-                            <select wire:model.defer="temporaryWardId" class="form-control">
+                            <select wire:model.live="temporaryWardId" class="form-control">
                                 <option value="">Select Ward</option>
-                                {{-- @foreach ($wards as $ward)
-                                                        <option value="{{ $ward->id }}">{{ $ward->name }}
-                                                        </option>
-                                                    @endforeach --}}
+                                @foreach ($this->wards as $ward)
+                                    <option value="{{ $ward->id }}">{{ $ward->ward_number }}
+                                    </option>
+                                @endforeach
                             </select>
                         </div>
 
@@ -269,6 +271,133 @@
                                 Guardian</button>
                         </div>
 
+                        {{-- Disability Details --}}
+                        <div class="col-span-12">
+                            <h5 class="mt-4">Disability & Daily Life Details</h5>
+                        </div>
+
+                        <div class="col-span-6 sm:col-span-12">
+                            <label class="form-label">Disability Description</label>
+                            <textarea wire:model.defer="disability_description" class="form-control" rows="3"
+                                placeholder="Describe the disability in detail"></textarea>
+                            @error('disability_description')
+                                <small class="font-danger">{{ $message }}</small>
+                            @enderror
+                        </div>
+
+                        <div class="col-span-6 sm:col-span-12">
+                            <label class="form-label">How Disability Affects Daily Life</label>
+                            <textarea wire:model.defer="daily_effected_description" class="form-control" rows="3"
+                                placeholder="Describe daily life impact"></textarea>
+                            @error('daily_effected_description')
+                                <small class="font-danger">{{ $message }}</small>
+                            @enderror
+                        </div>
+
+                        <div class="col-span-6 sm:col-span-12">
+                            <label class="form-label">Cause of Disability</label>
+                            <input type="text" wire:model.defer="disability_cause" class="form-control"
+                                placeholder="Birth, accident, illness, etc.">
+                            @error('disability_cause')
+                                <small class="font-danger">{{ $message }}</small>
+                            @enderror
+                        </div>
+
+                        {{-- Assistive Materials --}}
+                        <div class="col-span-6 sm:col-span-12">
+                            <label class="form-label">Using Assistive Materials?</label>
+                            <select wire:model.live="material_used" class="form-control">
+                                <option value="">Select</option>
+                                <option value="1">Yes</option>
+                                <option value="0">No</option>
+                            </select>
+                            @error('material_used')
+                                <small class="font-danger">{{ $message }}</small>
+                            @enderror
+                        </div>
+
+                        @if ($material_used)
+                            <div class="col-span-12">
+                                <label class="form-label">Assistive Material Description</label>
+                                <textarea wire:model.defer="material_used_description" class="form-control" rows="2"
+                                    placeholder="Describe materials used"></textarea>
+                                @error('material_used_description')
+                                    <small class="font-danger">{{ $message }}</small>
+                                @enderror
+                            </div>
+                        @endif
+
+                        {{-- Already Provided Materials --}}
+                        <div class="col-span-6 sm:col-span-12">
+                            <label class="form-label">Already Received Assistive Materials?</label>
+                            <select wire:model.live="already_material_used" class="form-control">
+                                <option value="">Select</option>
+                                <option value="1">Yes</option>
+                                <option value="0">No</option>
+                            </select>
+                            @error('already_material_used')
+                                <small class="font-danger">{{ $message }}</small>
+                            @enderror
+                        </div>
+
+                        @if ($already_material_used)
+                            <div class="col-span-6 sm:col-span-12">
+                                <label class="form-label">Material Name</label>
+                                <input type="text" wire:model.defer="material_used_name" class="form-control"
+                                    placeholder="Wheelchair, crutches, hearing aid, etc.">
+                                @error('material_used_name')
+                                    <small class="font-danger">{{ $message }}</small>
+                                @enderror
+                            </div>
+                        @endif
+
+                        {{-- Daily Work Capability --}}
+                        <div class="col-span-6 sm:col-span-12">
+                            <label class="form-label">Daily Work Without Other’s Help</label>
+                            <textarea wire:model.defer="daily_work_without_other_help" class="form-control" rows="2"
+                                placeholder="Describe what can be done independently"></textarea>
+                            @error('daily_work_without_other_help')
+                                <small class="font-danger">{{ $message }}</small>
+                            @enderror
+                        </div>
+
+                        <div class="col-span-6 sm:col-span-12">
+                            <label class="form-label">Daily Work With Other’s Help</label>
+                            <textarea wire:model.defer="daily_work_with_other_help" class="form-control" rows="2"
+                                placeholder="Describe what requires assistance"></textarea>
+                            @error('daily_work_with_other_help')
+                                <small class="font-danger">{{ $message }}</small>
+                            @enderror
+                        </div>
+
+                        {{-- Education & Work --}}
+                        <div class="col-span-6 sm:col-span-12">
+                            <label class="form-label">Education Level</label>
+                            <select wire:model.defer="education_level" class="form-control">
+                                <option value="">Select Education Level</option>
+                                <option value="none">None</option>
+                                <option value="primary">Primary</option>
+                                <option value="secondary">Secondary</option>
+                                <option value="higher_secondary">Higher Secondary</option>
+                                <option value="bachelor">Bachelor</option>
+                                <option value="master">Master</option>
+                                <option value="other">Other</option>
+                            </select>
+                            @error('education_level')
+                                <small class="font-danger">{{ $message }}</small>
+                            @enderror
+                        </div>
+
+                        <div class="col-span-6 sm:col-span-12">
+                            <label class="form-label">Current Work</label>
+                            <input type="text" wire:model.defer="current_work" class="form-control"
+                                placeholder="Current occupation (if any)">
+                            @error('current_work')
+                                <small class="font-danger">{{ $message }}</small>
+                            @enderror
+                        </div>
+
+
                         {{-- Trainings --}}
                         <div class="col-span-12">
                             <h5 class="mt-3">Trainings</h5>
@@ -294,25 +423,43 @@
 
                         {{-- Media --}}
                         <div class="col-span-12 grid grid-cols-12 gap-2 mb-3">
-                            <div class="col-span-2">
+                            <div class="col-span-4">
                                 <label>Photo</label>
-                                <input type="file" wire:model="photo" class="form-control">
+                                <input type="file" wire:model="photo" class="form-control" accept="image/*">
+                                @error('photo')
+                                    <small class="font-danger">{{ $message }}</small>
+                                @enderror
                             </div>
-                            <div class="col-span-2">
+                            <div class="col-span-4">
                                 <label>Citizenship</label>
-                                <input type="file" wire:model="citizenship" class="form-control">
+                                <input type="file" wire:model="citizenship" class="form-control"
+                                    accept="image/*,application/pdf">
+                                @error('citizenship')
+                                    <small class="font-danger">{{ $message }}</small>
+                                @enderror
                             </div>
-                            <div class="col-span-2">
+                            <div class="col-span-4">
                                 <label>Ward Recommendation</label>
-                                <input type="file" wire:model="ward_recommendation" class="form-control">
+                                <input type="file" wire:model="ward_recommendation" class="form-control"
+                                    accept="image/*,application/pdf">
+                                @error('ward_recommendation')
+                                    <small class="font-danger">{{ $message }}</small>
+                                @enderror
                             </div>
-                            <div class="col-span-2">
+                            <div class="col-span-4">
                                 <label>Health Report</label>
-                                <input type="file" wire:model="health_report" class="form-control">
+                                <input type="file" wire:model="health_report" class="form-control"
+                                    accept="image/*,application/pdf">
+                                @error('health_report')
+                                    <small class="font-danger">{{ $message }}</small>
+                                @enderror
                             </div>
-                            <div class="col-span-2">
+                            <div class="col-span-4">
                                 <label>Video</label>
-                                <input type="file" wire:model="video" class="form-control">
+                                <input type="file" wire:model="video" class="form-control" accept="video/*">
+                                @error('video')
+                                    <small class="font-danger">{{ $message }}</small>
+                                @enderror
                             </div>
                         </div>
 

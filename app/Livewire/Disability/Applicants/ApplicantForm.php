@@ -9,6 +9,7 @@ use App\Models\Province;
 use App\Models\District;
 use App\Models\Municipality;
 use App\Models\Ward;
+use Carbon\Carbon;
 use Livewire\Attributes\Computed;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Title;
@@ -21,7 +22,7 @@ class ApplicantForm extends Component
     public $editingId = null;
     public $applicant;
 
-    public $full_name_en, $full_name_np, $sex, $age, $phone_number, $dob_eng, $dob_nep, $citizenship_number, $IdNumber, $blood_group;
+    public $full_name_en, $full_name_np, $sex, $age, $phone_number, $dob_eng, $dob_nep, $citizenship_number, $IdNumber, $blood_group, $disability_description, $daily_effected_description, $disability_cause, $material_used, $material_used_description, $already_material_used, $material_used_name, $daily_work_without_other_help, $daily_work_with_other_help, $education_level, $current_work;
     public $status = 'pending';
     public $customer_id;
 
@@ -50,6 +51,56 @@ class ApplicantForm extends Component
             $this->applicant = Applicant::with(['addresses', 'guardians', 'trainings'])->findOrFail($editingId);
             $this->loadData();
         }
+    }
+
+    protected function rules()
+    {
+        return [
+            'full_name_en' => 'required|string|max:255',
+            'full_name_np' => 'required|string|max:255',
+            'sex' => 'required|in:male,female,other',
+            'age' => 'required|integer',
+            'phone_number' => 'nullable|string|max:20',
+            'dob_eng' => 'required|date',
+            'dob_nep' => 'required|string|max:20',
+            'citizenship_number' => 'nullable|string|max:50',
+            'IdNumber' => 'nullable|string|max:50',
+            'blood_group' => 'required|in:A+,A-,B+,B-,O+,O-,AB+,AB-',
+            'guardians.*.name' => 'nullable|string',
+            'guardians.*.relation' => 'nullable|string',
+            'guardians.*.phone' => 'nullable|string',
+            'trainings.*.name' => 'nullable|string',
+            'trainings.*.year' => 'nullable|string',
+
+            // Disability details
+            'disability_description' => 'required|string|min:10|max:2000',
+            'daily_effected_description' => 'required|string|min:10|max:2000',
+            'disability_cause' => 'required|string|max:255',
+
+            // Assistive materials
+            'material_used' => 'required|boolean',
+            'material_used_description' => 'nullable|string|max:1000',
+            'already_material_used' => 'required|boolean',
+            'material_used_name' => 'nullable|string|max:255',
+
+            // Daily activities
+            'daily_work_without_other_help' => 'nullable|string|max:1000',
+            'daily_work_with_other_help' => 'nullable|string|max:1000',
+
+            // Education & work
+            'education_level' => 'required|string|max:255',
+            'current_work' => 'nullable|string|max:255',
+
+            // CONDITIONAL VALIDATIONS
+            'material_used_description' => 'required_if:material_used,true',
+            'material_used_name' => 'required_if:already_material_used,true',
+
+            'photo' => 'required|image|mimes:jpg,jpeg,png|max:2048',
+            'ward_recommendation' => 'required|mimes:jpg,jpeg,png,pdf|max:4096',
+            'health_report' => 'required|mimes:jpg,jpeg,png,pdf|max:4096',
+            'citizenship' => 'nullable|mimes:jpg,jpeg,png,pdf|max:4096',
+            'video' => 'nullable|mimetypes:video/mp4,video/avi,video/mpeg|max:20480',
+        ];
     }
 
     public function loadData()
@@ -115,62 +166,116 @@ class ApplicantForm extends Component
         $this->trainings = array_values($this->trainings);
     }
 
-    protected function rules()
+    public function updatedDobEng($value)
     {
-        return [
-            'full_name_en' => 'required|string|max:255',
-            'full_name_np' => 'required|string|max:255',
-            'sex' => 'required|in:male,female,other',
-            'age' => 'required|integer',
-            'phone_number' => 'nullable|string|max:20',
-            'dob_eng' => 'required|date',
-            'dob_nep' => 'required|string|max:20',
-            'citizenship_number' => 'nullable|string|max:50',
-            'IdNumber' => 'nullable|string|max:50',
-            'blood_group' => 'nullable|in:A+,A-,B+,B-,O+,O-,AB+,AB-',
-            'guardians.*.name' => 'nullable|string',
-            'guardians.*.relation' => 'nullable|string',
-            'guardians.*.phone' => 'nullable|string',
-            'trainings.*.name' => 'nullable|string',
-            'trainings.*.year' => 'nullable|string',
-        ];
+        if ($value) {
+            $dob = Carbon::parse($value);
+            $this->age = $dob->age;
+            $this->dob_nep = engToNep($value);
+        }
+    }
+
+    public function updatedAge($value)
+    {
+        if ($value && is_numeric($value)) {
+            $this->dob_eng = now()->subYears($value)->format('Y-m-d');
+
+            $this->dob_nep = engToNep($this->dob_eng);
+        }
+    }
+
+    public function updatedDobNep($value)
+    {
+        if ($value) {
+            $this->dob_eng = nepToEng($value);
+            $this->age = Carbon::parse($this->dob_eng)->age;
+        }
+    }
+
+    public function updatedPermanentProvinceId($value)
+    {
+        if ($value) {
+            $this->districts = District::where('province_id', $value)->get();
+        }
+    }
+
+    public function updatedPermanentDistrictId($value)
+    {
+        if ($value) {
+            $this->municipalities = Municipality::where('district_id', $value)->get();
+        }
+    }
+
+    public function updatedPermanentMunicipalityId($value)
+    {
+        if ($value) {
+            $this->wards = Ward::where('municipality_id', $value)->get();
+        }
+    }
+
+    public function updatedTemporaryProvinceId($value)
+    {
+        if ($value) {
+            $this->districts = District::where('province_id', $value)->get();
+        }
+    }
+
+    public function updatedTemporaryDistrictId($value)
+    {
+        if ($value) {
+            $this->municipalities = Municipality::where('district_id', $value)->get();
+        }
+    }
+
+    public function updatedTemporaryMunicipalityId($value)
+    {
+        if ($value) {
+            $this->wards = Ward::where('municipality_id', $value)->get();
+        }
     }
 
     public function save()
     {
         $this->validate();
 
-        if ($this->editingId) {
-            $applicant = Applicant::findOrFail($this->editingId);
-            $applicant->update($this->getApplicantData());
-        } else {
-            $applicant = Applicant::create($this->getApplicantData());
-        }
+        $applicant = $this->editingId ? Applicant::findOrFail($this->editingId) : new Applicant();
 
-        // Addresses
+        $applicant->fill($this->getApplicantData())->save();
+
         $this->saveAddresses($applicant);
 
-        // Guardians
-        $applicant->guardians()->delete(); // remove old
+        $applicant->guardians()->delete();
         foreach ($this->guardians as $guardianData) {
             $applicant->guardians()->create($guardianData);
         }
 
-        // Trainings
-        $applicant->trainings()->delete(); // remove old
+        $applicant->trainings()->delete();
         foreach ($this->trainings as $trainingData) {
             $applicant->trainings()->create($trainingData);
         }
 
-        // Media
-        if ($this->photo) $applicant->addMedia($this->photo)->toMediaCollection('photo');
-        if ($this->citizenship) $applicant->addMedia($this->citizenship)->toMediaCollection('citizenship');
-        if ($this->ward_recommendation) $applicant->addMedia($this->ward_recommendation)->toMediaCollection('ward_recommendation');
-        if ($this->health_report) $applicant->addMedia($this->health_report)->toMediaCollection('health_report');
-        if ($this->video) $applicant->addMedia($this->video)->toMediaCollection('video');
+        $this->syncMedia($applicant);
 
         session()->flash('message', 'Applicant saved successfully.');
         return redirect()->route('dashboard.disability.applicants.index');
+    }
+
+    protected function syncMedia($applicant)
+    {
+        $mediaMap = [
+            'photo' => 'photo',
+            'citizenship' => 'citizenship',
+            'ward_recommendation' => 'ward_recommendation',
+            'health_report' => 'health_report',
+            'video' => 'video',
+        ];
+
+        foreach ($mediaMap as $property => $collection) {
+            if ($this->{$property}) {
+                $applicant->clearMediaCollection($collection);
+                $applicant->addMedia($this->{$property})->toMediaCollection($collection);
+            }
+        }
     }
 
     protected function getApplicantData()
@@ -188,6 +293,22 @@ class ApplicantForm extends Component
             'blood_group' => $this->blood_group,
             'status' => $this->status,
             'customer_id' => $this->customer_id,
+            'disability_description' => $this->disability_description,
+            'daily_effected_description' => $this->daily_effected_description,
+            'disability_cause' => $this->disability_cause,
+
+            'material_used' => (bool) $this->material_used,
+            'material_used_description' => $this->material_used_description,
+
+            'already_material_used' => (bool) $this->already_material_used,
+            'material_used_name' => $this->material_used_name,
+
+            // TEXT fields (no casting)
+            'daily_work_without_other_help' => $this->daily_work_without_other_help,
+            'daily_work_with_other_help' => $this->daily_work_with_other_help,
+
+            'education_level' => $this->education_level,
+            'current_work' => $this->current_work,
         ];
     }
 
@@ -203,7 +324,7 @@ class ApplicantForm extends Component
                 'ward_id' => $this->permanentWardId,
                 'tole' => $this->permanentTole,
                 'street' => $this->permanentStreet,
-            ]
+            ],
         );
 
         // Temporary
@@ -216,13 +337,14 @@ class ApplicantForm extends Component
                 'ward_id' => $this->temporaryWardId,
                 'tole' => $this->temporaryTole,
                 'street' => $this->temporaryStreet,
-            ]
+            ],
         );
     }
 
-    #[Computed()]
-    public function provinces(){
-       return $this->provinces;
+    #[Computed]
+    public function provinces()
+    {
+        return $this->provinces;
     }
 
     #[Title('disability.group')]
