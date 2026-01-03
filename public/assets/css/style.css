@@ -53902,7 +53902,7 @@ form header {
   border-color: var(--chart-dashed-border);
 }
 .swal2-container .swal2-title {
-  font-size: calc(18px + 2 * (100vw - 320px) / 1600);
+  font-size: 14px;
   font-weight: 500;
 }
 .swal2-container .swal2-question {

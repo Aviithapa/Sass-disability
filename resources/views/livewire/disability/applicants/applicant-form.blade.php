@@ -6,7 +6,7 @@
             <div class="card">
                 <div class="card-header">
                     <h5>
-                        {{ $editingId ? __('edit_severity') : __('add_severity') }}
+
                     </h5>
                 </div>
 

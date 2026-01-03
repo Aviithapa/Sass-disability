@@ -18,50 +18,38 @@
 
 <script src="{{ asset('assets/js/sweetalert2/sweetalert2.js') }}"></script>
 
+<script>
+    const Toast = Swal.mixin({
+        toast: true,
+        position: 'top-end',
+        showConfirmButton: false,
+        timer: 10000,
+        timerProgressBar: true,
+        customClass: {
+            title: 'swal2-title-custom', // class for the title text
+        },
+        didOpen: (toast) => {
+            toast.addEventListener('mouseenter', Swal.stopTimer)
+            toast.addEventListener('mouseleave', Swal.resumeTimer)
+        }
+    });
 
-<!-- Select2 JS -->
-<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
-
-@if (session('success'))
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            Swal.fire({
-                toast: true,
-                position: 'top-end',
-                icon: 'success',
-                title: "{{ session('success') }}",
-                showConfirmButton: false,
-                timer: 3000,
-                timerProgressBar: true
+    document.addEventListener('livewire:init', () => {
+        Livewire.on('alert', ({
+            status,
+            message
+        }) => {
+            Toast.fire({
+                icon: status, // 'success', 'error', 'info', 'warning'
+                title: message
             });
         });
-    </script>
-@endif
-
-@if (session('error'))
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            Swal.fire({
-                toast: true,
-                position: 'top-end',
-                icon: 'error',
-                title: "{{ session('error') }}",
-                showConfirmButton: false,
-                timer: 3000,
-                timerProgressBar: true
-            });
-        });
-    </script>
-@endif
-
-<script type="module">
-    Livewire.on('alert', ({
-        status,
-        message
-    }) => {
-        Toast.fire({
-            icon: status,
-            title: message
-        })
-    })
+    });
 </script>
+
+<style>
+    .swal2-title-custom {
+        font-size: 12px;
+        font-weight: 500;
+    }
+</style>

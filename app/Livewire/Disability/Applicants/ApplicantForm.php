@@ -10,6 +10,8 @@ use App\Models\District;
 use App\Models\Municipality;
 use App\Models\Ward;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Livewire\Attributes\Computed;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Title;
@@ -260,26 +262,38 @@ class ApplicantForm extends Component
     {
         $this->validate();
 
-        $applicant = $this->editingId ? Applicant::findOrFail($this->editingId) : new Applicant();
+        try {
+            DB::beginTransaction();
+            $applicant = $this->editingId ? Applicant::findOrFail($this->editingId) : new Applicant();
 
-        $applicant->fill($this->getApplicantData())->save();
+            $applicant->fill($this->getApplicantData())->save();
 
-        $this->saveAddresses($applicant);
+            $this->saveAddresses($applicant);
 
-        $applicant->guardians()->delete();
-        foreach ($this->guardians as $guardianData) {
-            $applicant->guardians()->create($guardianData);
+            $applicant->guardians()->delete();
+            foreach ($this->guardians as $guardianData) {
+                $applicant->guardians()->create($guardianData);
+            }
+
+            $applicant->trainings()->delete();
+            foreach ($this->trainings as $trainingData) {
+                $applicant->trainings()->create($trainingData);
+            }
+
+            DB::commit();
+
+            $this->syncMedia($applicant);
+
+            $this->dispatch('alert', status: 'success', message: 'Applicant saved successfully.');
+
+            return redirect()->route('dashboard.disability.applicant.index');
+        } catch (\Exception $e) {
+            DB::rollBack();
+            Log::error('Applicant Save Error: ' . $e->getMessage(), [
+                'trace' => $e->getTraceAsString(),
+            ]);
+            $this->dispatch('alert', status: 'error', message: 'Failed to save applicant. Please try again.');
         }
-
-        $applicant->trainings()->delete();
-        foreach ($this->trainings as $trainingData) {
-            $applicant->trainings()->create($trainingData);
-        }
-
-        $this->syncMedia($applicant);
-
-        session()->flash('message', 'Applicant saved successfully.');
-        return redirect()->route('dashboard.disability.applicant.index');
     }
 
     protected function syncMedia($applicant)
