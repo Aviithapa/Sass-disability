@@ -30,6 +30,8 @@ class UserShow extends Component
     public ?int $role_id = null;
     public ?int $customer_id = null;
 
+    public ?string $status = null;
+
     public function mount()
     {
         $this->loadData();
@@ -39,10 +41,13 @@ class UserShow extends Component
     {
         return [
             'name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'email', Rule::unique('customers', 'email')->ignore($this->user->id)],
-            'phone' => ['required', 'string', 'max:20'],
+            'email' => ['required', 'email', Rule::unique('users', 'email')->ignore($this->user->id)],
+
+            // Unique phone, ignore current user
+            'phone' => ['required', 'string', 'max:20', Rule::unique('users', 'phone')->ignore($this->user->id)],
             'role_id' => ['nullable', 'exists:roles,id'],
-            'customer_id' => ['nullable', 'exists:customers,id']
+            'customer_id' => ['nullable', 'exists:customers,id'],
+            'status' => ['required', 'string'],
         ];
     }
 
@@ -54,6 +59,7 @@ class UserShow extends Component
         $this->role_id = $a->role;
         $this->phone = $a->phone;
         $this->customer_id = $a->customer_id;
+        $this->status = $a->status;
         $role = $this->user->roles()->first();
         $this->role_id = $role ? $role->id : null;
     }
@@ -72,7 +78,6 @@ class UserShow extends Component
 
     public function updatePassword()
     {
-
         $this->validate([
             'current_password' => 'required|string',
             'password' => 'required|string|min:8|confirmed', // confirmed checks password_confirmation
@@ -104,27 +109,22 @@ class UserShow extends Component
                 'name' => $this->name,
                 'email' => $this->email,
                 'phone' => $this->phone,
-                'email_verified_at' => now(),
-                'status' => 'active',
+                'status' => $this->status,
                 'customer_id' => $this->customer_id,
             ];
 
-            dd($this->role_id, $data );
+            User::findOrFail($this->user->id)->update($data);
 
-
-
-            $user = User::findOrFail($this->user->id)->update($data);
-
-            if ($this->role_id) {
-                $role = Role::findById($this->role_id);
-                $user->syncRoles([$role->name]);
-            }
+            // if ($this->role_id) {
+            //     $role = Role::findById($this->role_id);
+            //     $user->syncRoles([$role->name]);
+            // }
             DB::commit();
-            $this->resetInput();
+            // $this->reset(['name', 'email', 'phone', 'status', 'customer_id']);
 
             $this->dispatch('alert', status: 'success', message: 'User updated successfully.');
 
-            return redirect()->route('dashboard.users.index');
+            return redirect()->back();
         } catch (\Exception $e) {
             DB::rollBack();
             Log::error('Applicant Save Error: ' . $e->getMessage(), [

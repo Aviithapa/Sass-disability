@@ -128,6 +128,20 @@
                                 @enderror
                             </div>
 
+                            <div class="col-span-6 sm:col-span-12">
+                                <label>Status <span class="txt-danger">*</span></label>
+                                <select wire:model.defer="status" class="form-control">
+                                    <option value="">Select Status</option>
+                                    <option value="active">Active</option>
+                                    <option value="inactive">In-Active</option>
+                                    <option value="suspended">Suspended</option>
+                                    <option value="pending">Pending</option>
+                                </select>
+                                @error('status')
+                                    <span class="font-danger">{{ $message }}</span>
+                                @enderror
+                            </div>
+
                         </div>
                     </div>
                     <div class="card-footer text-end">

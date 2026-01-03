@@ -54,6 +54,8 @@
                                                         <th>{{ __('email') }}</th>
                                                         <th>{{ __('phone') }}</th>
                                                         <th>{{ __('status') }}</th>
+                                                        <th>{{ __('role') }}</th>
+                                                        <th>{{ __('customer') }}</th>
                                                         <th>{{ __('actions') }}</th>
                                                     </tr>
                                                 </thead>
@@ -76,21 +78,19 @@
                                                             </td>
                                                             <td>{{ $customer->status }}
                                                             </td>
+                                                            <td>{{ $customer->getRoleNames()->first() }}
+                                                            </td>
+                                                            <td>{{ $customer->customer?->name }}
+                                                            </td>
                                                             <td class="flex gap-2">
                                                                 <div wire:ignore>
                                                                     <a href="{{ route('dashboard.users.show', $customer) }}"
                                                                         class="btn-icon font-success">
-                                                                        view
+                                                                        View
                                                                     </a>
                                                                 </div>
 
-                                                                <!-- Edit -->
-                                                                <div wire:ignore>
-                                                                    <a wire:click="edit({{ $customer->id }})"
-                                                                        class="btn-icon font-info">
-                                                                        edit
-                                                                    </a>
-                                                                </div>
+
 
                                                                 <!-- Delete -->
                                                                 <div wire:ignore>
