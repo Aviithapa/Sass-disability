@@ -1,111 +1,468 @@
-<div class="container social-app-profile1">
-    <div class="user-profile social-app-profile tabs">
-        <div class="grid grid-cols-12 card-gap">
-            <!-- user profile first-style start-->
-            <div class="col-span-12 box-col-12">
-                <div class="card hovercard text-center common-user-image">
-                    <div>
-                        <div class="user-image">
-                            <div class="avatar">
-                                <div class="common-align">
-                                    <div>
-                                        <img id="output" src="{{ $applicant->getFirstMediaUrl('profile') }}"
-                                            alt="Profile Image">
-                                    </div>
-                                </div>
+<div class="container job-details-wrapper">
+    <div class="grid grid-cols-12 gap-3">
+        <div class="col-span-9 xl:col-span-12 xl-80 box-col-12">
+            <div class="card">
+                <div class="job-search">
+                    <div class="card-body">
+                        <div class="job-flex"><img class="img-40 max-w-full h-auto m-r-20"
+                                src="{{ $this->applicant->getFirstMediaUrl('photo') }}" alt="">
+                            <div class="grow">
+                                <h6 class="[@media(max-width:575px)]:text-center"><a
+                                        href="#">{{ $applicant->full_name_en }}</a><span class="pull-right"><a
+                                            class="hover:text-white text-white btn btn-primary"
+                                            href="job-apply.html">Apply</a></span></h6>
+                                <p class="!mt-0 [@media(max-width:575px)]:text-center">
+                                    {{ $applicant->full_name_np }}<span class="ps-1"><i
+                                            class="fa-solid fa-star font-warning"></i><i
+                                            class="fa-solid fa-star font-warning"></i><i
+                                            class="fa-solid fa-star font-warning"></i><i
+                                            class="fa-solid fa-star font-warning"></i><i
+                                            class="fa-solid fa-star font-warning"></i></span></p>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-12 gap-3">
 
+                            <!-- Left Column -->
+                            <div class="col-span-6">
+                                <div class="categories">
+                                    <div class="learning-header"><span class="font-semibold">Personal Details</span>
+                                    </div>
+                                    <ul>
+                                        <li>
+                                            <a href="#!">Full Name (EN):</a>
+                                            <span
+                                                class="badge badge-primary pull-right text-white">{{ $applicant->full_name_en ?? 'N/A' }}</span>
+                                        </li>
+
+                                        <li>
+                                            <a href="#!">Full Name (NP):</a>
+                                            <span
+                                                class="badge badge-primary pull-right text-white">{{ $applicant->full_name_np ?? 'N/A' }}</span>
+                                        </li>
+
+                                        <li>
+                                            <a href="#!">SRN:</a>
+                                            <span
+                                                class="badge badge-primary pull-right text-white">{{ $applicant->srn ?? 'N/A' }}</span>
+                                        </li>
+
+                                        <li>
+                                            <a href="#!">Sex:</a>
+                                            <span
+                                                class="badge badge-primary pull-right text-white">{{ ucfirst($applicant->sex ?? 'N/A') }}</span>
+                                        </li>
+
+                                        <li>
+                                            <a href="#!">Age:</a>
+                                            <span
+                                                class="badge badge-primary pull-right text-white">{{ $applicant->age ?? 'N/A' }}</span>
+                                        </li>
+
+                                        <li>
+                                            <a href="#!">DOB (AD):</a>
+                                            <span
+                                                class="badge badge-primary pull-right text-white">{{ $applicant->dob_eng ?? 'N/A' }}</span>
+                                        </li>
+
+                                        <li>
+                                            <a href="#!">DOB (BS):</a>
+                                            <span
+                                                class="badge badge-primary pull-right text-white">{{ $applicant->dob_nep ?? 'N/A' }}</span>
+                                        </li>
+
+                                        <li>
+                                            <a href="#!">Citizenship Number:</a>
+                                            <span
+                                                class="badge badge-primary pull-right text-white">{{ $applicant->citizenship_number ?? 'N/A' }}</span>
+                                        </li>
+
+                                        <li>
+                                            <a href="#!">ID Number:</a>
+                                            <span
+                                                class="badge badge-primary pull-right text-white">{{ $applicant->IdNumber ?? 'N/A' }}</span>
+                                        </li>
+
+                                        <li>
+                                            <a href="#!">Blood Group:</a>
+                                            <span
+                                                class="badge badge-primary pull-right text-white">{{ $applicant->blood_group ?? 'N/A' }}</span>
+                                        </li>
+                                    </ul>
+
+                                </div>
+                            </div>
+
+                            <!-- Right Column -->
+                            <div class="col-span-6">
+                                <div class="categories">
+                                    <div class="learning-header"><span class="font-semibold">Disability Details</span>
+                                    </div>
+                                    <ul>
+                                        <li><a href="#!">Disability Type:</a> <span
+                                                class="badge badge-primary pull-right text-white">{{ $applicant->disability_type_id }}</span>
+                                        </li>
+
+                                        <li><a href="#!">Incapacitated Base:</a> <span
+                                                class="badge badge-primary pull-right text-white">{{ $applicant->incapacitated_base_disability_type_id }}</span>
+                                        </li>
+
+                                        <li><a href="#!">Disability Cause:</a> <span
+                                                class="badge badge-primary pull-right text-white">{{ is_array($applicant->disability_cause) ? implode(', ', $applicant->disability_cause) : $applicant->disability_cause }}</span>
+                                        </li>
+
+                                        <li><a href="#!">Disability Description:</a> <span
+                                                class="badge badge-primary pull-right text-white">{{ $applicant->disability_description }}</span>
+                                        </li>
+
+                                        <li><a href="#!">Daily Work Without Help:</a> <span
+                                                class="badge badge-primary pull-right text-white">{{ is_array($applicant->daily_work_without_other_help) ? implode(', ', $applicant->daily_work_without_other_help) : $applicant->daily_work_without_other_help }}</span>
+                                        </li>
+
+                                        <li><a href="#!">Daily Work With Help:</a> <span
+                                                class="badge badge-primary pull-right text-white">{{ is_array($applicant->daily_work_with_other_help) ? implode(', ', $applicant->daily_work_with_other_help) : $applicant->daily_work_with_other_help }}</span>
+                                        </li>
+
+                                        <li><a href="#!">Material Used:</a> <span
+                                                class="badge badge-primary pull-right text-white">{{ $applicant->material_used }}</span>
+                                        </li>
+
+                                        <li><a href="#!">Material Description:</a> <span
+                                                class="badge badge-primary pull-right text-white">{{ $applicant->material_used_description }}</span>
+                                        </li>
+
+                                        <li><a href="#!">Already Material Used:</a> <span
+                                                class="badge badge-primary pull-right text-white">{{ $applicant->already_material_used }}</span>
+                                        </li>
+
+                                        <li><a href="#!">Material Used Name:</a> <span
+                                                class="badge badge-primary pull-right text-white">{{ $applicant->material_used_name }}</span>
+                                        </li>
+
+                                        <li><a href="#!">Education Level:</a> <span
+                                                class="badge badge-primary pull-right text-white">{{ $applicant->education_level }}</span>
+                                        </li>
+
+                                        <li><a href="#!">Current Work:</a> <span
+                                                class="badge badge-primary pull-right text-white">{{ $applicant->current_work }}</span>
+                                        </li>
+
+
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="col-span-12">
+
+                                <div class="categories">
+                                    <div class="learning-header"><span class="font-semibold">Address</span>
+                                    </div>
+                                    <ul>
+                                        @foreach ($applicant->addresses as $address)
+                                            <li><a href="#!">{{ ucfirst($address->type) }} Address:</a>
+                                                <span class="badge badge-primary pull-right text-white">
+                                                    {{ $address->street }},{{ $address->ward->ward_number }},
+                                                    {{ $address->municipality->name_en }},
+                                                    {{ $address->district->name_en }},
+                                                    {{ $address->province->name_en }}
+                                                </span>
+                                            </li>
+                                        @endforeach
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="col-span-12">
+                                <div class="categories">
+                                    <div class="learning-header"><span class="font-semibold">Guardian Information</span>
+                                    </div>
+                                    <ul>
+                                        @foreach ($applicant->guardians as $guardian)
+                                            <li><a href="#!">Guardian:</a>
+                                                <span class="badge badge-primary pull-right text-white">
+                                                    {{ $guardian->name }} - {{ $guardian->relation }}
+                                                    {{ $guardian->phone }}
+                                                </span>
+                                            </li>
+                                        @endforeach
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="col-span-12">
+                                <div class="categories">
+                                    <div class="learning-header"><span class="font-semibold">Training Details</span>
+                                    </div>
+                                    <ul>
+                                        @foreach ($applicant->trainings as $training)
+                                            <li><a href="#!">{{ $training->name ?? 'N/A' }}</a>
+                                                <span
+                                                    class="badge badge-primary pull-right text-white">{{ $training->year ?? 'N/A' }}
+                                                </span>
+                                            </li>
+                                        @endforeach
+                                    </ul>
+                                </div>
+                            </div>
+
+                        </div>
+
+
+                    </div>
+                </div>
+                <div class="gallery my-gallery card-body grid grid-cols-12 card-gap !mb-[30px] !pb-0" itemscope=""
+                    data-pswp-uid="1">
+                    @php
+                        $mediaCollections = [
+                            'photo' => 'Photo',
+                            'citizenship' => 'Citizenship',
+                            'ward_recommendation' => 'Ward Recommendation',
+                            'health_report' => 'Health Report',
+                            'full_photo' => 'Full Photo',
+                            'video' => 'Video',
+                            'decision' => 'Decision',
+                        ];
+                    @endphp
+
+                    @foreach ($mediaCollections as $collection => $label)
+                        @foreach ($applicant->getMedia($collection) as $media)
+                            <figure class="col-span-3 xl:col-span-4 md:col-span-6" itemprop="associatedMedia" itemscope>
+                                <a target="_blank" href="{{ $media->getUrl() }}" itemprop="contentUrl"
+                                    data-size="1600x950">
+
+                                    @php
+                                        $extension = strtolower(pathinfo($media->file_name, PATHINFO_EXTENSION));
+                                    @endphp
+
+                                    @if (in_array($extension, ['jpg', 'jpeg', 'png', 'gif', 'webp']))
+                                        <img class="img-thumbnail" src="{{ $media->getUrl() ?? $media->getUrl() }}"
+                                            style="height: 200px; width: 100%; object-fit: cover;"
+                                            itemprop="thumbnail" alt="{{ $label }}">
+                                    @elseif($extension === 'pdf')
+                                        <!-- PDF Icon -->
+                                        <div class="flex items-center justify-center bg-gray-200 text-red-600 font-bold"
+                                            style="height: 200px; width: 100%;">
+                                            <i data-feather="file-text" class="text-4xl"></i>
+                                        </div>
+                                    @else
+                                        <div class="flex items-center justify-center bg-gray-200 text-gray-600 font-bold"
+                                            style="height: 200px; width: 100%;">
+                                            Unknown File
+                                        </div>
+                                    @endif
+                                </a>
+
+                                <figcaption itemprop="caption description" class="text-center mt-1">
+                                    {{ $label }}</figcaption>
+                            </figure>
+                        @endforeach
+                    @endforeach
+
+                </div>
+            </div>
+
+        </div>
+        <div class="col-span-3 xl:col-span-12 xl-40 box-col-12">
+            @role('Super Admin|Admin')
+                @if ($applicant->status !== 'approved')
+                    <div class="md-sidebar"><a
+                            class="btn btn-primary email-aside-toggle text-white md-sidebar-toggle hover:text-white">Job
+                            filter</a>
+                        <div
+                            class="md-sidebar-aside job-sidebar custom-scrollbar [@media(max-width:1199px)_and_(min-width:440px)]:!w-[365px]">
+                            <div class="default-according style-1 faq-accordion job-accordion">
+                                <div id="accordionExample">
+                                    <div class="card accordion">
+                                        <div class="card-header accordion-item" id="headingOne">
+                                            <h2 class="accordion-header relative">
+                                                <button class="accordion-button btn btn-link btn-block text-start"
+                                                    type="button" data-bs-toggle="collapse"
+                                                    data-bs-target="#collapseOne" aria-expanded="true"
+                                                    aria-controls="collapseOne">Approve
+                                                    Applicant</button>
+                                            </h2>
+                                            <div class="accordion-collapse collapse show" id="collapseOne"
+                                                aria-labelledby="headingOne" data-bs-parent="#accordionExample">
+                                                <div class="card-body filter-cards-view animate-chk">
+                                                    <form wire:submit.prevent="store" enctype="multipart/form-data">
+
+                                                        <!-- Base Disability Type -->
+                                                        <div class="mb-3">
+                                                            <label for="baseDisability" class="form-label">Base Disability
+                                                                Type</label>
+                                                            <select id="baseDisability" class="form-select"
+                                                                wire:model="incapacitated_base_disability_type_id">
+                                                                <option value="">Select Base Disability</option>
+                                                                @foreach ($this->disabilityGroup as $group)
+                                                                    <option value="{{ $group->id }}">
+                                                                        {{ $group->name_english }}
+                                                                    </option>
+                                                                @endforeach
+                                                            </select>
+                                                            @error('incapacitated_base_disability_type_id')
+                                                                <span class="font-danger">{{ $message }}</span>
+                                                            @enderror
+                                                        </div>
+
+                                                        <!-- Specific Disability Type -->
+                                                        <div class="mb-3">
+                                                            <label for="disabilityType" class="form-label">Disability
+                                                                Type</label>
+                                                            <select id="disabilityType" class="form-select"
+                                                                wire:model="disability_type_id">
+                                                                <option value="">Select Disability Type</option>
+                                                                @foreach ($this->disabilityType as $type)
+                                                                    <option value="{{ $type->id }}">
+                                                                        {{ $type->name_english }}
+                                                                    </option>
+                                                                @endforeach
+                                                            </select>
+                                                            @error('disability_type_id')
+                                                                <span class="font-danger">{{ $message }}</span>
+                                                            @enderror
+                                                        </div>
+
+                                                        <!-- Decision File Upload -->
+                                                        <div class="mb-3">
+                                                            <label for="decisionFile" class="form-label">Decision
+                                                                Document</label>
+                                                            <input type="file" id="decisionFile" class="form-control"
+                                                                wire:model="decision">
+                                                            @error('decision')
+                                                                <span class="font-danger">{{ $message }}</span>
+                                                            @enderror
+
+                                                            @if ($decision)
+                                                                <div class="mt-2">
+                                                                    <p>Selected File:
+                                                                        {{ $decision->getClientOriginalName() }}
+                                                                    </p>
+                                                                    @if (in_array($decision->getClientOriginalExtension(), ['jpg', 'jpeg', 'png', 'gif']))
+                                                                        <img src="{{ $decision->temporaryUrl() }}"
+                                                                            class="img-thumbnail"
+                                                                            style="max-height:150px;">
+                                                                    @elseif($decision->getClientOriginalExtension() === 'pdf')
+                                                                        <i data-feather="file-text" class="font-danger"
+                                                                            style="font-size: 2rem;"></i>
+                                                                    @endif
+                                                                </div>
+                                                            @endif
+                                                        </div>
+
+                                                        <!-- Approved Date -->
+                                                        <div class="mb-3">
+                                                            <label for="approvedDate" class="form-label">Approved
+                                                                Date</label>
+                                                            <input type="date" id="approvedDate" class="form-control"
+                                                                wire:model="approved_date">
+                                                            @error('approved_date')
+                                                                <span class="font-danger">{{ $message }}</span>
+                                                            @enderror
+                                                        </div>
+
+                                                        <button type="submit"
+                                                            class="btn btn-block btn-primary !text-center !text-white">Approve
+                                                            Applicant</button>
+                                                    </form>
+
+
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
                             </div>
                         </div>
                     </div>
-                    <div class="info market-tabs">
-                        <ul class="nav tab-links border-tab tabs-social">
-                            <li>
-                                <div class="user-designation"></div>
-                                <div class="title">{{ $applicant->full_name_en }}</div>
-                                <div class="desc mt-2">{{ $applicant->full_name_np }}</div>
-                            </li>
+                @endif
+            @endrole
+            <div class="col-span-4 xxl:col-span-5 xl:col-span-12 box-col-12 notification">
+                <div class="card">
+                    <div class="card-header">
+                        <h5>Applicant Timeline</h5>
+                        <p class="f-m-light mt-1">This timeline shows all activity done to the applicant</p>
+                    </div>
+                    <div class="card-body dark-timeline">
+                        <ul>
+                            @foreach ($applicant->activities()->latest()->get() as $activity)
+                                <li class="flex">
+                                    <!-- Dot Color based on event type -->
+                                    @php
+                                        $dotClass = match ($activity->description) {
+                                            'created' => 'activity-dot-primary',
+                                            'updated' => 'activity-dot-warning',
+                                            'deleted' => 'activity-dot-secondary',
+                                            default => 'activity-dot-info',
+                                        };
+                                    @endphp
+                                    <div class="{{ $dotClass }}"></div>
+
+                                    <div class="w-full ms-3">
+                                        <!-- Date and time -->
+                                        <p class="flex justify-between mb-2">
+                                            <span class="date-content light-background">
+                                                {{ $activity->created_at->format('jS M, Y') }}
+                                            </span>
+                                            <span>{{ $activity->created_at->diffForHumans() }}</span>
+                                        </p>
+
+                                        <!-- Event title -->
+                                        <h6>
+                                            {{ ucfirst($activity->description) }} by
+                                            {{ $activity->causer?->name ?? 'System' }}
+                                            <span class="dot-notification"></span>
+                                        </h6>
+
+                                        <!-- Event details -->
+                                        <p class="f-light">
+                                            {{-- @if ($activity->properties['attributes'] ?? false)
+                                                @php
+                                                    $details = collect($activity->properties['attributes'])
+                                                        ->map(function ($value, $key) {
+                                                            return "<strong>$key:</strong> $value";
+                                                        })
+                                                        ->implode('<br>');
+                                                @endphp
+                                                {!! $details !!}
+                                            @else
+                                                No additional details
+                                            @endif --}}
+                                        </p>
+
+                                        <!-- Media (if any, like decision file) -->
+                                        @if ($activity->description === 'updated' && isset($activity->properties['attributes']['decision']))
+                                            <div class="recent-images mt-2">
+                                                <ul class="flex gap-2">
+                                                    @php
+                                                        $file = $activity->properties['attributes']['decision'];
+                                                        $ext = pathinfo($file, PATHINFO_EXTENSION);
+                                                    @endphp
+                                                    <li>
+                                                        <div class="recent-img-wrap">
+                                                            @if (in_array($ext, ['jpg', 'jpeg', 'png', 'gif']))
+                                                                <img src="{{ asset('storage/' . $file) }}"
+                                                                    alt="file" class="img-thumbnail"
+                                                                    style="max-height:80px;">
+                                                            @elseif($ext === 'pdf')
+                                                                <i data-feather="file-text" class="text-danger"
+                                                                    style="font-size: 2rem;"></i>
+                                                            @else
+                                                                <span>{{ $file }}</span>
+                                                            @endif
+                                                        </div>
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                        @endif
+                                    </div>
+                                </li>
+                            @endforeach
                         </ul>
                     </div>
                 </div>
             </div>
         </div>
-        <div class="tab-content">
-            <div class="tab-pan active show" data-tabcontent="1">
-                <div class="grid grid-cols-12 card-gap">
-                    <div class="col-span-8 xl:col-span-12 xl-100 box-col-12">
-                        <div class="default-according style-1 faq-accordion job-accordion accordion" id="accordionoc1">
-                            <div class="grid grid-cols-12 card-gap">
-                                <div
-                                    class="col-span-12 xl:col-span-6 lg:col-span-12 xl-50 box-col-6 order-xxl-i [@media(min-width:320px)_and_(max-width:1660px)]:order-[1]">
-                                    <div class="card accordion-item">
-                                        <div class="card-header accordion-header">
-                                            <h5 class="accordion-button collapsed mb-0">
-                                                <button class="btn btn-link" data-bs-toggle="collapse"
-                                                    data-bs-target="#collapseicon2" aria-expanded="true"
-                                                    aria-controls="collapseicon2">Profile Intro</button>
-                                            </h5>
-                                        </div>
-                                        <div class="accordion-collapse collapse show" id="collapseicon2"
-                                            aria-labelledby="collapseicon2" data-bs-parent="#accordion">
-                                            <div class="card-body accordion-body filter-cards-view">
-                                                <ul class="list-disc pl-5 text-sm mb-4">
-                                                    <li><strong>Sex:</strong> {{ ucfirst($applicant->sex) }}</li>
-                                                    <li><strong>Age:</strong> {{ $applicant->age }}</li>
-                                                    <li><strong>DOB (AD):</strong> {{ $applicant->dob_eng }}</li>
-                                                    <li><strong>DOB (BS):</strong> {{ $applicant->dob_nep }}</li>
-                                                    <li><strong>Blood Group:</strong> {{ $applicant->blood_group }}</li>
-                                                    <li><strong>Phone:</strong> {{ $applicant->phone_number }}</li>
-                                                </ul>
 
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-
-
-
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-span-4 xl:col-span-12 xl-100 box-col-12">
-                        <div class="default-according style-1 faq-accordion job-accordion accordion" id="accordionoc1">
-                            <div class="grid grid-cols-12 card-gap">
-                                <div
-                                    class="col-span-12 xl:col-span-6 lg:col-span-12 xl-50 box-col-6 order-xxl-i [@media(min-width:320px)_and_(max-width:1660px)]:order-[1]">
-                                    <div class="card accordion-item">
-                                        <div class="card-header accordion-header">
-                                            <h5 class="accordion-button collapsed mb-0">
-                                                <button class="btn btn-link" data-bs-toggle="collapse"
-                                                    data-bs-target="#collapseicon2" aria-expanded="true"
-                                                    aria-controls="collapseicon2">Profile Intro</button>
-                                            </h5>
-                                        </div>
-                                        <div class="accordion-collapse collapse show" id="collapseicon2"
-                                            aria-labelledby="collapseicon2" data-bs-parent="#accordion">
-                                            <div class="card-body accordion-body filter-cards-view">
-                                                <ul class="list-disc pl-5 text-sm mb-4">
-                                                    <li><strong>Sex:</strong> {{ ucfirst($applicant->sex) }}</li>
-                                                    <li><strong>Age:</strong> {{ $applicant->age }}</li>
-                                                    <li><strong>DOB (AD):</strong> {{ $applicant->dob_eng }}</li>
-                                                    <li><strong>DOB (BS):</strong> {{ $applicant->dob_nep }}</li>
-                                                    <li><strong>Blood Group:</strong> {{ $applicant->blood_group }}
-                                                    </li>
-                                                    <li><strong>Phone:</strong> {{ $applicant->phone_number }}</li>
-                                                </ul>
-
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-
-
-
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-        </div>
     </div>
 </div>

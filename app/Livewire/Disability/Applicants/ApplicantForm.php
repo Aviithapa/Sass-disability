@@ -14,6 +14,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Livewire\Attributes\Computed;
 use Livewire\Attributes\Layout;
+use Livewire\Attributes\On;
 use Livewire\Attributes\Title;
 
 #[Layout('livewire.layouts.app')]
@@ -37,6 +38,8 @@ class ApplicantForm extends Component
     public $provinces, $districts, $municipalities, $wards;
 
     public $photo, $citizenship, $ward_recommendation, $health_report, $video, $full_photo;
+
+
 
     public function mount($id = null)
     {
@@ -105,7 +108,7 @@ class ApplicantForm extends Component
 
             'citizenship' => 'nullable|mimes:jpg,jpeg,png,pdf|max:4096',
 
-            'video' => $this->editingId ? 'nullable|mimetypes:video/mp4,video/avi,video/mpeg|max:20480' : 'required|mimetypes:video/mp4,video/avi,video/mpeg|max:20480',
+            'video' => $this->editingId ? 'nullable|mimetypes:video/mp4,video/avi,video/mpeg|max:20480' : 'nullable|mimetypes:video/mp4,video/avi,video/mpeg|max:20480',
 
             'full_photo' => $this->editingId ? 'nullable|image|mimes:jpg,jpeg,png|max:2048' : 'required|image|mimes:jpg,jpeg,png|max:2048',
         ];
@@ -210,10 +213,10 @@ class ApplicantForm extends Component
 
     public function updatedDobNep($value)
     {
-        if ($value) {
-            $this->dob_eng = nepToEng($value);
-            $this->age = Carbon::parse($this->dob_eng)->age;
-        }
+        // if ($value) {
+        //     $this->dob_eng = nepToEng($value);
+        //     $this->age = Carbon::parse($this->dob_eng)->age;
+        // }
     }
 
     public function updatedPermanentProvinceId($value)
@@ -383,6 +386,8 @@ class ApplicantForm extends Component
     {
         return $this->provinces;
     }
+
+
 
     #[Title('disability.group')]
     public function render()

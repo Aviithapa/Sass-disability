@@ -44,6 +44,26 @@
                 title: message
             });
         });
+        Livewire.on('confirm-delete', ({
+            id,
+            message = 'Deleted item can\'t be recovered.'
+        }) => {
+            Swal.fire({
+                title: 'Are you sure?',
+                text: message,
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#3085d6',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'Yes, delete it!'
+            }).then((result) => {
+                if (result.value) {
+                    Livewire.dispatch('item-destroy', {
+                        id: id
+                    })
+                }
+            })
+        })
     });
 </script>
 
