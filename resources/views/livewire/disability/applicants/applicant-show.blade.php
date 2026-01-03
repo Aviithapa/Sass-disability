@@ -465,4 +465,276 @@
         </div>
 
     </div>
+
+    <div class="grid grid-cols-12 gap-3">
+        <div class="col-span-6">
+            <div class="card p-3">
+
+                {{-- HEADER --}}
+                <div class="grid grid-cols-12 items-center mb-2">
+
+                    {{-- Logo --}}
+                    <div class="col-span-3">
+                        <img src="{{ asset('assets/images/logo.png') }}" height="30" alt="Logo">
+                    </div>
+
+                    {{-- Office Title + Stamp --}}
+                    <div class="col-span-6 text-center relative">
+                        <img src="#" alt="Stamp" class="absolute right-2 top-0" height="30">
+
+                        <div class="text-red-600 font-bold text-xs leading-tight">
+                            दशरथचन्द नगरपालिका <br>
+                            नगर कार्यपालिका कार्यालय <br>
+                            बैतडी
+                        </div>
+                    </div>
+
+                    {{-- Applicant Photo --}}
+                    <div class="col-span-3 text-right">
+                        <img src="#" height="100" style="object-fit:contain" alt="Applicant Photo">
+                    </div>
+                </div>
+
+                {{-- CARD TITLE --}}
+                <div class="px-6 mt-1">
+                    <div class="text-white text-center text-xs font-bold py-2"
+                        style="background: {{ optional($applicant->disabilityType)->color }}">
+                        अपाङ्गता परिचय पत्र
+                    </div>
+                </div>
+
+                {{-- DETAILS --}}
+                <div class="mt-2 text-[8px] space-y-1">
+
+                    <div class="flex justify-between">
+                        <span>
+                            परिचयपत्र नं :-
+                            <strong>{{ str_pad($applicant->srn, 3, '0', STR_PAD_LEFT) }}</strong>
+                        </span>
+                        <span>
+                            परिचय पत्रको प्रकार :
+                            <strong class="text-base">
+                                {{ $applicant->disabilityType->name_nepali }}
+                            </strong>
+                        </span>
+                    </div>
+
+                    <div class="flex justify-between">
+                        <span>
+                            नाम, थर :-
+                            <strong>{{ $applicant->full_name_nep }}</strong>
+                        </span>
+                        <span>
+                            जन्म मिति :
+                            <strong>{{ $applicant->dob_nep }}</strong>
+                        </span>
+                    </div>
+
+                    <div class="flex justify-between">
+                        <span>
+                            ठेगाना :
+                            सुदूरपश्चिम प्रदेश, बैतडी जिल्ला,
+                            दशरथचन्द नगरपालिका वडा नं
+                            <strong>{{ $applicant->ward_no }}</strong>
+                        </span>
+                        <span>
+                            लिङ्ग :
+                            <strong>
+                                {{ $applicant->sex === 'male' ? 'पुरुष' : ($applicant->sex === 'female' ? 'महिला' : 'अन्य') }}
+                            </strong>
+                        </span>
+                    </div>
+
+                    <div class="flex justify-between">
+                        <span>
+                            प्रकृतिको आधारमा :
+                            <strong>{{ $applicant->incapacitatedBaseDisabilityType->name_nepali }}</strong>
+                        </span>
+                        <span>
+                            गम्भीरता :
+                            <strong>{{ $applicant->incapacitatedBaseDisabilityType->severity_name_nepali }}</strong>
+                        </span>
+                    </div>
+
+                    <div class="flex justify-between">
+                        <span>
+                            बाबु/आमा वा संरक्षक :
+                            <strong>{{ $applicant->guardian }}</strong>
+                        </span>
+                        <span>
+                            नागरिकता नं :
+                            <strong>{{ $applicant->citizenship_number }}</strong>
+                        </span>
+                    </div>
+                </div>
+
+                {{-- CERTIFICATION --}}
+                <div class="mt-3 text-[8px]">
+
+                    <div class="font-bold underline mb-1">
+                        परिचयपत्र प्रमाणित गर्ने :
+                    </div>
+
+                    <div class="grid grid-cols-12 items-center">
+
+                        <div class="col-span-3">
+                            नाम, थर <br>
+                            {{-- <strong>{{ $employee->name_nepali }}</strong> --}}
+                        </div>
+
+                        <div class="col-span-2">
+                            हस्ताक्षर <br>
+                            {{-- <img src="{{ $employee->getRedSignatureImage() }}" height="15" alt="Signature"> --}}
+                        </div>
+
+                        <div class="col-span-4 text-center">
+                            पद <br>
+                            {{-- <strong>{{ $employee->designation }}</strong> --}}
+                        </div>
+
+                        <div class="col-span-3 text-right">
+                            जारी मिति <br>
+                            <strong>{{ $applicant->approved_date }}</strong>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <div class="col-span-6 ">
+            <div class="card p-3">
+
+                {{-- HEADER --}}
+                <div class="grid grid-cols-12 items-center mb-2">
+
+                    {{-- Logo --}}
+                    <div class="col-span-3">
+                        <img src="{{ asset('assets/images/logo.png') }}" height="30" alt="Logo">
+                    </div>
+
+                    {{-- Office Title + Stamp --}}
+                    <div class="col-span-6 text-center relative">
+                        <img src="#" alt="Stamp" class="absolute right-2 top-0" height="30">
+
+                        <div class="text-red-600 font-bold text-xs leading-tight">
+                            <br>Dasharathchand Municipality, <br /> Office of Executive Municipal <br /> Gadi, Baitadi
+                        </div>
+                    </div>
+
+                    {{-- Applicant Photo --}}
+                    <div class="col-span-3 text-right">
+                        <img src="#" height="100" style="object-fit:contain" alt="Applicant Photo">
+                    </div>
+                </div>
+
+                {{-- CARD TITLE --}}
+                <div class="px-6 mt-1">
+                    <div class="text-white text-center text-xs font-bold py-2"
+                        style="background: {{ optional($applicant->disabilityType)->color }}">
+                        अपाङ्गता परिचय पत्र
+                    </div>
+                </div>
+
+                {{-- DETAILS --}}
+                <div class="mt-2 text-[8px] space-y-1">
+
+                    <div class="flex justify-between">
+                        <span>
+                            परिचयपत्र नं :-
+                            <strong>{{ str_pad($applicant->srn, 3, '0', STR_PAD_LEFT) }}</strong>
+                        </span>
+                        <span>
+                            परिचय पत्रको प्रकार :
+                            <strong class="text-base">
+                                {{ $applicant->disabilityType->name_nepali }}
+                            </strong>
+                        </span>
+                    </div>
+
+                    <div class="flex justify-between">
+                        <span>
+                            नाम, थर :-
+                            <strong>{{ $applicant->full_name_nep }}</strong>
+                        </span>
+                        <span>
+                            जन्म मिति :
+                            <strong>{{ $applicant->dob_nep }}</strong>
+                        </span>
+                    </div>
+
+                    <div class="flex justify-between">
+                        <span>
+                            ठेगाना :
+                            सुदूरपश्चिम प्रदेश, बैतडी जिल्ला,
+                            दशरथचन्द नगरपालिका वडा नं
+                            <strong>{{ $applicant->ward_no }}</strong>
+                        </span>
+                        <span>
+                            लिङ्ग :
+                            <strong>
+                                {{ $applicant->sex === 'male' ? 'पुरुष' : ($applicant->sex === 'female' ? 'महिला' : 'अन्य') }}
+                            </strong>
+                        </span>
+                    </div>
+
+                    <div class="flex justify-between">
+                        <span>
+                            प्रकृतिको आधारमा :
+                            <strong>{{ $applicant->incapacitatedBaseDisabilityType->name_nepali }}</strong>
+                        </span>
+                        <span>
+                            गम्भीरता :
+                            <strong>{{ $applicant->incapacitatedBaseDisabilityType->severity_name_nepali }}</strong>
+                        </span>
+                    </div>
+
+                    <div class="flex justify-between">
+                        <span>
+                            बाबु/आमा वा संरक्षक :
+                            <strong>{{ $applicant->guardian }}</strong>
+                        </span>
+                        <span>
+                            नागरिकता नं :
+                            <strong>{{ $applicant->citizenship_number }}</strong>
+                        </span>
+                    </div>
+                </div>
+
+                {{-- CERTIFICATION --}}
+                <div class="mt-3 text-[8px]">
+
+                    <div class="font-bold underline mb-1">
+                        परिचयपत्र प्रमाणित गर्ने :
+                    </div>
+
+                    <div class="grid grid-cols-12 items-center">
+
+                        <div class="col-span-3">
+                            नाम, थर <br>
+                            {{-- <strong>{{ $employee->name_nepali }}</strong> --}}
+                        </div>
+
+                        <div class="col-span-2">
+                            हस्ताक्षर <br>
+                            {{-- <img src="{{ $employee->getRedSignatureImage() }}" height="15" alt="Signature"> --}}
+                        </div>
+
+                        <div class="col-span-4 text-center">
+                            पद <br>
+                            {{-- <strong>{{ $employee->designation }}</strong> --}}
+                        </div>
+
+                        <div class="col-span-3 text-right">
+                            जारी मिति <br>
+                            <strong>{{ $applicant->approved_date }}</strong>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+</div>
 </div>
