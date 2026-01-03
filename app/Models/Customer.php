@@ -6,10 +6,14 @@ use App\Enums\CustomerStatus;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Spatie\Activitylog\LogOptions;
+use Spatie\Activitylog\Traits\LogsActivity;
+use Spatie\MediaLibrary\HasMedia;
+use Spatie\MediaLibrary\InteractsWithMedia;
 
-class Customer extends Model
+class Customer extends Model implements HasMedia
 {
-    use HasFactory, SoftDeletes;
+    use HasFactory, SoftDeletes, InteractsWithMedia, LogsActivity;
 
     /**
      * Mass assignable attributes
@@ -87,5 +91,15 @@ class Customer extends Model
     public function isSuspended(): bool
     {
         return $this->status === CustomerStatus::SUSPENDED;
+    }
+
+    // Enable automatic activity logging
+    public function getActivitylogOptions(): LogOptions
+    {
+        return LogOptions::defaults()
+            ->logAll()
+            ->useLogName('customer')
+            ->logOnlyDirty()
+            ->setDescriptionForEvent(fn(string $eventName) => "Customer has been {$eventName}");
     }
 }

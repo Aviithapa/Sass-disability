@@ -5,6 +5,7 @@ namespace App\Livewire\Customers;
 use App\Models\Customer as ModelsCustomer;
 use Livewire\Attributes\Computed;
 use Livewire\Attributes\Layout;
+use Livewire\Attributes\On;
 use Livewire\Attributes\Title;
 use Livewire\Attributes\Url;
 use Livewire\Component;
@@ -22,6 +23,8 @@ class Customer extends Component
     public $perPage = 10;
 
     protected $queryString = ['search', 'perPage'];
+
+    public ?int $updateId = null;
 
     public function updatingSearch()
     {
@@ -41,6 +44,23 @@ class Customer extends Component
             })
             ->latest()
             ->paginate($this->perPage);
+    }
+
+    public function confirmDelete(int $id)
+    {
+        $this->updateId = $id;
+
+        $this->dispatch('confirm-delete', id: $id);
+    }
+
+    #[On('item-destroy')]
+    public function delete(int $id)
+    {
+        $customer = ModelsCustomer::withTrashed()->find($id);
+
+        $customer->delete();
+
+        $this->dispatch('alert', status: 'success', message: 'Customer deleted successfully.');
     }
 
     #[Title('customers')]

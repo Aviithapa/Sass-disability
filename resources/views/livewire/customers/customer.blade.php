@@ -83,15 +83,15 @@
                                                                 <div wire:ignore>
                                                                     <a href="{{ route('dashboard.customers.show', $customer) }}"
                                                                         class="btn-icon font-success">
-                                                                        <i data-feather="eye"></i>
+                                                                        View
                                                                     </a>
                                                                 </div>
 
                                                                 <!-- Edit -->
                                                                 <div wire:ignore>
-                                                                    <a wire:click="edit({{ $customer->id }})"
+                                                                    <a href="{{ route('dashboard.customers.edit', ['id' => $customer->id]) }}"
                                                                         class="btn-icon font-info">
-                                                                        <i data-feather="edit"></i>
+                                                                        Edit
                                                                     </a>
                                                                 </div>
 
@@ -100,7 +100,7 @@
                                                                     <button
                                                                         wire:click="confirmDelete({{ $customer->id }})"
                                                                         class="btn-icon font-danger">
-                                                                        <i data-feather="trash-2"></i>
+                                                                        Delete
                                                                     </button>
                                                                 </div>
                                                             </td>

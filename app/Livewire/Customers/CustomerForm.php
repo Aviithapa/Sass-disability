@@ -5,16 +5,22 @@ namespace App\Livewire\Customers;
 use App\Enums\CustomerStatus;
 use App\Models\Customer;
 use App\Models\Municipality;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Title;
 use Livewire\Component;
 use Illuminate\Validation\Rule;
 use Livewire\Attributes\Computed;
+use Livewire\WithFileUploads;
 
 #[Layout('livewire.layouts.app')]
 class CustomerForm extends Component
 {
+    use WithFileUploads;
+
     public ?int $editingId = null;
+    public $customer;
 
     public string $name = '';
     public string $email = '';
@@ -26,9 +32,21 @@ class CustomerForm extends Component
     public ?int $district_id = null;
     public ?int $municipality_id = null;
 
+    public $logo;
+
     public string $status = CustomerStatus::INACTIVE->value;
 
-    #[Computed()]
+    public function mount($id = null)
+    {
+        $this->editingId = $id;
+
+        if ($this->editingId) {
+            $this->customer = Customer::findOrFail($this->editingId);
+            $this->loadData();
+        }
+    }
+
+    #[Computed]
     public function municipalities()
     {
         return Municipality::select('id', 'name_en')->orderBy('name_en')->get();
@@ -42,42 +60,66 @@ class CustomerForm extends Component
             'phone' => ['required', 'string', 'max:20'],
             'website' => ['nullable', 'url'],
             'address' => ['required', 'string'],
-
             'municipality_id' => ['required', 'exists:municipalities,id'],
-
+            'logo' => $this->editingId ? 'nullable|image|mimes:jpg,jpeg,png|max:2048' : 'required|image|mimes:jpg,jpeg,png|max:4096',
             'status' => ['required', Rule::in(array_column(CustomerStatus::cases(), 'value'))],
         ];
+    }
+
+    public function loadData()
+    {
+        $c = $this->customer;
+        $this->name = $c->name;
+        $this->email = $c->email;
+        $this->phone = $c->phone;
+        $this->address = $c->address;
+        $this->website = $c->website;
+        $this->municipality_id = $c->municipality_id;
+        $this->status = $c->status->value;
+
     }
 
     public function save()
     {
         $this->validate();
 
-        $data = [
-            'name' => $this->name,
-            'email' => $this->email,
-            'phone' => $this->phone,
-            'website' => $this->website,
-            'address' => $this->address,
-            'province_id' => $this->province_id,
-            'district_id' => $this->district_id,
-            'municipality_id' => $this->municipality_id,
-            'status' => $this->status,
-        ];
+        try {
 
-        if ($this->editingId) {
-            Customer::findOrFail($this->editingId)->update($data);
-            $this->dispatch('alert', status: 'success', message: 'Customer has been created successfully.');
-        } else {
-            Customer::create($data);
-            $this->dispatch('alert', status: 'success', message: 'Customer has been updated successfully.');
+            $municipality = Municipality::with('district')->findOrFail($this->municipality_id);
+            $data = [
+                'name' => $this->name,
+                'email' => $this->email,
+                'phone' => $this->phone,
+                'website' => $this->website,
+                'address' => $this->address,
+                'province_id' => $municipality->district->province_id,
+                'district_id' => $municipality->district->id,
+                'municipality_id' => $this->municipality_id,
+                'status' => $this->status,
+            ];
+
+            if ($this->editingId) {
+                $customer = Customer::findOrFail($this->editingId)->update($data);
+            } else {
+                $customer = Customer::create($data);
+            }
+
+            if ($this->logo) {
+                $customer->clearMediaCollection('logo');
+                $customer->addMedia($this->logo)->toMediaCollection('logo');
+            }
+            $this->resetInput();
+            $this->dispatch('alert', status: 'success', message: 'Customer saved successfully.');
+
+            return redirect()->route('dashboard.customers.index');
+        } catch (\Exception $e) {
+            DB::rollBack();
+            Log::error('Applicant Save Error: ' . $e->getMessage(), [
+                'trace' => $e->getTraceAsString(),
+            ]);
+            $this->dispatch('alert', status: 'error', message: 'Failed to save applicant. Please try again.');
         }
-
-        $this->resetInput();
-
-        return redirect()->route('dashboard.customers.index');
     }
-
 
     public function resetInput()
     {
@@ -92,7 +134,6 @@ class CustomerForm extends Component
         $this->municipality_id = null;
         $this->status = CustomerStatus::INACTIVE->value;
     }
-
 
     #[Title('customers')]
     public function render()
