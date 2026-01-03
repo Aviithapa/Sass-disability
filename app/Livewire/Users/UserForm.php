@@ -27,6 +27,8 @@ class UserForm extends Component
     public ?int $role_id = null;
     public ?string $password = null;
     public ?string $password_confirmation = null;
+    public ?int $customer_id = null;
+
 
     protected function rules()
     {
@@ -45,6 +47,12 @@ class UserForm extends Component
         return Role::select('id', 'name')->orderBy('name')->get();
     }
 
+    #[Computed]
+    public function customers()
+    {
+        return Customer::select('id', 'name')->orderBy('name')->get();
+    }
+
     public function save()
     {
         $this->validate();
@@ -55,6 +63,7 @@ class UserForm extends Component
             'phone' => $this->phone,
             'email_verified_at' => now(),
             'status' => 'active',
+            'customer_id' => $this->customer_id
         ];
 
         if (!empty($this->password)) {

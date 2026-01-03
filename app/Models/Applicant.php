@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -21,6 +22,34 @@ class Applicant extends Model implements HasMedia
         'daily_work_without_other_help' => 'array',
         'daily_work_with_other_help' => 'array',
     ];
+
+    protected static function booted()
+    {
+        static::creating(function ($applicant) {
+            if (!$applicant->customer_id && auth()->check()) {
+                $applicant->customer_id = auth()->user()->customer_id;
+            }
+        });
+
+        static::addGlobalScope('customer', function (Builder $builder) {
+            if (!auth()->check()) {
+                $builder->whereRaw('1 = 0');
+                return;
+            }
+
+            $user = auth()->user();
+
+            if ($user->hasRole('Super Admin')) {
+                return;
+            }
+
+            if ($user->customer_id) {
+                $builder->where('customer_id', $user->customer_id);
+            } else {
+                $builder->whereRaw('1 = 0');
+            }
+        });
+    }
 
     public function addresses()
     {

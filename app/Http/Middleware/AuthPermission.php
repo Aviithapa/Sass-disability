@@ -44,7 +44,7 @@ class AuthPermission
 
         $permission = match ($action) {
             'index', 'show' => "view_{$resource}",
-            'create', 'store' => "create_{$resource}",
+            'create', 'store' => "add_{$resource}",
             'edit', 'update' => "edit_{$resource}",
             'delete', 'destroy' => "delete_{$resource}",
             default => null,

@@ -3,6 +3,7 @@
 namespace App\Livewire\Users;
 
 use App\Models\User as ModelsUser;
+use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Computed;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Title;
@@ -36,11 +37,19 @@ class User extends Component
     #[Computed]
     public function users()
     {
-        return ModelsUser::where(function ($q) {
-                $q->where('name', 'like', "%{$this->search}%");
-            })
-            ->latest()
-            ->paginate($this->perPage);
+        $user = Auth::user();
+        $query = ModelsUser::query()->where(function ($q) {
+            $q->where('name', 'like', "%{$this->search}%");
+        });
+        if ($user->hasAnyRole(['User', 'Admin'])) {
+            if ($user && $user->customer_id) {
+                $query->where('customer_id', $user->customer_id);
+            } else {
+                $query->whereRaw('1 = 0');
+            }
+        }
+
+        return $query->latest()->paginate($this->perPage);
     }
 
     #[Title('users')]

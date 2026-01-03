@@ -69,7 +69,6 @@
                         </div>
 
 
-                        <!-- Municipality -->
                         <div class="col-span-6 sm:col-span-6">
                             <label>Role <span class="txt-danger">*</span></label>
                             <select id="role" wire:model.defer="role_id" class="form-control select2">
@@ -81,6 +80,21 @@
                                 @endforeach
                             </select>
                             @error('role_id')
+                                <span class="font-danger">{{ $message }}</span>
+                            @enderror
+                        </div>
+
+                        <div class="col-span-6 sm:col-span-6">
+                            <label>Customer <span class="txt-danger">*</span></label>
+                            <select id="customer" wire:model.defer="customer_id" class="form-control select2">
+                                <option value="">Select Customer</option>
+                                @foreach ($this->customers as $customer)
+                                    <option value="{{ $customer->id }}">
+                                        {{ $customer->name }}
+                                    </option>
+                                @endforeach
+                            </select>
+                            @error('customer_id')
                                 <span class="font-danger">{{ $message }}</span>
                             @enderror
                         </div>

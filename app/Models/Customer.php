@@ -18,17 +18,7 @@ class Customer extends Model implements HasMedia
     /**
      * Mass assignable attributes
      */
-    protected $fillable = [
-        'name',
-        'email',
-        'phone',
-        'website',
-        'address',
-        'province_id',
-        'district_id',
-        'municipality_id',
-        'status',
-    ];
+    protected $fillable = ['name', 'email', 'phone', 'website', 'address', 'province_id', 'district_id', 'municipality_id', 'status'];
 
     /**
      * Casts
@@ -61,20 +51,7 @@ class Customer extends Model implements HasMedia
      */
     public function users()
     {
-        return $this->belongsToMany(User::class, 'customer_user')
-                    ->withPivot('role_id')
-                    ->withTimestamps();
-    }
-
-
-    /**
-     * Only admins of this customer
-     */
-    public function admins()
-    {
-        return $this->users()->wherePivotIn('role_id', function($query) {
-            $query->select('id')->from('roles')->where('name', 'Admin');
-        });
+        return $this->belongsToMany(User::class);
     }
 
     /**
@@ -96,10 +73,6 @@ class Customer extends Model implements HasMedia
     // Enable automatic activity logging
     public function getActivitylogOptions(): LogOptions
     {
-        return LogOptions::defaults()
-            ->logAll()
-            ->useLogName('customer')
-            ->logOnlyDirty()
-            ->setDescriptionForEvent(fn(string $eventName) => "Customer has been {$eventName}");
+        return LogOptions::defaults()->logAll()->useLogName('customer')->logOnlyDirty()->setDescriptionForEvent(fn(string $eventName) => "Customer has been {$eventName}");
     }
 }

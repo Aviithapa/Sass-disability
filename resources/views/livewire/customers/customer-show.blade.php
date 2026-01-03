@@ -8,26 +8,25 @@
                         <div class="user-image">
                             <div class="avatar">
                                 <div class="common-align">
-                                    <div><img id="output" src="../assets/images/dashboard-11/user/12.jpg"
+                                    <div><img id="output" src="{{ $customer->getFirstMediaUrl('logo') }}"
                                             alt="Profile Image">
-                                        <input type="file" accept="image/*" onchange="loadFile(event)">
                                         <div class="icon-wrapper" id="cancelButton"><i
                                                 class="icofont icofont-error"></i></div>
                                         <div class="icon-wrapper"><i class="icofont icofont-pencil-alt-5"></i></div>
                                     </div>
-                                    <div class="user-designation"><a target="_blank" href="">William C.
-                                            Jennings</a>
+                                    <div class="user-designation"><a target="_blank" href=""
+                                            class="font-primary">{{ $customer->name }}</a>
                                         <div class="desc">Designer</div>
                                     </div>
                                 </div>
                                 <div class="follow">
                                     <div>
-                                        <div class="follow-num counter" data-target="258690">258690</div>
-                                        <span>Follower</span>
+                                        <div class="follow-num counter font-primary" data-target="258690">10</div>
+                                        <span>Users</span>
                                     </div>
                                     <div>
-                                        <div class="follow-num counter" data-target="659887">659887</div>
-                                        <span>Following</span>
+                                        <div class="follow-num counter font-primary" data-target="659887">659887</div>
+                                        <span>Applicants</span>
                                     </div>
                                 </div>
                             </div>
@@ -40,70 +39,31 @@
                 <div class="card user-bio">
                     <div class="card-body">
                         <div class="grid grid-cols-12 gap-3">
-                            <div class="col-span-12">
-                                <div
-                                    class="ttl-info text-start [@media(max-width:576px)]:items-start [@media(max-width:576px)]:pb-[12px]">
-                                    <h6> <i class="fa-solid fa-user-tie pe-2"></i>&nbsp;Bio</h6><span
-                                        class="mb-3">Over five years of experience creating visually attractive and
-                                        user-friendly websites has given me a passion for creating unique and creative
-                                        websites. skilled in fusing cutting-edge online technologies with beautiful
-                                        design concepts to create amazing user experiences. robust history in front-end
-                                        development, UI/UX, and graphic design. highly skilled at solving problems, has
-                                        a keen eye for detail, and can collaborate with others in a hectic
-                                        setting.</span>
-                                </div>
-                            </div>
+
                             <div class="col-span-3 lg:col-span-4 md:col-span-6 sm:col-span-12">
                                 <div class="ttl-info text-start">
                                     <h6><i class="fa-solid fa-envelope pe-2"></i>&nbsp;Email</h6>
-                                    <span>william@jourrapide.com</span>
+                                    <span>{{ $customer->email }}</span>
                                 </div>
                             </div>
                             <div class="col-span-3 lg:col-span-4 md:col-span-6 sm:col-span-12">
                                 <div class="ttl-info text-start">
-                                    <h6><i class="fa-solid fa-calendar-days pe-2"></i>Birthday Date</h6><span>02 January
-                                        2000</span>
+                                    <h6><i class="fa-solid fa-calendar-days pe-2"></i>Website</h6><span>
+                                        {{ $customer->website }}</span>
                                 </div>
                             </div>
                             <div class="col-span-3 lg:col-span-4 md:col-span-6 sm:col-span-12">
                                 <div class="ttl-info text-start">
-                                    <h6><i class="fa-solid fa-phone pe-2"></i>Contact Us</h6><span>India +91
-                                        123-456-7890</span>
+                                    <h6><i class="fa-solid fa-phone pe-2"></i>Contact Us</h6><span>
+                                        {{ $customer->phone }}
+                                    </span>
                                 </div>
                             </div>
                             <div class="col-span-3 lg:col-span-4 md:col-span-6 sm:col-span-12">
                                 <div class="ttl-info text-start pb-0">
-                                    <h6><i class="fa-solid fa-location-arrow pe-2"></i>Location</h6><span>B69 Libby
-                                        Street Beverly Hills</span>
-                                </div>
-                            </div>
-                            <div class="col-span-12">
-                                <div class="common-flex justify-center">
-                                    <div class="social-media" data-intro="This is your social details">
-                                        <ul class="list-inline">
-                                            <li class="list-inline-item" data-bs-toggle="tooltip"
-                                                data-bs-placement="top" data-tooltip="Facebook"
-                                                style="position: relative;"><a href="https://www.facebook.com/"
-                                                    target="_blank"><i class="fa-brands fa-facebook-f"></i></a></li>
-                                            <li class="list-inline-item" data-bs-toggle="tooltip"
-                                                data-bs-placement="top" data-tooltip="Google+"
-                                                style="position: relative;"><a href="https://accounts.google.com/"
-                                                    target="_blank"><i class="fa-brands fa-google-plus-g"></i></a></li>
-                                            <li class="list-inline-item" data-bs-toggle="tooltip"
-                                                data-bs-placement="top" data-tooltip="X (Twitter)"
-                                                style="position: relative;"><a href="https://twitter.com/"
-                                                    target="_blank"><i class="fa-brands fa-x-twitter"></i></a></li>
-                                            <li class="list-inline-item" data-bs-toggle="tooltip"
-                                                data-bs-placement="top" data-tooltip="Instagram"
-                                                style="position: relative;"><a href="https://www.instagram.com/"
-                                                    target="_blank"><i class="fa-brands fa-instagram"></i></a></li>
-                                            <li class="list-inline-item" data-bs-toggle="tooltip"
-                                                data-bs-placement="top" data-tooltip="RSS" style="position: relative;">
-                                                <a href="https://rss.app/" target="_blank"><i
-                                                        class="fa-solid fa-share-nodes"></i></a>
-                                            </li>
-                                        </ul>
-                                    </div>
+                                    <h6><i class="fa-solid fa-location-arrow pe-2"></i>Location</h6><span>
+                                        {{ $customer->address }}
+                                    </span>
                                 </div>
                             </div>
                         </div>
@@ -139,7 +99,7 @@
                                                 <div class="product-icons"><i class="fa-regular fa-bell"></i></div>
                                             </div>
                                             <div class="product-tab-content">
-                                                <h6>Notifications</h6>
+                                                <h6>Users</h6>
                                             </div>
                                         </a></li>
                                     <li class="nav-item"><a class="tab-link" data-tabfilter="4">
@@ -654,99 +614,78 @@
                                     <div class="tab-pan fade" data-tabcontent="3">
                                         <div class="card">
                                             <div class="card-header">
-                                                <h5>Notifications</h5>
+                                                <h5>Users</h5>
                                             </div>
                                             <div class="card-body">
                                                 <div class="user-notifications">
-                                                    <h6>Today </h6>
-                                                    <ul>
-                                                        <li>
-                                                            <div class="[@media(max-width:500px)]:flex-wrap"><img
-                                                                    class="max-w-full"
-                                                                    src="../assets/images/dashboard-11/user/12.jpg"
-                                                                    alt="user">
-                                                                <div>
-                                                                    <p>Weekly check-in session arranged<span
-                                                                            class="ps-2">2h ago</span></p>
-                                                                    <span>August 30, 2025 at 10:00 AM has been set aside
-                                                                        for the weekly check-in meeting.</span>
-                                                                </div>
-                                                            </div>
-                                                        </li>
-                                                        <li>
-                                                            <div class="[@media(max-width:500px)]:flex-wrap"> <img
-                                                                    class="max-w-full"
-                                                                    src="../assets/images/dashboard-11/user/1.jpg"
-                                                                    alt="user">
-                                                                <div>
-                                                                    <p>Finishing the wireframing phase<span
-                                                                            class="ps-2">5h ago</span></p>
-                                                                    <span>High-fidelity mockups will be created by the
-                                                                        design team.</span>
-                                                                </div>
-                                                            </div>
-                                                        </li>
-                                                        <li>
-                                                            <div class="[@media(max-width:500px)]:flex-wrap"> <img
-                                                                    class="max-w-full"
-                                                                    src="../assets/images/dashboard-11/user/5.jpg"
-                                                                    alt="user">
-                                                                <div>
-                                                                    <p>Customer input received<span class="ps-2">10h
-                                                                            ago</span></p><span>Before august 25, 2025,
-                                                                        the design team will deliver updated
-                                                                        mockups.</span>
-                                                                </div>
-                                                            </div>
-                                                        </li>
-                                                    </ul>
-                                                    <h6>Yesterday</h6>
-                                                    <ul>
-                                                        <li>
-                                                            <div class="[@media(max-width:500px)]:flex-wrap"> <img
-                                                                    class="max-w-full"
-                                                                    src="../assets/images/dashboard-11/user/2.jpg"
-                                                                    alt="user">
-                                                                <div>
-                                                                    <p>Scheduled usability testing<span
-                                                                            class="ps-2">Yesterday</span></p><span>We
-                                                                        will collect user input and fix any problems
-                                                                        found during the testing process.</span>
-                                                                </div>
-                                                            </div>
-                                                        </li>
-                                                        <li>
-                                                            <div class="[@media(max-width:500px)]:flex-wrap"> <img
-                                                                    class="max-w-full"
-                                                                    src="../assets/images/dashboard-11/user/4.jpg"
-                                                                    alt="user">
-                                                                <div>
-                                                                    <p>Meeting for the final client review<span
-                                                                            class="ps-2">Yesterday</span></p>
-                                                                    <span>Reviewing the finished website and making any
-                                                                        final tweaks before its official debut is the
-                                                                        aim of the meeting.</span>
-                                                                </div>
-                                                            </div>
-                                                        </li>
-                                                    </ul>
-                                                    <h6>18 Feb</h6>
-                                                    <ul>
-                                                        <li>
-                                                            <div class="[@media(max-width:500px)]:flex-wrap"> <img
-                                                                    class="max-w-full"
-                                                                    src="../assets/images/dashboard-11/user/7.jpg"
-                                                                    alt="user">
-                                                                <div>
-                                                                    <p>Confirmed date of website launch<span
-                                                                            class="ps-2">18 Feb</span></p><span>Plans
-                                                                        are in place to guarantee a successful and
-                                                                        seamless launch.Keep checking back for further
-                                                                        information.</span>
-                                                                </div>
-                                                            </div>
-                                                        </li>
-                                                    </ul>
+                                                    <div class="card heading-space">
+
+                                                        <table class="table dataTable"
+                                                            aria-describedby="main-task-table_info">
+
+                                                            <thead>
+                                                                <tr role="row">
+                                                                    <th>#</th>
+                                                                    <th>{{ __('name') }}</th>
+                                                                    <th>{{ __('email') }}</th>
+                                                                    <th>{{ __('phone') }}</th>
+                                                                    <th>{{ __('status') }}</th>
+                                                                    <th>{{ __('actions') }}</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody>
+                                                                @foreach ($this->customer->users as $index => $customer)
+                                                                    <tr>
+                                                                        <td>
+
+
+
+                                                                        </td>
+
+                                                                        <td>{{ $customer->name }}
+                                                                        </td>
+                                                                        <td>{{ $customer->email }}
+                                                                        </td>
+                                                                        <td>{{ $customer->phone }}
+                                                                        </td>
+                                                                        <td>{{ $customer->status }}
+                                                                        </td>
+                                                                        <td class="flex gap-2">
+                                                                            <div wire:ignore>
+                                                                                <a href="{{ route('dashboard.users.show', $customer) }}"
+                                                                                    class="btn-icon font-success">
+                                                                                    <i data-feather="eye"></i>
+                                                                                </a>
+                                                                            </div>
+
+                                                                            <!-- Edit -->
+                                                                            <div wire:ignore>
+                                                                                <a wire:click="edit({{ $customer->id }})"
+                                                                                    class="btn-icon font-info">
+                                                                                    <i data-feather="edit"></i>
+                                                                                </a>
+                                                                            </div>
+
+                                                                            <!-- Delete -->
+                                                                            <div wire:ignore>
+                                                                                <button
+                                                                                    wire:click="confirmDelete({{ $customer->id }})"
+                                                                                    class="btn-icon font-danger">
+                                                                                    <i data-feather="trash-2"></i>
+                                                                                </button>
+                                                                            </div>
+                                                                        </td>
+
+
+
+
+                                                                    </tr>
+                                                                @endforeach
+
+                                                            </tbody>
+                                                            <tfoot></tfoot>
+                                                        </table>
+                                                    </div>
                                                 </div>
                                             </div>
                                         </div>

@@ -5,7 +5,9 @@ namespace App\Livewire\Customers;
 use App\Enums\CustomerStatus;
 use App\Models\Customer;
 use App\Models\Municipality;
+use App\Models\User;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Title;
@@ -13,6 +15,7 @@ use Livewire\Component;
 use Illuminate\Validation\Rule;
 use Livewire\Attributes\Computed;
 use Livewire\WithFileUploads;
+use Spatie\Permission\Models\Role;
 
 #[Layout('livewire.layouts.app')]
 class CustomerForm extends Component
@@ -76,7 +79,6 @@ class CustomerForm extends Component
         $this->website = $c->website;
         $this->municipality_id = $c->municipality_id;
         $this->status = $c->status->value;
-
     }
 
     public function save()
@@ -84,7 +86,6 @@ class CustomerForm extends Component
         $this->validate();
 
         try {
-
             $municipality = Municipality::with('district')->findOrFail($this->municipality_id);
             $data = [
                 'name' => $this->name,
@@ -102,6 +103,21 @@ class CustomerForm extends Component
                 $customer = Customer::findOrFail($this->editingId)->update($data);
             } else {
                 $customer = Customer::create($data);
+                $user = User::where('email', $this->email)->first();
+
+                if (!$user) {
+                    $user = User::create([
+                        'name' => $this->name,
+                        'email' => $this->email,
+                        'phone' => $this->phone,
+                        'password' => Hash::make('password@123'), // or random password
+                        'status' => 'active',
+                        'customer_id' => $customer->id,
+                    ]);
+
+                    // Assign ADMIN role
+                    $user->assignRole('admin');
+                }
             }
 
             if ($this->logo) {

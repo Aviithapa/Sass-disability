@@ -3,9 +3,16 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+
+use App\Enums\RoleEnum;
+use App\Models\Scopes\OwnedDataScope;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+use Spatie\Permission\Models\Role;
 use Spatie\Permission\Traits\HasRoles;
 
 class User extends Authenticatable
@@ -18,7 +25,7 @@ class User extends Authenticatable
      *
      * @var list<string>
      */
-    protected $fillable = ['name', 'email', 'password', 'phone', 'status'];
+    protected $fillable = ['name', 'email', 'password', 'phone', 'status', 'customer'];
 
     /**
      * The attributes that should be hidden for serialization.
@@ -41,21 +48,23 @@ class User extends Authenticatable
         ];
     }
 
+    protected static function booted()
+    {
+
+        static::creating(function ($user) {
+            if (!$user->customer_id && auth()->check()) {
+                $user->customer_id = auth()->user()->customer_id;
+            }
+        });
+    }
+
     public function profile()
     {
         return $this->hasOne(UserProfile::class);
     }
 
-    public function customers()
+    public function customer()
     {
-        return $this->belongsToMany(Customer::class, 'customer_user')
-                    ->withPivot('role_id')
-                    ->withTimestamps();
+        return $this->belongsTo(Customer::class);
     }
-
-    public function customerRole(Customer $customer)
-    {
-        return $this->customers()->where('customer_id', $customer->id)->first()->pivot->role_id ?? null;
-    }
-
 }
