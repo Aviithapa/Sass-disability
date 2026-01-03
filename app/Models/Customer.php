@@ -54,6 +54,14 @@ class Customer extends Model implements HasMedia
         return $this->hasMany(User::class, 'customer_id');
     }
 
+     /**
+     * Customers applicants to this customer
+     */
+    public function applicants()
+    {
+        return $this->hasMany(Applicant::class);
+    }
+
     /**
      * Check if customer is active
      */
