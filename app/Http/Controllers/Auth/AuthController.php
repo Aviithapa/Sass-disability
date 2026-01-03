@@ -51,21 +51,21 @@ class AuthController extends Controller
         if (Auth::attempt([$field => $login, 'password' => $password], $remember)) {
             $user = Auth::user();
 
-            // if ($user->status !== 'active') {
-            //     $otp = random_int(10000, 99999);
-            //     $user->update([
-            //         'email_verification_token' => $otp,
-            //         'phone_otp' => $otp,
-            //     ]);
-            //     $user->notify(new RegistrationNotification($user));
+            if ($user->status !== 'active') {
+                // $otp = random_int(10000, 99999);
+                // $user->update([
+                //     'email_verification_token' => $otp,
+                //     'phone_otp' => $otp,
+                // ]);
+                // $user->notify(new RegistrationNotification($user));
 
-            //     session(['otp_user_id' => $user->id]);
+                // session(['otp_user_id' => $user->id]);
 
-            //     Auth::logout(); // Don’t keep them logged in yet
+                Auth::logout(); // Don’t keep them logged in yet
 
-            //     return redirect()->route('auth.otp')
-            //     ->with('status', __('Your account is not activated. A new OTP has been sent to verify your account.'));
-            // }
+                return redirect()->back()
+                ->with('status', __('Your account is not activated.'));
+            }
 
             $request->session()->regenerate();
             RateLimiter::clear($throttleKey);

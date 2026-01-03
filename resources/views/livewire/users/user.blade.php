@@ -80,7 +80,7 @@
                                                                 <div wire:ignore>
                                                                     <a href="{{ route('dashboard.users.show', $customer) }}"
                                                                         class="btn-icon font-success">
-                                                                        <i data-feather="eye"></i>
+                                                                        view
                                                                     </a>
                                                                 </div>
 
@@ -88,7 +88,7 @@
                                                                 <div wire:ignore>
                                                                     <a wire:click="edit({{ $customer->id }})"
                                                                         class="btn-icon font-info">
-                                                                        <i data-feather="edit"></i>
+                                                                        edit
                                                                     </a>
                                                                 </div>
 
@@ -97,7 +97,7 @@
                                                                     <button
                                                                         wire:click="confirmDelete({{ $customer->id }})"
                                                                         class="btn-icon font-danger">
-                                                                        <i data-feather="trash-2"></i>
+                                                                        Delete
                                                                     </button>
                                                                 </div>
                                                             </td>

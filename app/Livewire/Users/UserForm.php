@@ -29,6 +29,10 @@ class UserForm extends Component
     public ?string $password_confirmation = null;
     public ?int $customer_id = null;
 
+    public function mount()
+    {
+        $this->loadData();
+    }
 
     protected function rules()
     {
@@ -39,6 +43,16 @@ class UserForm extends Component
             'role_id' => ['required', 'exists:roles,id'],
             'password' => [$this->editingId ? 'nullable' : 'required', 'confirmed', 'min:8'],
         ];
+    }
+
+    public function loadData()
+    {
+        $a = $this->user;
+        $this->name = $a->user;
+        $this->email = $a->email;
+        $this->role_id = $a->role;
+        $this->phone = $a->phone;
+        $this->customer_id = $a->customer_id;
     }
 
     #[Computed]
@@ -63,7 +77,7 @@ class UserForm extends Component
             'phone' => $this->phone,
             'email_verified_at' => now(),
             'status' => 'active',
-            'customer_id' => $this->customer_id
+            'customer_id' => $this->customer_id,
         ];
 
         if (!empty($this->password)) {

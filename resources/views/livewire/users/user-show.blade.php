@@ -65,7 +65,7 @@
                 </div>
             </div>
             <div class="col-span-8 xl:col-span-12">
-                <form class="card">
+                <form class="card" wire:submit.prevent="update">
                     <div class="card-header">
                         <h5 class="card-title">Edit Profile</h5>
                         <div class="card-options"><a class="card-options-collapse" href="#"
@@ -77,74 +77,57 @@
                         <div class="grid grid-cols-12 card-gap custom-input">
                             <div class="col-span-5 xxl:col-span-12 box-col-12">
                                 <div class="mb-3">
-                                    <label class="form-label" for="companyName">Company</label>
-                                    <input class="form-control" id="companyName" type="text" placeholder="Company">
+                                    <label class="form-label" for="name">Name</label>
+                                    <input type="text" wire:model.defer="name" class="form-control">
+                                    @error('name')
+                                        <span class="font-danger">{{ $message }}</span>
+                                    @enderror
                                 </div>
                             </div>
                             <div class="col-span-3 xxl:col-span-6 sm:col-span-12 box-col-6">
                                 <div class="mb-3">
-                                    <label class="form-label" for="customUsername">Username</label>
-                                    <input class="form-control" id="customUsername" type="text"
-                                        placeholder="Username">
+                                    <label class="form-label" for="customUsername">Email</label>
+                                    <input type="email" wire:model.defer="email" class="form-control">
+                                    @error('email')
+                                        <span class="font-danger">{{ $message }}</span>
+                                    @enderror
                                 </div>
                             </div>
                             <div class="col-span-4 xxl:col-span-6 sm:col-span-12 box-col-6">
                                 <div class="mb-3">
-                                    <label class="form-label" for="customAddress">Email Address</label>
-                                    <input class="form-control" id="customAddress" type="email" placeholder="Email">
+                                    <label class="form-label" for="customAddress">Phone</label>
+                                    <input type="text" wire:model.defer="phone" class="form-control">
+                                    @error('phone')
+                                        <span class="font-danger">{{ $message }}</span>
+                                    @enderror
                                 </div>
                             </div>
                             <div class="col-span-6 sm:col-span-12">
-                                <div class="mb-3">
-                                    <label class="form-label" for="customFirstName">First Name</label>
-                                    <input class="form-control" id="customFirstName" type="text"
-                                        placeholder="Company">
-                                </div>
+                                <label>Role <span class="txt-danger">*</span></label>
+                                <select wire:model.defer="role_id" class="form-control select2">
+                                    <option value="">Select Role</option>
+                                    @foreach ($this->roles as $role)
+                                        <option value="{{ $role->id }}">{{ $role->name }}</option>
+                                    @endforeach
+                                </select>
+                                @error('role_id')
+                                    <span class="font-danger">{{ $message }}</span>
+                                @enderror
                             </div>
+
                             <div class="col-span-6 sm:col-span-12">
-                                <div class="mb-3">
-                                    <label class="form-label" for="customLastName">Last Name</label>
-                                    <input class="form-control" id="customLastName" type="text"
-                                        placeholder="Last name">
-                                </div>
+                                <label>Customer <span class="txt-danger">*</span></label>
+                                <select wire:model.defer="customer_id" class="form-control select2">
+                                    <option value="">Select Customer</option>
+                                    @foreach ($this->customers as $customer)
+                                        <option value="{{ $customer->id }}">{{ $customer->name }}</option>
+                                    @endforeach
+                                </select>
+                                @error('customer_id')
+                                    <span class="font-danger">{{ $message }}</span>
+                                @enderror
                             </div>
-                            <div class="col-span-12">
-                                <div class="mb-3">
-                                    <label class="form-label" for="customAddress">Address</label>
-                                    <textarea class="form-control" id="customAddress" type="text" rows="2.5" placeholder="Home address"></textarea>
-                                </div>
-                            </div>
-                            <div class="col-span-4 xxl:col-span-6 sm:col-span-12 box-col-6">
-                                <div class="mb-3">
-                                    <label class="form-label" for="customCity">City</label>
-                                    <input class="form-control" id="customCity" type="text" placeholder="City">
-                                </div>
-                            </div>
-                            <div class="col-span-3 xxl:col-span-6 sm:col-span-12 box-col-6">
-                                <div class="mb-3">
-                                    <label class="form-label" for="customPostalCode">Postal Code</label>
-                                    <input class="form-control" id="customPostalCode" type="number"
-                                        placeholder="Postal code">
-                                </div>
-                            </div>
-                            <div class="col-span-5 xxl:col-span-12 box-col-12">
-                                <div class="mb-3">
-                                    <label class="form-label" for="customCountry">Country</label>
-                                    <select class="form-control btn-square" id="customCountry">
-                                        <option value="0">--Select--</option>
-                                        <option value="1">Germany</option>
-                                        <option value="2">Canada</option>
-                                        <option value="3">Usa</option>
-                                        <option value="4">Aus</option>
-                                    </select>
-                                </div>
-                            </div>
-                            <div class="col-span-12">
-                                <div>
-                                    <label class="form-label" for="aboutMeDesc">About Me</label>
-                                    <textarea class="form-control" id="aboutMeDesc" rows="4" placeholder="Enter about your description"></textarea>
-                                </div>
-                            </div>
+
                         </div>
                     </div>
                     <div class="card-footer text-end">

@@ -21,6 +21,7 @@ return new class extends Migration
 
             $table->enum('status', ['active', 'inactive', 'suspended', 'pending'])->default('inactive');
             $table->rememberToken(); // Adds remember_token
+            $table->softDeletes();
             $table->timestamps();
         });
 

@@ -11,7 +11,7 @@
     "Forgot password?": "Forgot password?",
     "Sign in": "Sign in",
     "Too many login attempts. Please try again in :seconds seconds.": "Too many login attempts. Please try again in :seconds seconds.",
-    "Your account is not activated. A new OTP has been sent to verify your account.": "Your account is not activated. A new OTP has been sent to verify your account.",
+    "Your account is not activated.": "Your account is not activated.",
     "The provided credentials do not match our records.": "The provided credentials do not match our records.",
     "Email or phone number is required.": "Email or phone number is required.",
     "Enter a valid email or phone number.": "Enter a valid email or phone number.",
