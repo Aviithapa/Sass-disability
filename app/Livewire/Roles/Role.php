@@ -87,7 +87,6 @@ class Role extends Component
         foreach ($this->permissions as $permission) {
             // Split permission name by underscore
             $parts = explode('_', $permission->name);
-            $group = ucfirst($parts[count($parts) - 1] === 'users' ? 'Users' : $parts[count($parts) - 1]);
 
             // Or better: take last part or the suffix you want as group
             // For example: view_users => group "Users", action "view"

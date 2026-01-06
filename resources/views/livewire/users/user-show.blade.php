@@ -75,7 +75,7 @@
                     </div>
                     <div class="card-body">
                         <div class="grid grid-cols-12 card-gap custom-input">
-                            <div class="col-span-5 xxl:col-span-12 box-col-12">
+                            <div class="col-span-6 xxl:col-span-12 box-col-12">
                                 <div class="mb-3">
                                     <label class="form-label" for="name">Name</label>
                                     <input type="text" wire:model.defer="name" class="form-control">
@@ -84,7 +84,34 @@
                                     @enderror
                                 </div>
                             </div>
-                            <div class="col-span-3 xxl:col-span-6 sm:col-span-12 box-col-6">
+                            <div class="col-span-6 xxl:col-span-12 box-col-12">
+                                <div class="mb-3">
+                                    <label class="form-label" for="name">Name Nepali</label>
+                                    <input type="text" wire:model.defer="name_nepali" class="form-control">
+                                    @error('name_nepali')
+                                        <span class="font-danger">{{ $message }}</span>
+                                    @enderror
+                                </div>
+                            </div>
+                            <div class="col-span-6 xxl:col-span-12 box-col-12">
+                                <div class="mb-3">
+                                    <label class="form-label" for="designation">Designation</label>
+                                    <input type="text" wire:model.defer="designation" class="form-control">
+                                    @error('designation')
+                                        <span class="font-danger">{{ $message }}</span>
+                                    @enderror
+                                </div>
+                            </div>
+                            <div class="col-span-6 xxl:col-span-12 box-col-12">
+                                <div class="mb-3">
+                                    <label class="form-label" for="designation_nepali">Designation Nepali</label>
+                                    <input type="text" wire:model.defer="designation_nepali" class="form-control">
+                                    @error('designation_nepali')
+                                        <span class="font-danger">{{ $message }}</span>
+                                    @enderror
+                                </div>
+                            </div>
+                            <div class="col-span-6 xxl:col-span-6 sm:col-span-12 box-col-6">
                                 <div class="mb-3">
                                     <label class="form-label" for="customUsername">Email</label>
                                     <input type="email" wire:model.defer="email" class="form-control">
@@ -93,7 +120,7 @@
                                     @enderror
                                 </div>
                             </div>
-                            <div class="col-span-4 xxl:col-span-6 sm:col-span-12 box-col-6">
+                            <div class="col-span-6 xxl:col-span-6 sm:col-span-12 box-col-6">
                                 <div class="mb-3">
                                     <label class="form-label" for="customAddress">Phone</label>
                                     <input type="text" wire:model.defer="phone" class="form-control">
@@ -128,7 +155,7 @@
                                 @enderror
                             </div>
 
-                            <div class="col-span-6 sm:col-span-12">
+                            <div class="col-span-12 sm:col-span-12">
                                 <label>Status <span class="txt-danger">*</span></label>
                                 <select wire:model.defer="status" class="form-control">
                                     <option value="">Select Status</option>
@@ -139,6 +166,36 @@
                                 </select>
                                 @error('status')
                                     <span class="font-danger">{{ $message }}</span>
+                                @enderror
+                            </div>
+
+                            <div class="col-span-6">
+                                <label>{{ __('Black Signature') }} <span class="font-danger">*</span></label>
+                                @if ($user && $user->getFirstMediaUrl('black_signature'))
+                                    <div class="mb-2">
+                                        <img src="{{ $user->getFirstMediaUrl('black_signature') }}" alt="Logo"
+                                            class="w-32 h-32 object-cover rounded">
+                                    </div>
+                                @endif
+                                <input type="file" wire:model="black_signature" class="form-control"
+                                    accept="image/*">
+                                @error('black_signature')
+                                    <small class="font-danger">{{ $message }}</small>
+                                @enderror
+                            </div>
+
+                            <div class="col-span-6">
+                                <label>{{ __('Red Signature') }} <span class="font-danger">*</span></label>
+                                @if ($user && $user->getFirstMediaUrl('red_signature'))
+                                    <div class="mb-2">
+                                        <img src="{{ $user->getFirstMediaUrl('red_signature') }}" alt="Logo"
+                                            class="w-32 h-32 object-cover rounded">
+                                    </div>
+                                @endif
+                                <input type="file" wire:model="red_signature" class="form-control"
+                                    accept="image/*">
+                                @error('red_signature')
+                                    <small class="font-danger">{{ $message }}</small>
                                 @enderror
                             </div>
 

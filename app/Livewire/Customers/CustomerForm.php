@@ -35,7 +35,7 @@ class CustomerForm extends Component
     public ?int $district_id = null;
     public ?int $municipality_id = null;
 
-    public $logo;
+    public $logo, $stamp;
 
     public string $status = CustomerStatus::INACTIVE->value;
 
@@ -65,6 +65,7 @@ class CustomerForm extends Component
             'address' => ['required', 'string'],
             'municipality_id' => ['required', 'exists:municipalities,id'],
             'logo' => $this->editingId ? 'nullable|image|mimes:jpg,jpeg,png|max:2048' : 'required|image|mimes:jpg,jpeg,png|max:4096',
+            'stamp' => $this->editingId ? 'nullable|image|mimes:jpg,jpeg,png|max:2048' : 'required|image|mimes:jpg,jpeg,png|max:4096',
             'status' => ['required', Rule::in(array_column(CustomerStatus::cases(), 'value'))],
         ];
     }
@@ -121,10 +122,15 @@ class CustomerForm extends Component
                 }
             }
 
-
             if ($this->logo) {
                 $customer->clearMediaCollection('logo');
                 $customer->addMedia($this->logo)->toMediaCollection('logo');
+            }
+
+
+            if ($this->stamp) {
+                $customer->clearMediaCollection('stamp');
+                $customer->addMedia($this->stamp)->toMediaCollection('stamp');
             }
             $this->resetInput();
             $this->dispatch('alert', status: 'success', message: 'Customer saved successfully.');

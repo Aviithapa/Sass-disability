@@ -10,7 +10,7 @@
                                 <h6 class="[@media(max-width:575px)]:text-center"><a
                                         href="#">{{ $applicant->full_name_en }}</a><span class="pull-right"><a
                                             class="hover:text-white text-white btn btn-primary"
-                                            href="job-apply.html">Apply</a></span></h6>
+                                            href="#">Apply</a></span></h6>
                                 <p class="!mt-0 [@media(max-width:575px)]:text-center">
                                     {{ $applicant->full_name_np }}<span class="ps-1"><i
                                             class="fa-solid fa-star font-warning"></i><i
@@ -60,7 +60,7 @@
                                         </li>
 
                                         <li>
-                                            <a href="#!">{{ __('dob_en') }}:</a>
+                                            <a href="#!">{{ __('dob_ad') }}:</a>
                                             <span
                                                 class="badge badge-primary pull-right text-white">{{ $applicant->dob_eng ?? 'N/A' }}</span>
                                         </li>
@@ -101,11 +101,11 @@
                                     </div>
                                     <ul>
                                         <li><a href="#!">{{ __('disability.type') }}:</a> <span
-                                                class="badge badge-primary pull-right text-white">{{ $applicant->disability_type_id }}</span>
+                                                class="badge badge-primary pull-right text-white">{{ app()->getLocale() === 'en' ? $applicant->disabilityType?->name_english : $applicant->disabilityType?->name_nepali }}</span>
                                         </li>
 
                                         <li><a href="#!">{{ __('incapacitated_base') }}:</a> <span
-                                                class="badge badge-primary pull-right text-white">{{ $applicant->incapacitated_base_disability_type_id }}</span>
+                                                class="badge badge-primary pull-right text-white">{{ app()->getLocale() === 'en' ? $applicant->incapacitatedBaseDisabilityType?->name_english : $applicant->incapacitatedBaseDisabilityType?->name_nepali }}</span>
                                         </li>
 
                                         <li><a href="#!">{{ __('disability_cause') }}:</a> <span
@@ -272,7 +272,7 @@
 
         </div>
         <div class="col-span-3 xl:col-span-12 xl-40 box-col-12">
-            @role('Super Admin|Admin')
+            @can('approve_disable_applicants')
                 @if ($applicant->status !== 'approved')
                     <div class="md-sidebar"><a
                             class="btn btn-primary email-aside-toggle text-white md-sidebar-toggle hover:text-white">Job
@@ -297,14 +297,15 @@
 
                                                         <!-- Base Disability Type -->
                                                         <div class="mb-3">
-                                                            <label for="baseDisability" class="form-label">Base Disability
-                                                                Type</label>
+                                                            <label for="baseDisability"
+                                                                class="form-label">{{ __('disability.group') }}</label>
                                                             <select id="baseDisability" class="form-select"
                                                                 wire:model="incapacitated_base_disability_type_id">
-                                                                <option value="">Select Base Disability</option>
+                                                                <option value="">{{ __('disability.group') }}
+                                                                </option>
                                                                 @foreach ($this->disabilityGroup as $group)
                                                                     <option value="{{ $group->id }}">
-                                                                        {{ $group->name_english }}
+                                                                        {{ app()->getLocale() === 'en' ? $group->name_english : $group->name_nepali }}
                                                                     </option>
                                                                 @endforeach
                                                             </select>
@@ -315,14 +316,15 @@
 
                                                         <!-- Specific Disability Type -->
                                                         <div class="mb-3">
-                                                            <label for="disabilityType" class="form-label">Disability
-                                                                Type</label>
+                                                            <label for="disabilityType"
+                                                                class="form-label">{{ __('disability.type') }}</label>
                                                             <select id="disabilityType" class="form-select"
                                                                 wire:model="disability_type_id">
-                                                                <option value="">Select Disability Type</option>
+                                                                <option value="">{{ __('disability.type') }}
+                                                                </option>
                                                                 @foreach ($this->disabilityType as $type)
                                                                     <option value="{{ $type->id }}">
-                                                                        {{ $type->name_english }}
+                                                                        {{ app()->getLocale() === 'en' ? $type->name_english : $type->name_nepali }}
                                                                     </option>
                                                                 @endforeach
                                                             </select>
@@ -386,7 +388,7 @@
                         </div>
                     </div>
                 @endif
-            @endrole
+            @endcan
             <div class="col-span-4 xxl:col-span-5 xl:col-span-12 box-col-12 notification">
                 <div class="card">
                     <div class="card-header">
@@ -476,275 +478,325 @@
 
     </div>
 
-    <div class="grid grid-cols-12 gap-3">
-        <div class="col-span-6">
-            <div class="card p-3">
+    @can('print_disable_applicants')
+        @if ($applicant->status === 'approved')
+            <div class="grid grid-cols-12 gap-3">
+                <div class="col-span-12">
+                    <div class="flex gap-3 mb-4">
+                        <button wire:click="$dispatch('print-nepali-card')"
+                            class="hover:text-white text-white btn
+                            btn-primary">
+                            Print Nepali Card
+                        </button>
 
-                {{-- HEADER --}}
-                <div class="grid grid-cols-12 items-center mb-2">
-
-                    {{-- Logo --}}
-                    <div class="col-span-3">
-                        <img src="{{ asset('assets/images/logo.png') }}" height="30" alt="Logo">
-                    </div>
-
-                    {{-- Office Title + Stamp --}}
-                    <div class="col-span-6 text-center relative">
-                        <img src="#" alt="Stamp" class="absolute right-2 top-0" height="30">
-
-                        <div class="text-red-600 font-bold text-xs leading-tight">
-                            दशरथचन्द नगरपालिका <br>
-                            नगर कार्यपालिका कार्यालय <br>
-                            बैतडी
-                        </div>
-                    </div>
-
-                    {{-- Applicant Photo --}}
-                    <div class="col-span-3 text-right">
-                        <img src="#" height="100" style="object-fit:contain" alt="Applicant Photo">
+                        <button wire:click="$dispatch('print-english-card')"
+                            class="hover:text-white text-white btn btn-success">
+                            Print English Card
+                        </button>
                     </div>
                 </div>
+                <div class="col-span-6">
+                    <div id="print-nepali-card">
 
-                {{-- CARD TITLE --}}
-                <div class="px-6 mt-1">
-                    <div class="text-white text-center text-xs font-bold py-2"
-                        style="background: {{ optional($applicant->disabilityType)->color }}">
-                        अपाङ्गता परिचय पत्र
+                        <div class="card p-3">
+
+                            {{-- HEADER --}}
+                            <div class="grid grid-cols-12 items-center mb-2">
+
+                                {{-- Logo --}}
+                                <div class="col-span-3">
+                                    <img src="{{ $applicant?->customer->getFirstMediaUrl('logo') }}" height="30"
+                                        width="100" alt="Logo">
+                                </div>
+
+                                {{-- Office Title + Stamp --}}
+                                <div class="col-span-6 text-center relative">
+                                    <img src="{{ $applicant?->customer->getFirstMediaUrl('stamp') }}" alt="Stamp"
+                                        class="absolute  top-0" height="50" width="110"
+                                        style="margin-left: -45px; margin-top:-20px;">
+
+                                    <div class="text-red-600 font-bold text-xs leading-tight">
+                                        {!! $applicant?->customer->addressNp() !!}
+                                    </div>
+                                </div>
+
+                                {{-- Applicant Photo --}}
+                                <div class="col-span-3 text-right">
+                                    <img src="{{ $applicant->getFirstMediaUrl('photo') }}" height="100" width="100"
+                                        style="object-fit:contain" alt="Applicant Photo">
+                                </div>
+                            </div>
+
+                            {{-- CARD TITLE --}}
+                            <div class="px-6 mt-1">
+                                <div class="text-white text-center text-xs font-bold py-2"
+                                    style="background: {{ $applicant->incapacitatedBaseDisabilityType->color }}">
+                                    अपाङ्गता परिचय पत्र
+                                </div>
+                            </div>
+
+                            {{-- DETAILS --}}
+                            <div class="mt-2 text-[8px] space-y-1">
+
+                                <div class="flex justify-between">
+                                    <span>
+                                        परिचयपत्र नं :-
+                                        <strong>{{ str_pad($applicant->srn, 3, '0', STR_PAD_LEFT) }}</strong>
+                                    </span>
+                                    <span>
+                                        परिचय पत्रको प्रकार :
+                                        <strong class="text-base">
+                                            {{ $applicant->incapacitatedBaseDisabilityType?->name_nepali }}
+                                        </strong>
+                                    </span>
+                                </div>
+
+                                <div class="flex justify-between">
+                                    <span>
+                                        नाम, थर :-
+                                        <strong>{{ $applicant->full_name_np }}</strong>
+                                    </span>
+                                    <span>
+                                        जन्म मिति :
+                                        <strong>{{ $applicant->dob_nep }}</strong>
+                                    </span>
+                                </div>
+
+                                <div class="flex justify-between">
+                                    <span>
+                                        ठेगाना :
+                                        {{ $applicant?->addresses[0]?->province->name_np }},
+                                        {{ $applicant?->addresses[0]?->district->name_np }} जिल्ला,
+                                        {{ $applicant?->addresses[0]?->municipality->name_np }} वडा नं.
+                                        <strong>{{ $applicant?->addresses[0]?->ward?->ward_number }}</strong>
+                                    </span>
+                                    <span>
+                                        लिङ्ग :
+                                        <strong>
+                                            {{ $applicant->sex === 'male' ? 'पुरुष' : ($applicant->sex === 'female' ? 'महिला' : 'अन्य') }}
+                                        </strong>
+                                    </span>
+                                </div>
+
+                                <div class="flex justify-between">
+                                    <span>
+                                        प्रकृतिको आधारमा :
+                                        <strong>{{ $applicant->disabilityType?->name_nepali }}</strong>
+                                    </span>
+                                    <span>
+                                        गम्भीरता :
+                                        <strong>{{ $applicant->incapacitatedBaseDisabilityType?->severity_name_nepali }}</strong>
+                                    </span>
+                                </div>
+
+                                <div class="flex justify-between">
+                                    <span>
+                                        बाबु/आमा वा संरक्षक :
+                                        <strong>{{ $applicant->guardians[0]?->name }}</strong>
+                                    </span>
+                                    <span>
+                                        नागरिकता नं :
+                                        <strong>{{ $applicant->citizenship_number }}</strong>
+                                    </span>
+                                </div>
+                            </div>
+
+                            {{-- CERTIFICATION --}}
+                            <div class="mt-3 text-[8px]">
+
+                                <div class="font-bold underline mb-1">
+                                    परिचयपत्र प्रमाणित गर्ने :
+                                </div>
+
+                                <div class="grid grid-cols-12 items-center">
+
+                                    <div class="col-span-3">
+                                        नाम, थर <br>
+                                        <strong>{{ $applicant?->customer?->firstActiveAdmin->name_nepali }}</strong>
+                                    </div>
+
+                                    <div class="col-span-2">
+                                        हस्ताक्षर <br>
+                                        <img src="{{ $applicant?->customer?->firstActiveAdmin->getFirstMediaUrl('red_signature') }}"
+                                            height="15" alt="Signature">
+                                    </div>
+
+                                    <div class="col-span-4 text-center">
+                                        पद <br>
+                                        <strong>{{ $applicant?->customer?->firstActiveAdmin->designation_nepali }}</strong>
+                                    </div>
+
+                                    <div class="col-span-3 text-right">
+                                        जारी मिति <br>
+                                        <strong>{{ $applicant->approved_date }}</strong>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
                     </div>
                 </div>
+                <div class="col-span-6">
+                    <div id="print-english-card">
 
-                {{-- DETAILS --}}
-                <div class="mt-2 text-[8px] space-y-1">
+                        <div class="card p-3">
 
-                    <div class="flex justify-between">
-                        <span>
-                            परिचयपत्र नं :-
-                            <strong>{{ str_pad($applicant->srn, 3, '0', STR_PAD_LEFT) }}</strong>
-                        </span>
-                        <span>
-                            परिचय पत्रको प्रकार :
-                            <strong class="text-base">
-                                {{ $applicant->disabilityType?->name_nepali }}
-                            </strong>
-                        </span>
-                    </div>
+                            {{-- HEADER --}}
+                            <div class="grid grid-cols-12 items-center mb-2">
 
-                    <div class="flex justify-between">
-                        <span>
-                            नाम, थर :-
-                            <strong>{{ $applicant->full_name_nep }}</strong>
-                        </span>
-                        <span>
-                            जन्म मिति :
-                            <strong>{{ $applicant->dob_nep }}</strong>
-                        </span>
-                    </div>
+                                {{-- Logo --}}
+                                <div class="col-span-3">
+                                    <img src="{{ $applicant?->customer->getFirstMediaUrl('logo') }}" height="30"
+                                        width="100" alt="Logo">
+                                </div>
 
-                    <div class="flex justify-between">
-                        <span>
-                            ठेगाना :
-                            सुदूरपश्चिम प्रदेश, बैतडी जिल्ला,
-                            दशरथचन्द नगरपालिका वडा नं
-                            <strong>{{ $applicant->ward_no }}</strong>
-                        </span>
-                        <span>
-                            लिङ्ग :
-                            <strong>
-                                {{ $applicant->sex === 'male' ? 'पुरुष' : ($applicant->sex === 'female' ? 'महिला' : 'अन्य') }}
-                            </strong>
-                        </span>
-                    </div>
+                                {{-- Office Title + Stamp --}}
+                                <div class="col-span-6 text-center relative">
+                                    <img src="{{ $applicant?->customer->getFirstMediaUrl('stamp') }}" alt="Stamp"
+                                        class="absolute  top-0" height="50" width="110"
+                                        style="margin-left: -45px; margin-top:-20px;">
 
-                    <div class="flex justify-between">
-                        <span>
-                            प्रकृतिको आधारमा :
-                            <strong>{{ $applicant->incapacitatedBaseDisabilityType?->name_nepali }}</strong>
-                        </span>
-                        <span>
-                            गम्भीरता :
-                            <strong>{{ $applicant->incapacitatedBaseDisabilityType?->severity_name_nepali }}</strong>
-                        </span>
-                    </div>
+                                    <div class="text-red-600 font-bold text-xs leading-tight">
+                                        {!! $applicant->customer?->addressEn() !!}
+                                    </div>
+                                </div>
 
-                    <div class="flex justify-between">
-                        <span>
-                            बाबु/आमा वा संरक्षक :
-                            <strong>{{ $applicant->guardian }}</strong>
-                        </span>
-                        <span>
-                            नागरिकता नं :
-                            <strong>{{ $applicant->citizenship_number }}</strong>
-                        </span>
-                    </div>
-                </div>
+                                {{-- Applicant Photo --}}
+                                <div class="col-span-3 text-right">
+                                    <img src="{{ $applicant->getFirstMediaUrl('photo') }}" height="100"
+                                        width="100" style="object-fit:contain" alt="Applicant Photo">
+                                </div>
+                            </div>
 
-                {{-- CERTIFICATION --}}
-                <div class="mt-3 text-[8px]">
+                            {{-- CARD TITLE --}}
+                            <div class="px-6 mt-1">
+                                <div class="text-white text-center text-xs font-bold py-2"
+                                    style="background: {{ $applicant->incapacitatedBaseDisabilityType->color }}">
+                                    DISABILITY IDENTITY CARD
+                                </div>
+                            </div>
 
-                    <div class="font-bold underline mb-1">
-                        परिचयपत्र प्रमाणित गर्ने :
-                    </div>
+                            {{-- DETAILS --}}
+                            <div class="mt-2 text-[8px] space-y-1">
 
-                    <div class="grid grid-cols-12 items-center">
+                                <div class="flex justify-between">
+                                    <span>
+                                        ID Card No :-
+                                        <strong>{{ str_pad($applicant->srn, 3, '0', STR_PAD_LEFT) }}</strong>
+                                    </span>
+                                    <span>
+                                        ID Card Type :
+                                        <strong class="text-base">
+                                            {{ $applicant->incapacitatedBaseDisabilityType?->name_english }}
+                                        </strong>
+                                    </span>
+                                </div>
 
-                        <div class="col-span-3">
-                            नाम, थर <br>
-                            {{-- <strong>{{ $employee->name_nepali }}</strong> --}}
-                        </div>
+                                <div class="flex justify-between">
+                                    <span>
+                                        Full Name :-
+                                        <strong>{{ $applicant->full_name_en }}</strong>
+                                    </span>
+                                    <span>
+                                        Date of Birth :
+                                        <strong>{{ $applicant->dob_eng }}</strong>
+                                    </span>
+                                </div>
 
-                        <div class="col-span-2">
-                            हस्ताक्षर <br>
-                            {{-- <img src="{{ $employee->getRedSignatureImage() }}" height="15" alt="Signature"> --}}
-                        </div>
+                                <div class="flex justify-between">
+                                    <span>
+                                        Address :
+                                        {{ $applicant?->addresses[0]?->province->name_en }},
+                                        {{ $applicant?->addresses[0]?->district->name_en }} District,
+                                        {{ $applicant?->addresses[0]?->municipality->name_en }} Ward No.
+                                        <strong>{{ $applicant?->addresses[0]?->ward?->ward_number }}</strong>
+                                    </span>
+                                    <span>
+                                        Sex :
+                                        <strong>
+                                            {{ $applicant->sex }}
+                                        </strong>
+                                    </span>
+                                </div>
 
-                        <div class="col-span-4 text-center">
-                            पद <br>
-                            {{-- <strong>{{ $employee->designation }}</strong> --}}
-                        </div>
+                                <div class="flex justify-between">
+                                    <span>
+                                        Type of Disability :
+                                        <strong>{{ $applicant->disabilityType?->name_english }}</strong>
+                                    </span>
+                                    <span>
+                                        Severity :
+                                        <strong>{{ $applicant->incapacitatedBaseDisabilityType?->severity_name_english }}</strong>
+                                    </span>
+                                </div>
+                            </div>
 
-                        <div class="col-span-3 text-right">
-                            जारी मिति <br>
-                            <strong>{{ $applicant->approved_date }}</strong>
+                            {{-- CERTIFICATION --}}
+                            <div class="mt-3 text-[8px]">
+
+                                <div class="font-bold underline mb-1">
+                                    ID CARD CERTIFYING OFFICIAL :
+                                </div>
+
+                                <div class="grid grid-cols-12 items-center">
+
+                                    <div class="col-span-3">
+                                        Name <br>
+                                        <strong>{{ $applicant?->customer?->firstActiveAdmin->name }}</strong>
+                                    </div>
+
+                                    <div class="col-span-2">
+                                        Signature <br>
+                                        <img src="{{ $applicant?->customer?->firstActiveAdmin->getFirstMediaUrl('black_signature') }}"
+                                            height="15" alt="Signature">
+                                    </div>
+
+                                    <div class="col-span-4 text-center">
+                                        Designation <br>
+                                        <strong>{{ $applicant?->customer?->firstActiveAdmin->designation }}</strong>
+                                    </div>
+
+                                    <div class="col-span-3 text-right">
+                                        Approved <br>
+                                        <strong>{{ $applicant->approved_date }}</strong>
+                                    </div>
+
+
+                                </div>
+                            </div>
+
                         </div>
                     </div>
                 </div>
 
             </div>
-        </div>
-        <div class="col-span-6 ">
-            <div class="card p-3">
+        @endif
+    @endcan
 
-                {{-- HEADER --}}
-                <div class="grid grid-cols-12 items-center mb-2">
-
-                    {{-- Logo --}}
-                    <div class="col-span-3">
-                        <img src="{{ asset('assets/images/logo.png') }}" height="30" alt="Logo">
-                    </div>
-
-                    {{-- Office Title + Stamp --}}
-                    <div class="col-span-6 text-center relative">
-                        <img src="#" alt="Stamp" class="absolute right-2 top-0" height="30">
-
-                        <div class="text-red-600 font-bold text-xs leading-tight">
-                            <br>Dasharathchand Municipality, <br /> Office of Executive Municipal <br /> Gadi, Baitadi
-                        </div>
-                    </div>
-
-                    {{-- Applicant Photo --}}
-                    <div class="col-span-3 text-right">
-                        <img src="#" height="100" style="object-fit:contain" alt="Applicant Photo">
-                    </div>
-                </div>
-
-                {{-- CARD TITLE --}}
-                <div class="px-6 mt-1">
-                    <div class="text-white text-center text-xs font-bold py-2"
-                        style="background: {{ optional($applicant->disabilityType)->color }}">
-                        अपाङ्गता परिचय पत्र
-                    </div>
-                </div>
-
-                {{-- DETAILS --}}
-                <div class="mt-2 text-[8px] space-y-1">
-
-                    <div class="flex justify-between">
-                        <span>
-                            परिचयपत्र नं :-
-                            <strong>{{ str_pad($applicant->srn, 3, '0', STR_PAD_LEFT) }}</strong>
-                        </span>
-                        <span>
-                            परिचय पत्रको प्रकार :
-                            <strong class="text-base">
-                                {{ $applicant->disabilityType?->name_nepali }}
-                            </strong>
-                        </span>
-                    </div>
-
-                    <div class="flex justify-between">
-                        <span>
-                            नाम, थर :-
-                            <strong>{{ $applicant->full_name_nep }}</strong>
-                        </span>
-                        <span>
-                            जन्म मिति :
-                            <strong>{{ $applicant->dob_nep }}</strong>
-                        </span>
-                    </div>
-
-                    <div class="flex justify-between">
-                        <span>
-                            ठेगाना :
-                            सुदूरपश्चिम प्रदेश, बैतडी जिल्ला,
-                            दशरथचन्द नगरपालिका वडा नं
-                            <strong>{{ $applicant->ward_no }}</strong>
-                        </span>
-                        <span>
-                            लिङ्ग :
-                            <strong>
-                                {{ $applicant->sex === 'male' ? 'पुरुष' : ($applicant->sex === 'female' ? 'महिला' : 'अन्य') }}
-                            </strong>
-                        </span>
-                    </div>
-
-                    <div class="flex justify-between">
-                        <span>
-                            प्रकृतिको आधारमा :
-                            <strong>{{ $applicant->incapacitatedBaseDisabilityType?->name_nepali }}</strong>
-                        </span>
-                        <span>
-                            गम्भीरता :
-                            <strong>{{ $applicant->incapacitatedBaseDisabilityType?->severity_name_nepali }}</strong>
-                        </span>
-                    </div>
-
-                    <div class="flex justify-between">
-                        <span>
-                            बाबु/आमा वा संरक्षक :
-                            <strong>{{ $applicant->guardian }}</strong>
-                        </span>
-                        <span>
-                            नागरिकता नं :
-                            <strong>{{ $applicant->citizenship_number }}</strong>
-                        </span>
-                    </div>
-                </div>
-
-                {{-- CERTIFICATION --}}
-                <div class="mt-3 text-[8px]">
-
-                    <div class="font-bold underline mb-1">
-                        परिचयपत्र प्रमाणित गर्ने :
-                    </div>
-
-                    <div class="grid grid-cols-12 items-center">
-
-                        <div class="col-span-3">
-                            नाम, थर <br>
-                            {{-- <strong>{{ $employee->name_nepali }}</strong> --}}
-                        </div>
-
-                        <div class="col-span-2">
-                            हस्ताक्षर <br>
-                            {{-- <img src="{{ $employee->getRedSignatureImage() }}" height="15" alt="Signature"> --}}
-                        </div>
-
-                        <div class="col-span-4 text-center">
-                            पद <br>
-                            {{-- <strong>{{ $employee->designation }}</strong> --}}
-                        </div>
-
-                        <div class="col-span-3 text-right">
-                            जारी मिति <br>
-                            <strong>{{ $applicant->approved_date }}</strong>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-
-    </div>
 
 </div>
 </div>
+
+<script>
+    function printSection(sectionId) {
+        const content = document.getElementById(sectionId).innerHTML;
+        const original = document.body.innerHTML;
+
+        document.body.innerHTML = content;
+        window.print();
+        document.body.innerHTML = original;
+        location.reload(); // restore Livewire safely
+    }
+
+    document.addEventListener('livewire:init', () => {
+
+        Livewire.on('print-nepali-card', () => {
+            printSection('print-nepali-card');
+        });
+
+        Livewire.on('print-english-card', () => {
+            printSection('print-english-card');
+        });
+
+    });
+</script>

@@ -104,6 +104,20 @@
                             @enderror
                         </div>
 
+                        <div class="col-span-12">
+                            <label>{{ __('stamp') }} <span class="font-danger">*</span></label>
+                            @if ($editingId && $customer && $customer->getFirstMediaUrl('stamp'))
+                                <div class="mb-2">
+                                    <img src="{{ $customer->getFirstMediaUrl('stamp') }}" alt="Logo"
+                                        class="w-32 h-32 object-cover rounded">
+                                </div>
+                            @endif
+                            <input type="file" wire:model="stamp" class="form-control" accept="image/*">
+                            @error('stamp')
+                                <small class="font-danger">{{ $message }}</small>
+                            @enderror
+                        </div>
+
 
                         <!-- Submit -->
                         <div class="col-span-12 mt-4">

@@ -17,7 +17,7 @@ use Spatie\Permission\Models\Role;
 #[Layout('livewire.layouts.app')]
 class UserForm extends Component
 {
-    public User $user;
+    public ?User $user = null;
 
     public ?int $editingId = null;
 
@@ -31,7 +31,9 @@ class UserForm extends Component
 
     public function mount()
     {
-        $this->loadData();
+        if($this->user){
+            $this->loadData();
+        }
     }
 
     protected function rules()

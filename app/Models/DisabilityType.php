@@ -60,4 +60,14 @@ class DisabilityType extends Model
     {
         return $query->where('type', DisabilityTypeEnum::SEVERITY_OF_DISABILITY);
     }
+
+    public function applicantDetails()
+    {
+        return $this->hasMany(Applicant::class, 'disability_type_id', 'id')->where('type', 'severity_of_disability');
+    }
+
+    public function applicantDetailsBasedOnNatureOfDisability()
+    {
+        return $this->hasMany(Applicant::class, 'incapacitated_base_disability_type_id', 'id')->where('type', 'nature_of_disability');
+    }
 }

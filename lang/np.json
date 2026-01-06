@@ -19,6 +19,9 @@
     "Password is required.": "पासवर्ड आवश्यक छ।",
     "Password must be at least 6 characters.": "पासवर्ड कम्तीमा ६ वर्णको हुनुपर्छ।",
     "dashboard": "ड्यासबोर्ड",
+    "Welcome": "नमस्ते",
+    "dashboard_message": "अपाङ्गता व्यवस्थापन सम्बन्धी जानकारी र अद्यावधिकहरूको संक्षिप्त अवलोकन।",
+
     "disability.identity_details": "अपाङ्गता परिचय प्रमाण",
     "disability.details": "अपाङ्गता परिचय पत्र",
     "disability.type": "अपांगताको प्रकार",

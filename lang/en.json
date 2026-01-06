@@ -18,6 +18,9 @@
     "Password is required.": "Password is required.",
     "Password must be at least 6 characters.": "Password must be at least 6 characters.",
     "dashboard": "Dashboard",
+    "Welcome": "Welcome",
+    "dashboard_message": "An overview of disability management information and updates",
+
     "disability.identity_details": "Disability Identity Details",
     "disability.details": "Disability Applicant List",
     "disability.type": "Disability Type",

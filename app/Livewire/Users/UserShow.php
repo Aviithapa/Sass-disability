@@ -13,11 +13,14 @@ use Livewire\Attributes\Computed;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Title;
 use Livewire\Component;
+use Livewire\WithFileUploads;
 use Spatie\Permission\Models\Role;
 
 #[Layout('livewire.layouts.app')]
 class UserShow extends Component
 {
+    use WithFileUploads;
+
     public User $user;
 
     public string $current_password = '';
@@ -26,9 +29,16 @@ class UserShow extends Component
 
     public string $name = '';
     public string $email = '';
+    public ?string $name_nepali = '';
+    public ?string $designation_nepali = '';
+    public ?string $designation = '';
+
     public ?string $phone = null;
     public ?int $role_id = null;
     public ?int $customer_id = null;
+
+    public $black_signature, $red_signature;
+
 
     public ?string $status = null;
 
@@ -42,12 +52,17 @@ class UserShow extends Component
         return [
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'email', Rule::unique('users', 'email')->ignore($this->user->id)],
-
-            // Unique phone, ignore current user
             'phone' => ['required', 'string', 'max:20', Rule::unique('users', 'phone')->ignore($this->user->id)],
             'role_id' => ['nullable', 'exists:roles,id'],
             'customer_id' => ['nullable', 'exists:customers,id'],
             'status' => ['required', 'string'],
+
+            'name_nepali' => ['required', 'string'],
+            'designation_nepali' => ['required', 'string'],
+            'designation' => ['required', 'string'],
+
+
+
         ];
     }
 
@@ -60,6 +75,10 @@ class UserShow extends Component
         $this->phone = $a->phone;
         $this->customer_id = $a->customer_id;
         $this->status = $a->status;
+        $this->designation = $a->designation;
+        $this->designation_nepali = $a->designation_nepali;
+        $this->name_nepali = $a->name_nepali;
+
         $role = $this->user->roles()->first();
         $this->role_id = $role ? $role->id : null;
     }
@@ -111,16 +130,27 @@ class UserShow extends Component
                 'phone' => $this->phone,
                 'status' => $this->status,
                 'customer_id' => $this->customer_id,
+                'designation' => $this->designation,
+                'designation_nepali' => $this->designation_nepali,
+                'name_nepali' => $this->name_nepali,
             ];
 
             User::findOrFail($this->user->id)->update($data);
 
-            // if ($this->role_id) {
-            //     $role = Role::findById($this->role_id);
-            //     $user->syncRoles([$role->name]);
-            // }
+            $user = User::findOrFail($this->user->id);
+
+            if ($this->black_signature) {
+                $user->clearMediaCollection('black_signature');
+                $user->addMedia($this->black_signature)->toMediaCollection('black_signature');
+            }
+
+
+            if ($this->red_signature) {
+                $user->clearMediaCollection('red_signature');
+                $user->addMedia($this->red_signature)->toMediaCollection('red_signature');
+            }
+
             DB::commit();
-            // $this->reset(['name', 'email', 'phone', 'status', 'customer_id']);
 
             $this->dispatch('alert', status: 'success', message: 'User updated successfully.');
 

@@ -33,7 +33,7 @@
                                                         <input type="checkbox" wire:model.defer="selectedPermissions"
                                                             value="{{ $perm['id'] }}" id="perm_{{ $perm['id'] }}">
                                                         <label for="perm_{{ $perm['id'] }}"
-                                                            class="ml-2 mt-2">{{ $perm['action'] }}</label>
+                                                            class="ml-2 mt-2">{{ $perm['name'] }}</label>
                                                     </div>
                                                 </div>
                                             @endforeach

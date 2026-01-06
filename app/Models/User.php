@@ -9,19 +9,21 @@ use Illuminate\Notifications\Notifiable;
 use Spatie\Activitylog\Contracts\Activity;
 use Spatie\Activitylog\LogOptions;
 use Spatie\Activitylog\Traits\LogsActivity;
+use Spatie\MediaLibrary\HasMedia;
+use Spatie\MediaLibrary\InteractsWithMedia;
 use Spatie\Permission\Traits\HasRoles;
 
-class User extends Authenticatable
+class User extends Authenticatable implements HasMedia
 {
     /** @use HasFactory<\Database\Factories\UserFactory> */
-    use HasFactory, HasRoles, Notifiable, LogsActivity;
+    use HasFactory, HasRoles, Notifiable, LogsActivity, InteractsWithMedia;
 
     /**
      * The attributes that are mass assignable.
      *
      * @var list<string>
      */
-    protected $fillable = ['name', 'email', 'password', 'phone', 'status', 'customer_id'];
+    protected $fillable = ['name', 'email', 'password', 'phone', 'status', 'customer_id', 'designation', 'designation_nepali', 'name_nepali'];
 
     /**
      * The attributes that should be hidden for serialization.

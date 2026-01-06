@@ -46,6 +46,15 @@ class Customer extends Model implements HasMedia
         return $this->belongsTo(Municipality::class);
     }
 
+    public function addressNp(): string
+    {
+        return $this->municipality->name_np . ' <br> नगर कार्यपालिका कार्यालय <br> ' . $this->district->name_np;
+    }
+
+    public function addressEn(): string
+    {
+        return $this->municipality->name_en . ' <br> Office of Executive Municipal <br> ' . $this->district->name_en;
+    }
     /**
      * Users assigned to this customer
      */
@@ -54,7 +63,17 @@ class Customer extends Model implements HasMedia
         return $this->hasMany(User::class, 'customer_id');
     }
 
-     /**
+    public function firstActiveAdmin()
+    {
+        return $this->hasOne(User::class, 'customer_id')
+            ->where('status', 'active')
+            ->whereHas('roles', function ($query) {
+                $query->where('name', 'Admin');
+            })
+            ->orderBy('id'); // or created_at
+    }
+
+    /**
      * Customers applicants to this customer
      */
     public function applicants()
