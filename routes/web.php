@@ -7,7 +7,7 @@ require __DIR__.'/auth.php';
 
 // Home route
 Route::get('/', function () {
-    return view('welcome');
+    return redirect()->route('login');
 });
 
 Route::get('/lang/{locale}', function ($locale) {
