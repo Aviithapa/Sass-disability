@@ -168,5 +168,27 @@
     "video": "भिडियो",
     "select": "छान्नुहोस्",
     "yes": "हो",
-    "no": "होइन"
+    "no": "होइन",
+    "apply": "आवेदन गर्नुहोस्",
+    "personal_details": "व्यक्तिगत विवरण",
+    "disability_details": "अपाङ्गता विवरण",
+    "guardian_information": "संरक्षक जानकारी",
+    "training_details": "तालिम विवरण",
+
+    "srn": "एसआरएन",
+
+    "dob_ad": "जन्म मिति (ई.सं.)",
+    "dob_bs": "जन्म मिति (वि.सं.)",
+
+    "disability_type": "अपाङ्गताको प्रकार",
+    "incapacitated_base": "अपाङ्गताको आधार",
+
+    "material_used": "प्रयोग गरिएको सामग्री",
+    "material_description": "सामग्री विवरण",
+    "already_material_used": "पहिले प्रयोग गरिएको सामग्री",
+    "material_used_name": "प्रयोग गरिएको सामग्रीको नाम",
+
+    "guardian": "संरक्षक",
+    "year": "वर्ष",
+    "address_type": "ठेगाना"
 }

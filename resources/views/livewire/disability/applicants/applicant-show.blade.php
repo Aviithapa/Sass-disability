@@ -25,65 +25,66 @@
                             <!-- Left Column -->
                             <div class="col-span-6">
                                 <div class="categories">
-                                    <div class="learning-header"><span class="font-semibold">Personal Details</span>
+                                    <div class="learning-header"><span class="font-semibold">
+                                            {{ __('personal_details') }}</span>
                                     </div>
                                     <ul>
                                         <li>
-                                            <a href="#!">Full Name (EN):</a>
+                                            <a href="#!">{{ __('full_name_en') }}</a>
                                             <span
                                                 class="badge badge-primary pull-right text-white">{{ $applicant->full_name_en ?? 'N/A' }}</span>
                                         </li>
 
                                         <li>
-                                            <a href="#!">Full Name (NP):</a>
+                                            <a href="#!">{{ __('full_name_np') }}</a>
                                             <span
                                                 class="badge badge-primary pull-right text-white">{{ $applicant->full_name_np ?? 'N/A' }}</span>
                                         </li>
 
                                         <li>
-                                            <a href="#!">SRN:</a>
+                                            <a href="#!">{{ __('srn') }}:</a>
                                             <span
                                                 class="badge badge-primary pull-right text-white">{{ $applicant->srn ?? 'N/A' }}</span>
                                         </li>
 
                                         <li>
-                                            <a href="#!">Sex:</a>
+                                            <a href="#!">{{ __('sex') }}:</a>
                                             <span
                                                 class="badge badge-primary pull-right text-white">{{ ucfirst($applicant->sex ?? 'N/A') }}</span>
                                         </li>
 
                                         <li>
-                                            <a href="#!">Age:</a>
+                                            <a href="#!">{{ __('age') }}:</a>
                                             <span
                                                 class="badge badge-primary pull-right text-white">{{ $applicant->age ?? 'N/A' }}</span>
                                         </li>
 
                                         <li>
-                                            <a href="#!">DOB (AD):</a>
+                                            <a href="#!">{{ __('dob_en') }}:</a>
                                             <span
                                                 class="badge badge-primary pull-right text-white">{{ $applicant->dob_eng ?? 'N/A' }}</span>
                                         </li>
 
                                         <li>
-                                            <a href="#!">DOB (BS):</a>
+                                            <a href="#!">{{ __('dob_bs') }} :</a>
                                             <span
                                                 class="badge badge-primary pull-right text-white">{{ $applicant->dob_nep ?? 'N/A' }}</span>
                                         </li>
 
                                         <li>
-                                            <a href="#!">Citizenship Number:</a>
+                                            <a href="#!">{{ __('citizenship_number') }}:</a>
                                             <span
                                                 class="badge badge-primary pull-right text-white">{{ $applicant->citizenship_number ?? 'N/A' }}</span>
                                         </li>
 
                                         <li>
-                                            <a href="#!">ID Number:</a>
+                                            <a href="#!">{{ __('id_number') }}:</a>
                                             <span
                                                 class="badge badge-primary pull-right text-white">{{ $applicant->IdNumber ?? 'N/A' }}</span>
                                         </li>
 
                                         <li>
-                                            <a href="#!">Blood Group:</a>
+                                            <a href="#!">{{ __('blood_group') }}:</a>
                                             <span
                                                 class="badge badge-primary pull-right text-white">{{ $applicant->blood_group ?? 'N/A' }}</span>
                                         </li>
@@ -95,54 +96,55 @@
                             <!-- Right Column -->
                             <div class="col-span-6">
                                 <div class="categories">
-                                    <div class="learning-header"><span class="font-semibold">Disability Details</span>
+                                    <div class="learning-header"><span
+                                            class="font-semibold">{{ __('disability.details') }}</span>
                                     </div>
                                     <ul>
-                                        <li><a href="#!">Disability Type:</a> <span
+                                        <li><a href="#!">{{ __('disability.type') }}:</a> <span
                                                 class="badge badge-primary pull-right text-white">{{ $applicant->disability_type_id }}</span>
                                         </li>
 
-                                        <li><a href="#!">Incapacitated Base:</a> <span
+                                        <li><a href="#!">{{ __('incapacitated_base') }}:</a> <span
                                                 class="badge badge-primary pull-right text-white">{{ $applicant->incapacitated_base_disability_type_id }}</span>
                                         </li>
 
-                                        <li><a href="#!">Disability Cause:</a> <span
+                                        <li><a href="#!">{{ __('disability_cause') }}:</a> <span
                                                 class="badge badge-primary pull-right text-white">{{ is_array($applicant->disability_cause) ? implode(', ', $applicant->disability_cause) : $applicant->disability_cause }}</span>
                                         </li>
 
-                                        <li><a href="#!">Disability Description:</a> <span
+                                        <li><a href="#!">{{ __('disability_description') }}:</a> <span
                                                 class="badge badge-primary pull-right text-white">{{ $applicant->disability_description }}</span>
                                         </li>
 
-                                        <li><a href="#!">Daily Work Without Help:</a> <span
+                                        <li><a href="#!">{{ __('daily_work_without_help') }}:</a> <span
                                                 class="badge badge-primary pull-right text-white">{{ is_array($applicant->daily_work_without_other_help) ? implode(', ', $applicant->daily_work_without_other_help) : $applicant->daily_work_without_other_help }}</span>
                                         </li>
 
-                                        <li><a href="#!">Daily Work With Help:</a> <span
+                                        <li><a href="#!">{{ __('daily_work_with_help') }}:</a> <span
                                                 class="badge badge-primary pull-right text-white">{{ is_array($applicant->daily_work_with_other_help) ? implode(', ', $applicant->daily_work_with_other_help) : $applicant->daily_work_with_other_help }}</span>
                                         </li>
 
-                                        <li><a href="#!">Material Used:</a> <span
+                                        <li><a href="#!">{{ __('material_used') }}:</a> <span
                                                 class="badge badge-primary pull-right text-white">{{ $applicant->material_used }}</span>
                                         </li>
 
-                                        <li><a href="#!">Material Description:</a> <span
+                                        <li><a href="#!">{{ __('material_description') }}:</a> <span
                                                 class="badge badge-primary pull-right text-white">{{ $applicant->material_used_description }}</span>
                                         </li>
 
-                                        <li><a href="#!">Already Material Used:</a> <span
+                                        <li><a href="#!">{{ __('already_material_used') }}:</a> <span
                                                 class="badge badge-primary pull-right text-white">{{ $applicant->already_material_used }}</span>
                                         </li>
 
-                                        <li><a href="#!">Material Used Name:</a> <span
+                                        <li><a href="#!">{{ __('material_used_name') }}:</a> <span
                                                 class="badge badge-primary pull-right text-white">{{ $applicant->material_used_name }}</span>
                                         </li>
 
-                                        <li><a href="#!">Education Level:</a> <span
+                                        <li><a href="#!">{{ __('education_level') }}:</a> <span
                                                 class="badge badge-primary pull-right text-white">{{ $applicant->education_level }}</span>
                                         </li>
 
-                                        <li><a href="#!">Current Work:</a> <span
+                                        <li><a href="#!">{{ __('current_work') }}:</a> <span
                                                 class="badge badge-primary pull-right text-white">{{ $applicant->current_work }}</span>
                                         </li>
 
@@ -154,16 +156,24 @@
                             <div class="col-span-12">
 
                                 <div class="categories">
-                                    <div class="learning-header"><span class="font-semibold">Address</span>
+                                    <div class="learning-header"><span class="font-semibold">{{ __('address') }}</span>
                                     </div>
                                     <ul>
                                         @foreach ($applicant->addresses as $address)
-                                            <li><a href="#!">{{ ucfirst($address->type) }} Address:</a>
+                                            <li><a href="#!">{{ ucfirst($address->type) }}
+                                                    {{ __('address') }}:</a>
                                                 <span class="badge badge-primary pull-right text-white">
-                                                    {{ $address->street }},{{ $address->ward->ward_number }},
-                                                    {{ $address->municipality->name_en }},
-                                                    {{ $address->district->name_en }},
-                                                    {{ $address->province->name_en }}
+                                                    @if (app()->getLocale() === 'en')
+                                                        {{ $address->street }}, {{ $address->ward->ward_number }},
+                                                        {{ $address->municipality->name_en }},
+                                                        {{ $address->district->name_en }},
+                                                        {{ $address->province->name_en }}
+                                                    @else
+                                                        {{ $address->street }}, {{ $address->ward->ward_number }},
+                                                        {{ $address->municipality->name_np }},
+                                                        {{ $address->district->name_np }},
+                                                        {{ $address->province->name_np }}
+                                                    @endif
                                                 </span>
                                             </li>
                                         @endforeach

@@ -132,7 +132,8 @@
                             <select wire:model.live="permanentProvinceId" class="form-control">
                                 <option value="">{{ __('select_province') }}</option>
                                 @foreach ($provinces as $province)
-                                    <option value="{{ $province->id }}">{{ $province->name_en }}
+                                    <option value="{{ $province->id }}">
+                                        {{ app()->getLocale() == 'en' ? $province->name_en : $province->name_np }}
                                     </option>
                                 @endforeach
                             </select>
@@ -146,7 +147,8 @@
                             <select wire:model.live="permanentDistrictId" class="form-control">
                                 <option value="">{{ __('select_district') }}</option>
                                 @foreach ($this->districts as $district)
-                                    <option value="{{ $district->id }}">{{ $district->name_en }}
+                                    <option value="{{ $district->id }}">
+                                        {{ app()->getLocale() == 'en' ? $district->name_en : $district->name_np }}
                                     </option>
                                 @endforeach
                             </select>
@@ -161,7 +163,9 @@
                                 <option value="">{{ __('select_municipality') }}</option>
                                 @foreach ($this->municipalities as $municipality)
                                     <option value="{{ $municipality->id }}">
-                                        {{ $municipality->name_en }}</option>
+                                        {{ app()->getLocale() == 'en' ? $municipality->name_en : $municipality->name_np }}
+
+                                    </option>
                                 @endforeach
                             </select>
                             @error('permanentMunicipalityId')
@@ -203,7 +207,8 @@
                             <select wire:model.live="temporaryProvinceId" class="form-control">
                                 <option value="">{{ __('select_province') }}</option>
                                 @foreach ($this->provinces as $province)
-                                    <option value="{{ $province->id }}">{{ $province->name_en }}
+                                    <option value="{{ $province->id }}">
+                                        {{ app()->getLocale() == 'en' ? $province->name_en : $province->name_np }}
                                     </option>
                                 @endforeach
                             </select>
@@ -214,7 +219,8 @@
                             <select wire:model.live="temporaryDistrictId" class="form-control">
                                 <option value="">{{ __('select_district') }}</option>
                                 @foreach ($this->districts as $district)
-                                    <option value="{{ $district->id }}">{{ $district->name_en }}
+                                    <option value="{{ $district->id }}">
+                                        {{ app()->getLocale() == 'en' ? $district->name_en : $district->name_np }}
                                     </option>
                                 @endforeach
                             </select>
@@ -226,7 +232,8 @@
                                 <option value="">{{ __('select_municipality') }}</option>
                                 @foreach ($this->municipalities as $municipality)
                                     <option value="{{ $municipality->id }}">
-                                        {{ $municipality->name_en }}</option>
+                                        {{ app()->getLocale() == 'en' ? $municipality->name_en : $municipality->name_np }}
+                                    </option>
                                 @endforeach
                             </select>
                         </div>

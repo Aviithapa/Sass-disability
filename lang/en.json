@@ -166,5 +166,26 @@
     "video": "Video",
     "select": "Select",
     "yes": "Yes",
-    "no": "No"
+    "no": "No",
+
+    "apply": "Apply",
+    "personal_details": "Personal Details",
+    "disability_details": "Disability Details",
+    "guardian_information": "Guardian Information",
+    "training_details": "Training Details",
+
+    "srn": "SRN",
+    "dob_ad": "DOB (AD)",
+    "dob_bs": "DOB (BS)",
+
+    "disability_type": "Disability Type",
+    "incapacitated_base": "Incapacitated Base",
+    "material_used": "Material Used",
+    "material_description": "Material Description",
+    "already_material_used": "Already Material Used",
+    "material_used_name": "Material Used Name",
+
+    "guardian": "Guardian",
+    "year": "Year",
+    "address_type": "Address"
 }

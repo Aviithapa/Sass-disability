@@ -10,6 +10,7 @@ use App\Models\District;
 use App\Models\Municipality;
 use App\Models\Ward;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Livewire\Attributes\Computed;
@@ -39,15 +40,29 @@ class ApplicantForm extends Component
 
     public $photo, $citizenship, $ward_recommendation, $health_report, $video, $full_photo;
 
-
-
     public function mount($id = null)
     {
+        $user = Auth::user();
+
         $this->editingId = $id;
-        $this->provinces = Province::all();
-        $this->districts = District::all();
-        $this->municipalities = Municipality::all();
-        $this->wards = Ward::all();
+
+        if ($user->customer_id) {
+            $this->provinces = Province::all()->where('id', $user->customer->province_id);
+            $this->districts = District::all()->where('id', $user->customer->district_id);
+            $this->municipalities = Municipality::all()->where('id', $user->customer->municipality_id);
+            $this->wards = Ward::all()->where('municipality_id', $user->customer->municipality_id);
+            $this->permanentProvinceId = $user->customer->province_id;
+            $this->permanentDistrictId  = $user->customer->district_id;
+            $this->permanentMunicipalityId  = $user->customer->municipality_id;
+            $this->temporaryProvinceId = $user->customer->province_id;
+            $this->temporaryDistrictId  = $user->customer->district_id;
+            $this->temporaryMunicipalityId  = $user->customer->municipality_id;
+        } else {
+            $this->provinces = Province::all();
+            $this->districts = District::all();
+            $this->municipalities = Municipality::all();
+            $this->wards = Ward::all();
+        }
 
         $this->guardians[] = ['name' => '', 'relation' => '', 'phone' => ''];
         $this->trainings[] = ['name' => '', 'year' => ''];
@@ -211,13 +226,6 @@ class ApplicantForm extends Component
         }
     }
 
-    public function updatedDobNep($value)
-    {
-        // if ($value) {
-        //     $this->dob_eng = nepToEng($value);
-        //     $this->age = Carbon::parse($this->dob_eng)->age;
-        // }
-    }
 
     public function updatedPermanentProvinceId($value)
     {
@@ -386,8 +394,6 @@ class ApplicantForm extends Component
     {
         return $this->provinces;
     }
-
-
 
     #[Title('disability.group')]
     public function render()
