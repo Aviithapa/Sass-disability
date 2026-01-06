@@ -12,9 +12,11 @@
                         <div class="flex justify-between m-10 ">
 
                             <h5>User</h5>
-                            {{-- <a class="btn btn-primary font-medium text-white inline-block hover:text-white mr-5 mt-3"
-                                href="{{ route('dashboard.users.create') }}"><i feather-icon="add"></i>Add
-                                User</a> --}}
+                            <button wire:click="download"
+                                class="hover:text-white text-white btn
+                            btn-primary">
+                                Download
+                            </button>
                         </div>
                         <div class="card heading-space">
 
