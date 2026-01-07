@@ -78,14 +78,15 @@
                 <div class="card-body">
                     <div class="grid grid-cols-12 card-gap widget-grid">
                         @forelse($this->severities as $severity)
-                            <div class="col-span-4 sm:col-span-12">
+                            <div class="col-span-6 sm:col-span-12">
                                 <div class="card widget-1">
                                     <div class="card-body">
                                         <div class="widget-content">
                                             <div class="widget-round secondary"
-                                                style="background: {{ $severity->color }}">
-                                                <div class="bg-round secondary" style="background: white">
-                                                    {{ $severity->points }}
+                                                style="background: {{ $severity->color }}; border-color: {{ $severity->color }}">
+                                                <div class="bg-round secondary"
+                                                    style="background: {{ $severity->color }}">
+                                                    {{-- {{ $severity->points }} --}}
                                                 </div>
                                             </div>
                                             <div>
@@ -95,26 +96,27 @@
                                                     {{ app()->getLocale() === 'en' ? $severity->name_english : $severity->name_nepali }}</span>
                                             </div>
                                         </div>
-                                        <div>
-                                            <div class="flex justify-between">
-                                                <div wire:ignore>
-                                                    <button type="button" wire:click="edit({{ $severity->id }})"
-                                                        class="btn-icon p-1">
-                                                        <i data-feather="edit" class="font-success"></i>
-                                                    </button>
+                                        @role('Super Admin')
+                                            <div>
+                                                <div class="flex justify-between">
+                                                    <div wire:ignore>
+                                                        <button type="button" wire:click="edit({{ $severity->id }})"
+                                                            class="btn-icon p-1">
+                                                            <i data-feather="edit" class="font-success"></i>
+                                                        </button>
+                                                    </div>
+
+                                                    <div wire:ignore>
+                                                        <button type="button" wire:click="delete({{ $severity->id }})"
+                                                            onclick="confirm('Are you sure?') || event.stopImmediatePropagation()"
+                                                            class="btn-icon p-1">
+                                                            <i data-feather="trash" class="font-danger"></i>
+                                                        </button>
+                                                    </div>
                                                 </div>
 
-                                                {{-- Delete Icon --}}
-                                                <div wire:ignore>
-                                                    <button type="button" wire:click="delete({{ $severity->id }})"
-                                                        onclick="confirm('Are you sure?') || event.stopImmediatePropagation()"
-                                                        class="btn-icon p-1">
-                                                        <i data-feather="trash" class="font-danger"></i>
-                                                    </button>
-                                                </div>
                                             </div>
-
-                                        </div>
+                                        @endrole
                                     </div>
                                 </div>
                             </div>

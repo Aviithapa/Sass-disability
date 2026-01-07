@@ -344,7 +344,7 @@
 
                     <h2>1. Introduction</h2>
                     <p>
-                        Dogadakedar Rural Municipality plays a vital role in ensuring inclusive governance and the
+                        {{ $title }} plays a vital role in ensuring inclusive governance and the
                         effective
                         delivery
                         of social protection services to persons with disabilities. Accurate record management and
@@ -367,7 +367,8 @@
 
                     <h2>2. Background & Problem Statement</h2>
                     <p>
-                        Currently, disability records in many rural municipalities are managed manually or through
+                        Currently, disability records in many municipalities, rural municipalities are managed manually
+                        or through
                         partially
                         digitized
                         systems. These approaches often result in:
@@ -399,7 +400,7 @@
                     <p>
                         The proposed software system will be web-based, secure, and fully customized according to the
                         operational
-                        needs of Dogadakedar Rural Municipality.
+                        needs of {{ $title }}.
                     </p>
 
                     <h3>Key Features</h3>

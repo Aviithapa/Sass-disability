@@ -110,12 +110,15 @@ class DatabaseSeeder extends Seeder
             [
                 'name' => 'Super Admin',
                 'password' => bcrypt('password'),
-                'email_verified_at' => now()
+                'email_verified_at' => now(),
+                'status' => 'active'
             ]
         );
 
         if (! $admin->hasRole('Super Admin')) {
             $admin->assignRole('Super Admin');
         }
+
+        $this->call(NepalAdminSeeder::class);
     }
 }

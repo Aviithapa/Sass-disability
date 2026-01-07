@@ -85,7 +85,7 @@ class ApplicantForm extends Component
             'dob_nep' => 'required|string|max:20',
             'citizenship_number' => 'nullable|string|max:50',
             'IdNumber' => 'nullable|string|max:50',
-            'blood_group' => 'required|in:A+,A-,B+,B-,O+,O-,AB+,AB-',
+            'blood_group' => 'required|in:A+,A-,B+,B-,O+,O-,AB+,AB-,N/A',
             'guardians.*.name' => 'nullable|string',
             'guardians.*.relation' => 'nullable|string',
             'guardians.*.phone' => 'nullable|string',

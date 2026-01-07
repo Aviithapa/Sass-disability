@@ -15,7 +15,7 @@ class DisabilityType extends Model
 
     protected $casts = [
         'type'       => DisabilityTypeEnum::class,
-        'points'     => 'integer',
+        'points'     => 'float',
         'deleted_at' => 'datetime',
     ];
 

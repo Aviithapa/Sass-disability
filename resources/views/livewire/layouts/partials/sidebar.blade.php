@@ -2,7 +2,8 @@
     <div>
         <div class="logo-wrapper">
             <a href="dashboard">
-                <img class="max-w-full h-[50px]" src="{{ auth()->user()->customer?->getFirstMediaUrl('logo') }}"
+                <img class="max-w-full h-[50px]"
+                    src="{{ auth()->user()->customer?->getFirstMediaUrl('logo') || asset('assets/images/left-logo.png') }}"
                     alt="" style="height: 50px;" />
 
 
