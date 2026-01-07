@@ -13,8 +13,26 @@
                 <div class="card-body">
                     <form wire:submit.prevent="save" class="custom-input grid grid-cols-12 gap-4">
 
+                        @role('Super Admin')
+                            <div class="col-span-6 sm:col-span-6">
+                                <label>Customer <span class="txt-danger">*</span></label>
+                                <select id="customer" wire:model.defer="customer_id" class="form-control select2">
+                                    <option value="">Select Customer</option>
+                                    @foreach ($this->customers as $customer)
+                                        <option value="{{ $customer->id }}">
+                                            {{ $customer->name }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                                @error('customer_id')
+                                    <span class="font-danger">{{ $message }}</span>
+                                @enderror
+                            </div>
+                        @endrole
+
                         <div class="col-span-6 sm:col-span-12">
-                            <label class="form-label">{{ __('full_name_np') }} <span class="font-danger">*</span></label>
+                            <label class="form-label">{{ __('full_name_np') }} <span
+                                    class="font-danger">*</span></label>
                             <input type="text" wire:model.defer="full_name_np" class="form-control"
                                 placeholder="{{ __('full_name_np_placeholder') }}">
                             @error('full_name_np')

@@ -61,6 +61,8 @@ class ApplicantShow extends Component
             if ($this->decision) {
                 $this->applicant->addMedia($this->decision)->toMediaCollection('decision');
             }
+
+            return redirect()->back();
             $this->dispatch('alert', status: 'success', message: 'Applicant approved successfully.');
         } catch (\Exception $e) {
             Log::error('Applicant Save Error: ' . $e->getMessage(), [

@@ -5,6 +5,7 @@ namespace App\Livewire\Disability\Applicants;
 use Livewire\Component;
 use Livewire\WithFileUploads;
 use App\Models\Applicant;
+use App\Models\Customer;
 use App\Models\Province;
 use App\Models\District;
 use App\Models\Municipality;
@@ -40,6 +41,14 @@ class ApplicantForm extends Component
 
     public $photo, $citizenship, $ward_recommendation, $health_report, $video, $full_photo;
 
+    public $customerId;
+
+    #[Computed]
+    public function customers()
+    {
+        return Customer::select('id', 'name')->orderBy('name')->get();
+    }
+
     public function mount($id = null)
     {
         $user = Auth::user();
@@ -52,11 +61,11 @@ class ApplicantForm extends Component
             $this->municipalities = Municipality::all()->where('id', $user->customer->municipality_id);
             $this->wards = Ward::all()->where('municipality_id', $user->customer->municipality_id);
             $this->permanentProvinceId = $user->customer->province_id;
-            $this->permanentDistrictId  = $user->customer->district_id;
-            $this->permanentMunicipalityId  = $user->customer->municipality_id;
+            $this->permanentDistrictId = $user->customer->district_id;
+            $this->permanentMunicipalityId = $user->customer->municipality_id;
             $this->temporaryProvinceId = $user->customer->province_id;
-            $this->temporaryDistrictId  = $user->customer->district_id;
-            $this->temporaryMunicipalityId  = $user->customer->municipality_id;
+            $this->temporaryDistrictId = $user->customer->district_id;
+            $this->temporaryMunicipalityId = $user->customer->municipality_id;
         } else {
             $this->provinces = Province::all();
             $this->districts = District::all();
@@ -184,6 +193,8 @@ class ApplicantForm extends Component
 
         $this->guardians = $a->guardians->toArray();
         $this->trainings = $a->trainings->toArray();
+
+        $this->customer_id = $a->customer_id;
     }
 
     public function addGuardian()
@@ -225,7 +236,6 @@ class ApplicantForm extends Component
             $this->dob_nep = engToNep($this->dob_eng);
         }
     }
-
 
     public function updatedPermanentProvinceId($value)
     {
@@ -357,6 +367,9 @@ class ApplicantForm extends Component
 
             'education_level' => $this->education_level,
             'current_work' => $this->current_work,
+
+            'customer_id' => $this->customer_id,
+
         ];
     }
 
@@ -379,12 +392,12 @@ class ApplicantForm extends Component
         $applicant->addresses()->updateOrCreate(
             ['type' => 'temporary'],
             [
-                'province_id' => $this->temporaryProvinceId,
-                'district_id' => $this->temporaryDistrictId,
-                'municipality_id' => $this->temporaryMunicipalityId,
-                'ward_id' => $this->temporaryWardId,
-                'tole' => $this->temporaryTole,
-                'street' => $this->temporaryStreet,
+                'province_id' => $this->temporaryProvinceId ?? $this->permanentProvinceId,
+                'district_id' => $this->temporaryDistrictId ?? $this->permanentDistrictId,
+                'municipality_id' => $this->temporaryMunicipalityId ?? $this->permanentMunicipalityId,
+                'ward_id' => $this->temporaryWardId ?? $this->permanentWardId,
+                'tole' => $this->temporaryTole ?? $this->permanentTole,
+                'street' => $this->temporaryStreet ?? $this->permanentStreet,
             ],
         );
     }
