@@ -68,7 +68,7 @@
                 <div class="card-body">
                     <div class="grid grid-cols-12 card-gap widget-grid">
                         @forelse($roles as $role)
-                            <div class="col-span-4 sm:col-span-12">
+                            <div class="col-span-6 sm:col-span-12">
                                 <div class="card widget-1">
                                     <div class="card-body">
                                         <div class="widget-content">

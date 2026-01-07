@@ -3,8 +3,8 @@
         <div class="logo-wrapper">
             <a href="dashboard">
                 <img class="max-w-full h-[50px]"
-                    src="{{ auth()->user()->customer?->getFirstMediaUrl('logo') || asset('assets/images/left-logo.png') }}"
-                    alt="" style="height: 50px;" />
+                    src="{{ auth()->user()->customer?->getFirstMediaUrl('logo') ?? asset('assets/images/logo.png') }}"
+                    alt="Logo" />
 
 
 

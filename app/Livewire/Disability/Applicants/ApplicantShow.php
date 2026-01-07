@@ -62,7 +62,7 @@ class ApplicantShow extends Component
                 $this->applicant->addMedia($this->decision)->toMediaCollection('decision');
             }
 
-            return redirect()->back();
+            return redirect()->route('dashboard.disability.applicant.show', $this->applicant) ;
             $this->dispatch('alert', status: 'success', message: 'Applicant approved successfully.');
         } catch (\Exception $e) {
             Log::error('Applicant Save Error: ' . $e->getMessage(), [
