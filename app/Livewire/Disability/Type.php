@@ -21,6 +21,8 @@ class Type extends Component
     public $name_nepali;
     public $name_english;
     public $points;
+    public $parentId;
+
 
 
     protected $queryString = ['search', 'language'];
@@ -30,7 +32,8 @@ class Type extends Component
         return [
             'name_nepali' => 'required|string|max:255',
             'name_english' => 'required|string|max:255',
-            'points' => 'required|string|min:0|max:100',
+            'points' => 'required|string',
+            'parentId' => 'nullable|exists:disability_types,id'
         ];
     }
 
@@ -56,6 +59,7 @@ class Type extends Component
             ->get();
     }
 
+
     #[Title('disability.type')]
     public function render()
     {
@@ -71,6 +75,7 @@ class Type extends Component
             'name_english' => $this->name_english,
             'points' => $this->points,
             'type' => DisabilityTypeEnum::NATURE_OF_DISABILITY,
+            'parent_disability_type_id' => $this->parentId
         ]);
 
         $this->resetForm();
@@ -84,6 +89,7 @@ class Type extends Component
         $this->name_nepali = $severity->name_nepali;
         $this->name_english = $severity->name_english;
         $this->points = $severity->points;
+        $this->parentId = $severity->parent_disability_type_id;
     }
 
     public function update()
@@ -94,6 +100,7 @@ class Type extends Component
             'name_nepali' => $this->name_nepali,
             'name_english' => $this->name_english,
             'points' => $this->points,
+            'parent_disability_type_id' => $this->parentId
         ]);
 
         $this->resetForm();
@@ -106,6 +113,6 @@ class Type extends Component
 
     private function resetForm()
     {
-        $this->reset(['editingId', 'name_nepali', 'name_english', 'points']);
+        $this->reset(['editingId', 'name_nepali', 'name_english', 'points', 'parentId']);
     }
 }

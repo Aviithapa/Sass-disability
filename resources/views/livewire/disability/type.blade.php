@@ -37,6 +37,21 @@
                             @enderror
                         </div>
 
+                        <div class="mb-3">
+                            <label>Parent <span class="txt-danger">*</span></label>
+                            <select id="parentId" wire:model.defer="parentId" class="form-control select2">
+                                <option value="">Select Parent</option>
+                                @foreach ($this->severities as $severity)
+                                    <option value="{{ $severity->id }}">
+                                        {{ $severity->name_english }}
+                                    </option>
+                                @endforeach
+                            </select>
+                            @error('parentId')
+                                <span class="font-danger">{{ $message }}</span>
+                            @enderror
+                        </div>
+
                         <button class="btn btn-primary text-white w-full">
                             {{ $editingId ? __('update') : __('save') }}
                         </button>

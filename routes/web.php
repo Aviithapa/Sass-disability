@@ -10,12 +10,6 @@ Route::get('/', function () {
     return redirect()->route('login');
 });
 
-Route::get('/pdf', function () {
-    $title = 'Dogada Kedar';
-    $date = now();
-    return view('pdf.purposal', compact('title', 'date'));
-});
-
 Route::get('/lang/{locale}', function ($locale) {
     if (in_array($locale, ['en', 'np'])) { // Validate supported languages
         Session::put('locale', $locale);
