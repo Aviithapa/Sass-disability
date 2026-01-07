@@ -19,7 +19,7 @@ return new class extends Migration {
             $table->string('severity_name_english')->nullable();
             $table->string('points')->nullable();
             $table->string('color', 20)->nullable();
-            $table->enum('type', DisabilityTypeEnum::values());
+            $table->string('type')->nullable();
             $table->foreignId('parent_disability_type_id')->nullable()->constrained('disability_types')->nullOnDelete();
             $table->foreignId('base_disability_type_id')->nullable()->constrained('disability_types')->nullOnDelete();
             $table->timestamps();
