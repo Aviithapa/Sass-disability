@@ -84,16 +84,11 @@
         }
 
         footer {
-            height: 50px;
-            /* example */
+            height: 30px;
+            background-color: #fc7d00;
         }
 
-        main {
-            margin-top: 100px;
-            /* same as header height */
-            margin-bottom: 100px;
-            /* same as footer height */
-        }
+
 
         header table {
             width: 100%;
@@ -189,7 +184,7 @@
         }
 
         footer .copyright {
-            background-color: #ec4c0d;
+            background-color: #fc7d00;
             color: #ffffff;
             padding: 15px 0;
             text-align: center;
@@ -297,7 +292,7 @@
             <tr>
                 <td width="30%">
                     <img src="{{ public_path('assets/images/left-logo.png') }}" alt="Company Logo"
-                        style="height: 200px; width: auto;">
+                        style="height: 180px; width: auto;">
                 </td>
                 <td width="40%">
 
@@ -345,185 +340,201 @@
             <div class="container">
 
 
+                <div style="page-break-after: always; padding: 140px 100px 100px;">
 
-                <h2>1. Introduction</h2>
-                <p>
-                    Dogadakedar Rural Municipality plays a vital role in ensuring inclusive governance and the effective
-                    delivery
-                    of social protection services to persons with disabilities. Accurate record management and timely
-                    issuance
-                    of official identity cards are essential to ensure transparency, accessibility, and equitable
-                    service distribution.
-                </p>
-                <p>
-                    This proposal presents a complete, customized digital solution for the Record Management System of
-                    Persons
-                    with Disabilities, including software development, card printer integration, server infrastructure,
-                    and
-                    long-term technical support. The proposed system aims to modernize data handling, improve
-                    administrative
-                    efficiency, and enhance service delivery at the municipal level.
-                </p>
-
-                <h2>2. Background & Problem Statement</h2>
-                <p>
-                    Currently, disability records in many rural municipalities are managed manually or through partially
-                    digitized
-                    systems. These approaches often result in:
-                </p>
-                <ul>
-                    <li>Data duplication and inconsistency</li>
-                    <li>Difficulty in searching and verifying records</li>
-                    <li>Delays in issuing disability identity cards</li>
-                    <li>Increased administrative workload</li>
-                    <li>Risk of data loss and security concerns</li>
-                </ul>
-
-                <h2>3. Proposed Solution</h2>
-                <p>
-                    We propose a complete end-to-end solution package consisting of:
-                </p>
-                <ul>
-                    <li>A fully customized software system for managing disability records</li>
-                    <li>Card printer supply and integration</li>
-                    <li>Secure server hosting on a German-based data center</li>
-                    <li>Training, maintenance, and long-term technical support</li>
-                </ul>
-
-                <h2>4. Software Package Description</h2>
-                <p>
-                    The proposed software system will be web-based, secure, and fully customized according to the
-                    operational
-                    needs of Dogadakedar Rural Municipality.
-                </p>
-
-                <h3>Key Features</h3>
-                <ul>
-                    <li>Digital registration and data digitization</li>
-                    <li>Secure and structured data storage</li>
-                    <li>Advanced search, filter, and record management</li>
-                    <li>Custom ID card design and printing</li>
-                    <li>Card printer integration</li>
-                    <li>Role-based access control</li>
-                    <li>Activity tracking and accountability</li>
-                    <li>Encrypted storage, backups, and audit logs</li>
-                </ul>
-
-                <h2>5. Hardware Package (Card Printer)</h2>
-                <ul>
-                    <li>Supply of professional-grade card printer</li>
-                    <li>Installation and configuration</li>
-                    <li>Integration with the software</li>
-                    <li>Initial testing and operational support</li>
-                </ul>
-
-                <h2>6. Server Infrastructure (German-Based Server)</h2>
-                <ul>
-                    <li>High data privacy standards</li>
-                    <li>Reliable uptime and performance</li>
-                    <li>Secure encrypted connections</li>
-                    <li>Automated daily backups</li>
-                </ul>
-
-                <h2>7. Key Benefits</h2>
-                <ul>
-                    <li>Improved transparency and accountability</li>
-                    <li>Faster and accurate service delivery</li>
-                    <li>Centralized secure records</li>
-                    <li>Reduced paperwork</li>
-                    <li>Easy reporting and verification</li>
-                </ul>
-
-                <h2>8. Implementation Approach</h2>
-                <ul>
-                    <li>Requirement analysis and design</li>
-                    <li>Software development</li>
-                    <li>Server setup and security</li>
-                    <li>Printer integration</li>
-                    <li>Training and handover</li>
-                </ul>
-
-                <h2>9. Costing Details (Estimated)</h2>
-
-                <table class="cost-table">
-                    <thead>
-                        <tr>
-                            <th>S.N.</th>
-                            <th>Cost Component</th>
-                            <th>Description</th>
-                            <th>Estimated Cost (NPR)</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>1</td>
-                            <td>Customized Software Development</td>
-                            <td>Complete RMS solution with customization</td>
-                            <td>3,50,000</td>
-                        </tr>
-                        <tr>
-                            <td>2</td>
-                            <td>Card Printing Module</td>
-                            <td>Card design & printer integration</td>
-                            <td>1,50,000</td>
-                        </tr>
-                        <tr>
-                            <td>3</td>
-                            <td>Server Hosting (Annual)</td>
-                            <td>German-based secure hosting</td>
-                            <td>40,000</td>
-                        </tr>
-                        <tr>
-                            <td>4</td>
-                            <td>Security & Backup</td>
-                            <td>Initial setup and hardening</td>
-                            <td>20,000</td>
-                        </tr>
-                        <tr>
-                            <td>5</td>
-                            <td>Training & Handover</td>
-                            <td>User training and documentation</td>
-                            <td>Free</td>
-                        </tr>
-                        <tr>
-                            <td>6</td>
-                            <td>AMU (Annual)</td>
-                            <td>Maintenance & updates</td>
-                            <td>15% / year</td>
-                        </tr>
-                    </tbody>
-                </table>
-
-                <p>
-                    <strong>Total Initial Implementation Cost:</strong> NPR 5,00,000 (including VAT)<br>
-                    <strong>Annual Recurring Cost:</strong> NPR 1,12,000 (including 13% VAT)
-                </p>
-
-                <h2>10. Portfolio & Experience</h2>
-                <p>
-                    Technical Ranshaini Pvt. Ltd. is a forward-thinking IT solutions company delivering innovative and
-                    scalable
-                    digital services.
-                </p>
-
-                <ul>
-                    <li>Legal Access & Consultancy</li>
-                    <li>Shree Bindu</li>
-                    <li>Nepal Pharmacy Council</li>
-                    <li>Nepal Bar Council</li>
-                </ul>
-
-                <div class="signature">
+                    <h2>1. Introduction</h2>
                     <p>
-                        Best regards,<br><br>
-                        <strong>Rajendra Mouny</strong><br>
+                        Dogadakedar Rural Municipality plays a vital role in ensuring inclusive governance and the
+                        effective
+                        delivery
+                        of social protection services to persons with disabilities. Accurate record management and
+                        timely
+                        issuance
+                        of official identity cards are essential to ensure transparency, accessibility, and equitable
+                        service distribution.
+                    </p>
+                    <p>
+                        This proposal presents a complete, customized digital solution for the Record Management System
+                        of
+                        Persons
+                        with Disabilities, including software development, card printer integration, server
+                        infrastructure,
+                        and
+                        long-term technical support. The proposed system aims to modernize data handling, improve
+                        administrative
+                        efficiency, and enhance service delivery at the municipal level.
+                    </p>
+
+                    <h2>2. Background & Problem Statement</h2>
+                    <p>
+                        Currently, disability records in many rural municipalities are managed manually or through
+                        partially
+                        digitized
+                        systems. These approaches often result in:
+                    </p>
+                    <ul>
+                        <li>Data duplication and inconsistency</li>
+                        <li>Difficulty in searching and verifying records</li>
+                        <li>Delays in issuing disability identity cards</li>
+                        <li>Increased administrative workload</li>
+                        <li>Risk of data loss and security concerns</li>
+                    </ul>
+
+                    <h2>3. Proposed Solution</h2>
+                    <p>
+                        We propose a complete end-to-end solution package consisting of:
+                    </p>
+                    <ul>
+                        <li>A fully customized software system for managing disability records</li>
+                        <li>Card printer supply and integration</li>
+                        <li>Secure server hosting on a German-based data center</li>
+                        <li>Training, maintenance, and long-term technical support</li>
+                    </ul>
+                </div>
+
+                <div style="page-break-after: always; padding: 140px 100px 100px;">
+
+
+                    <h2>4. Software Package Description</h2>
+                    <p>
+                        The proposed software system will be web-based, secure, and fully customized according to the
+                        operational
+                        needs of Dogadakedar Rural Municipality.
+                    </p>
+
+                    <h3>Key Features</h3>
+                    <ul>
+                        <li>Digital registration and data digitization</li>
+                        <li>Secure and structured data storage</li>
+                        <li>Advanced search, filter, and record management</li>
+                        <li>Custom ID card design and printing</li>
+                        <li>Card printer integration</li>
+                        <li>Role-based access control</li>
+                        <li>Activity tracking and accountability</li>
+                        <li>Encrypted storage, backups, and audit logs</li>
+                    </ul>
+
+                    <h2>5. Hardware Package (Card Printer)</h2>
+                    <ul>
+                        <li>Supply of professional-grade card printer</li>
+                        <li>Installation and configuration</li>
+                        <li>Integration with the software</li>
+                        <li>Initial testing and operational support</li>
+                    </ul>
+
+                    <h2>6. Server Infrastructure (German-Based Server)</h2>
+                    <ul>
+                        <li>High data privacy standards</li>
+                        <li>Reliable uptime and performance</li>
+                        <li>Secure encrypted connections</li>
+                        <li>Automated daily backups</li>
+                    </ul>
+
+
+                </div>
+                <div style="page-break-after: always; padding: 140px 100px 100px;">
+                    <h2>7. Key Benefits</h2>
+                    <ul>
+                        <li>Improved transparency and accountability</li>
+                        <li>Faster and accurate service delivery</li>
+                        <li>Centralized secure records</li>
+                        <li>Reduced paperwork</li>
+                        <li>Easy reporting and verification</li>
+                    </ul>
+
+                    <h2>8. Implementation Approach</h2>
+                    <ul>
+                        <li>Requirement analysis and design</li>
+                        <li>Software development</li>
+                        <li>Server setup and security</li>
+                        <li>Printer integration</li>
+                        <li>Training and handover</li>
+                    </ul>
+
+                    <h2>9. Costing Details (Estimated)</h2>
+
+                    <table class="cost-table">
+                        <thead>
+                            <tr>
+                                <th>S.N.</th>
+                                <th>Cost Component</th>
+                                <th>Description</th>
+                                <th>Estimated Cost (NPR)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td>Customized Software Development</td>
+                                <td>Complete RMS solution with customization</td>
+                                <td>3,50,000</td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td>Card Printing Module</td>
+                                <td>Card design & printer integration</td>
+                                <td>1,50,000</td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td>Server Hosting (Annual)</td>
+                                <td>German-based secure hosting</td>
+                                <td>40,000</td>
+                            </tr>
+                            <tr>
+                                <td>4</td>
+                                <td>Security & Backup</td>
+                                <td>Initial setup and hardening</td>
+                                <td>20,000</td>
+                            </tr>
+                            <tr>
+                                <td>5</td>
+                                <td>Training & Handover</td>
+                                <td>User training and documentation</td>
+                                <td>Free</td>
+                            </tr>
+                            <tr>
+                                <td>6</td>
+                                <td>AMU (Annual)</td>
+                                <td>Maintenance & updates</td>
+                                <td>15% / year</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <p>
+                        <strong>Total Initial Implementation Cost:</strong> NPR 5,00,000 (including VAT)<br>
+                        <strong>Annual Recurring Cost:</strong> NPR 1,12,000 (including 13% VAT)
+                    </p>
+                </div>
+                <div style=" padding: 140px 100px 100px;">
+
+                    <h2>10. Portfolio & Experience</h2>
+                    <p>
+                        Technical Ranshaini Pvt. Ltd. is a forward-thinking IT solutions company delivering innovative
+                        and
+                        scalable
+                        digital services.
+                    </p>
+
+                    <ul>
+                        <li>Legal Access & Consultancy</li>
+                        <li>Shree Bindu</li>
+                        <li>Nepal Pharmacy Council</li>
+                        <li>Nepal Bar Council</li>
+                    </ul>
+
+                    <div class="signature">
+                        <p>
+                            Best regards,<br><br>
+                        <h2>Rajendra Mouny</h2><br>
                         CEO<br>
                         Technical Ranshaini Pvt. Ltd.<br>
                         <span class="small">Website: http://technicalranshaini.com.np/</span>
-                    </p>
+                        </p>
+                    </div>
+
                 </div>
-
-
             </div>
         </div>
     </main>
