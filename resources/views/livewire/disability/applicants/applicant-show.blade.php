@@ -274,117 +274,108 @@
         <div class="col-span-3 xl:col-span-12 xl-40 box-col-12">
             @can('approve_disable_applicants')
                 @if ($applicant->status !== 'approved')
-                    <div class="md-sidebar"><a
-                            class="btn btn-primary email-aside-toggle text-white md-sidebar-toggle hover:text-white">Job
-                            filter</a>
-                        <div
-                            class="md-sidebar-aside job-sidebar custom-scrollbar [@media(max-width:1199px)_and_(min-width:440px)]:!w-[365px]">
-                            <div class="default-according style-1 faq-accordion job-accordion">
-                                <div id="accordionExample">
-                                    <div class="card accordion">
-                                        <div class="card-header accordion-item" id="headingOne">
-                                            <h2 class="accordion-header relative">
-                                                <button class="accordion-button btn btn-link btn-block text-start"
-                                                    type="button" data-bs-toggle="collapse"
-                                                    data-bs-target="#collapseOne" aria-expanded="true"
-                                                    aria-controls="collapseOne">Approve
-                                                    Applicant</button>
-                                            </h2>
-                                            <div class="accordion-collapse collapse show" id="collapseOne"
-                                                aria-labelledby="headingOne" data-bs-parent="#accordionExample">
-                                                <div class="card-body filter-cards-view animate-chk">
-                                                    <form wire:submit.prevent="store" enctype="multipart/form-data">
+                    <div class="default-according style-1 faq-accordion job-accordion">
+                        <div id="accordionExample">
+                            <div class="card accordion">
+                                <div class="card-header accordion-item" id="headingOne">
+                                    <h2 class="accordion-header relative">
+                                        <button class="accordion-button btn btn-link btn-block text-start" type="button"
+                                            data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true"
+                                            aria-controls="collapseOne">Approve
+                                            Applicant</button>
+                                    </h2>
+                                    <div class="accordion-collapse collapse show" id="collapseOne"
+                                        aria-labelledby="headingOne" data-bs-parent="#accordionExample">
+                                        <div class="card-body filter-cards-view animate-chk">
+                                            <form wire:submit.prevent="store" enctype="multipart/form-data">
 
-                                                        <!-- Base Disability Type -->
-                                                        <div class="mb-3">
-                                                            <label for="baseDisability"
-                                                                class="form-label">{{ __('disability.group') }}</label>
-                                                            <select id="baseDisability" class="form-select"
-                                                                wire:model="incapacitated_base_disability_type_id">
-                                                                <option value="">{{ __('disability.group') }}
-                                                                </option>
-                                                                @foreach ($this->disabilityGroup as $group)
-                                                                    <option value="{{ $group->id }}">
-                                                                        {{ app()->getLocale() === 'en' ? $group->name_english : $group->name_nepali }}
-                                                                    </option>
-                                                                @endforeach
-                                                            </select>
-                                                            @error('incapacitated_base_disability_type_id')
-                                                                <span class="font-danger">{{ $message }}</span>
-                                                            @enderror
-                                                        </div>
+                                                <!-- Base Disability Type -->
+                                                <div class="mb-3">
+                                                    <label for="baseDisability"
+                                                        class="form-label">{{ __('disability.group') }}</label>
+                                                    <select id="baseDisability" class="form-select"
+                                                        wire:model="incapacitated_base_disability_type_id">
+                                                        <option value="">{{ __('disability.group') }}
+                                                        </option>
+                                                        @foreach ($this->disabilityGroup as $group)
+                                                            <option value="{{ $group->id }}">
+                                                                {{ app()->getLocale() === 'en' ? $group->name_english : $group->name_nepali }}
+                                                            </option>
+                                                        @endforeach
+                                                    </select>
+                                                    @error('incapacitated_base_disability_type_id')
+                                                        <span class="font-danger">{{ $message }}</span>
+                                                    @enderror
+                                                </div>
 
-                                                        <!-- Specific Disability Type -->
-                                                        <div class="mb-3">
-                                                            <label for="disabilityType"
-                                                                class="form-label">{{ __('disability.type') }}</label>
-                                                            <select id="disabilityType" class="form-select"
-                                                                wire:model="disability_type_id">
-                                                                <option value="">{{ __('disability.type') }}
-                                                                </option>
-                                                                @foreach ($this->disabilityType as $type)
-                                                                    <option value="{{ $type->id }}">
-                                                                        {{ app()->getLocale() === 'en' ? $type->name_english : $type->name_nepali }}
-                                                                    </option>
-                                                                @endforeach
-                                                            </select>
-                                                            @error('disability_type_id')
-                                                                <span class="font-danger">{{ $message }}</span>
-                                                            @enderror
-                                                        </div>
+                                                <!-- Specific Disability Type -->
+                                                <div class="mb-3">
+                                                    <label for="disabilityType"
+                                                        class="form-label">{{ __('disability.type') }}</label>
+                                                    <select id="disabilityType" class="form-select"
+                                                        wire:model="disability_type_id">
+                                                        <option value="">{{ __('disability.type') }}
+                                                        </option>
+                                                        @foreach ($this->disabilityType as $type)
+                                                            <option value="{{ $type->id }}">
+                                                                {{ app()->getLocale() === 'en' ? $type->name_english : $type->name_nepali }}
+                                                            </option>
+                                                        @endforeach
+                                                    </select>
+                                                    @error('disability_type_id')
+                                                        <span class="font-danger">{{ $message }}</span>
+                                                    @enderror
+                                                </div>
 
-                                                        <!-- Decision File Upload -->
-                                                        <div class="mb-3">
-                                                            <label for="decisionFile" class="form-label">Decision
-                                                                Document</label>
-                                                            <input type="file" id="decisionFile" class="form-control"
-                                                                wire:model="decision">
-                                                            @error('decision')
-                                                                <span class="font-danger">{{ $message }}</span>
-                                                            @enderror
+                                                <!-- Decision File Upload -->
+                                                <div class="mb-3">
+                                                    <label for="decisionFile" class="form-label">Decision
+                                                        Document</label>
+                                                    <input type="file" id="decisionFile" class="form-control"
+                                                        wire:model="decision">
+                                                    @error('decision')
+                                                        <span class="font-danger">{{ $message }}</span>
+                                                    @enderror
 
-                                                            @if ($decision)
-                                                                <div class="mt-2">
-                                                                    <p>Selected File:
-                                                                        {{ $decision->getClientOriginalName() }}
-                                                                    </p>
-                                                                    @if (in_array($decision->getClientOriginalExtension(), ['jpg', 'jpeg', 'png', 'gif']))
-                                                                        <img src="{{ $decision->temporaryUrl() }}"
-                                                                            class="img-thumbnail"
-                                                                            style="max-height:150px;">
-                                                                    @elseif($decision->getClientOriginalExtension() === 'pdf')
-                                                                        <i data-feather="file-text" class="font-danger"
-                                                                            style="font-size: 2rem;"></i>
-                                                                    @endif
-                                                                </div>
+                                                    @if ($decision)
+                                                        <div class="mt-2">
+                                                            <p>Selected File:
+                                                                {{ $decision->getClientOriginalName() }}
+                                                            </p>
+                                                            @if (in_array($decision->getClientOriginalExtension(), ['jpg', 'jpeg', 'png', 'gif']))
+                                                                <img src="{{ $decision->temporaryUrl() }}"
+                                                                    class="img-thumbnail" style="max-height:150px;">
+                                                            @elseif($decision->getClientOriginalExtension() === 'pdf')
+                                                                <i data-feather="file-text" class="font-danger"
+                                                                    style="font-size: 2rem;"></i>
                                                             @endif
                                                         </div>
-
-                                                        <!-- Approved Date -->
-                                                        <div class="mb-3">
-                                                            <label for="approvedDate" class="form-label">Approved
-                                                                Date</label>
-                                                            <input type="date" id="approvedDate" class="form-control"
-                                                                wire:model="approved_date">
-                                                            @error('approved_date')
-                                                                <span class="font-danger">{{ $message }}</span>
-                                                            @enderror
-                                                        </div>
-
-                                                        <button type="submit"
-                                                            class="btn btn-block btn-primary !text-center !text-white">Approve
-                                                            Applicant</button>
-                                                    </form>
-
-
-
+                                                    @endif
                                                 </div>
-                                            </div>
+
+                                                <!-- Approved Date -->
+                                                <div class="mb-3">
+                                                    <label for="approvedDate" class="form-label">Approved
+                                                        Date</label>
+                                                    <input type="date" id="approvedDate" class="form-control"
+                                                        wire:model="approved_date">
+                                                    @error('approved_date')
+                                                        <span class="font-danger">{{ $message }}</span>
+                                                    @enderror
+                                                </div>
+
+                                                <button type="submit"
+                                                    class="btn btn-block btn-primary !text-center !text-white">Approve
+                                                    Applicant</button>
+                                            </form>
+
+
+
                                         </div>
                                     </div>
-
                                 </div>
                             </div>
+
                         </div>
                     </div>
                 @endif
