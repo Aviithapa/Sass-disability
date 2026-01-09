@@ -52,16 +52,10 @@ class AuthController extends Controller
             $user = Auth::user();
 
             if ($user->status !== 'active') {
-                // $otp = random_int(10000, 99999);
-                // $user->update([
-                //     'email_verification_token' => $otp,
-                //     'phone_otp' => $otp,
-                // ]);
-                // $user->notify(new RegistrationNotification($user));
+                Auth::logout();
 
-                // session(['otp_user_id' => $user->id]);
-
-                Auth::logout(); // Don’t keep them logged in yet
+                $request->session()->invalidate();
+                $request->session()->regenerateToken();
 
                 return redirect()->back()
                 ->with('status', __('Your account is not activated.'));
