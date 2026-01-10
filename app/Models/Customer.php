@@ -48,7 +48,7 @@ class Customer extends Model implements HasMedia
 
     public function addressNp(): string
     {
-        return $this->municipality->name_np . ' <br> नगर कार्यपालिका कार्यालय <br> ' . $this->district->name_np;
+        return $this->municipality->name_np . ' <br> नगर कार्यपालिको कार्यालय <br> ' . $this->district->name_np;
     }
 
     public function addressEn(): string

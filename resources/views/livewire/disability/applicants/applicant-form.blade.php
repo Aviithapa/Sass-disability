@@ -112,6 +112,15 @@
                         </div>
 
                         <div class="col-span-6 sm:col-span-12">
+                            <label class="form-label">{{ __('citizenship_issue_date') }}</label>
+                            <input type="text" wire:model.defer="citizenship_issue_date" class="form-control"
+                                placeholder="{{ __('citizenship_issue_date') }}">
+                            @error('citizenship_issue_date')
+                                <small class="font-danger">{{ $message }}</small>
+                            @enderror
+                        </div>
+
+                        <div class="col-span-6 sm:col-span-12">
                             <label class="form-label">{{ __('id_number') }}</label>
                             <input type="text" wire:model.defer="IdNumber" class="form-control"
                                 placeholder="{{ __('id_number_placeholder') }}">
@@ -302,7 +311,7 @@
                                 </div>
                             @endforeach
                             <button type="button" wire:click="addGuardian"
-                                class="btn btn-secondary mb-3">{{ __('add_guardian') }}</button>
+                                class="btn btn-success text-white  mb-3">{{ __('add_guardian') }}</button>
                         </div>
 
                         {{-- Disability Details --}}
@@ -343,7 +352,7 @@
                         {{-- Assistive Materials --}}
                         <div class="col-span-6 sm:col-span-12">
                             <label class="form-label">{{ __('using_assistive_materials') }} <span
-                                    class="font-danger">*</span><span class="font-danger">*</span></label>
+                                    class="font-danger">*</span></label>
                             <select wire:model.live="material_used" class="form-control">
                                 <option value="">{{ __('select') }}</option>
                                 <option value="1">{{ __('yes') }}</option>
@@ -456,7 +465,7 @@
                                 </div>
                             @endforeach
                             <button type="button" wire:click="addTraining"
-                                class="btn btn-secondary mb-3">{{ __('add_training') }}</button>
+                                class="btn btn-success text-white mb-3">{{ __('add_training') }}</button>
                         </div>
 
                         {{-- Media --}}

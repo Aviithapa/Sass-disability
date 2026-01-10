@@ -30,6 +30,7 @@ class ApplicantShow extends Component
             'disability_type_id' => 'required|exists:disability_types,id',
             'decision' => 'required|file|mimes:jpg,jpeg,png,pdf|max:4096',
             'approved_date' => 'required|date',
+            'card_number' => 'required'
         ];
     }
 
@@ -55,6 +56,7 @@ class ApplicantShow extends Component
                 'incapacitated_base_disability_type_id' => $this->incapacitated_base_disability_type_id,
                 'approved_date' => $this->approved_date,
                 'status' => ApplicantStatus::APPROVED,
+                'card_number' => $this->card_number
             ]);
 
             // Save uploaded media

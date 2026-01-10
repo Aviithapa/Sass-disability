@@ -44,7 +44,7 @@
                                         <li>
                                             <a href="#!">{{ __('srn') }}:</a>
                                             <span
-                                                class="badge badge-primary pull-right text-white">{{ $applicant->srn ?? 'N/A' }}</span>
+                                                class="badge badge-primary pull-right text-white">{{ $applicant->card_number ?? 'N/A' }}</span>
                                         </li>
 
                                         <li>
@@ -360,6 +360,15 @@
                                                     <input type="date" id="approvedDate" class="form-control"
                                                         wire:model="approved_date">
                                                     @error('approved_date')
+                                                        <span class="font-danger">{{ $message }}</span>
+                                                    @enderror
+                                                </div>
+
+                                                <div class="mb-3">
+                                                    <label for="card_number" class="form-label">Card Number</label>
+                                                    <input type="text" id="card_number" class="form-control"
+                                                        wire:model="card_number">
+                                                    @error('card_number')
                                                         <span class="font-danger">{{ $message }}</span>
                                                     @enderror
                                                 </div>

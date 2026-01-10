@@ -27,7 +27,7 @@ class ApplicantForm extends Component
     public $editingId = null;
     public $applicant;
 
-    public $full_name_en, $full_name_np, $sex, $age, $phone_number, $dob_eng, $dob_nep, $citizenship_number, $IdNumber, $blood_group, $disability_description, $daily_effected_description, $disability_cause, $material_used, $material_used_description, $already_material_used, $material_used_name, $daily_work_without_other_help, $daily_work_with_other_help, $education_level, $current_work;
+    public $full_name_en, $full_name_np, $sex, $age, $phone_number, $dob_eng, $dob_nep, $citizenship_number, $IdNumber, $blood_group, $disability_description, $daily_effected_description, $disability_cause, $material_used, $material_used_description, $already_material_used, $material_used_name, $daily_work_without_other_help, $daily_work_with_other_help, $education_level, $current_work, $citizenship_issue_date;
     public $status = 'pending';
     public $customer_id;
 
@@ -92,9 +92,12 @@ class ApplicantForm extends Component
             'phone_number' => 'nullable|string|max:20',
             'dob_eng' => 'required|date',
             'dob_nep' => 'required|string|max:20',
+
             'citizenship_number' => 'nullable|string|max:50',
+            'citizenship_issue_date' => 'nullable',
+
             'IdNumber' => 'nullable|string|max:50',
-            'blood_group' => 'required|in:A+,A-,B+,B-,O+,O-,AB+,AB-,N/A',
+            'blood_group' => 'nullable|in:A+,A-,B+,B-,O+,O-,AB+,AB-,N/A',
             'guardians.*.name' => 'nullable|string',
             'guardians.*.relation' => 'nullable|string',
             'guardians.*.phone' => 'nullable|string',
@@ -149,6 +152,8 @@ class ApplicantForm extends Component
         $this->dob_eng = $a->dob_eng;
         $this->dob_nep = $a->dob_nep;
         $this->citizenship_number = $a->citizenship_number;
+        $this->citizenship_issue_date = $a->citizenship_issue_date;
+
         $this->IdNumber = $a->IdNumber;
         $this->blood_group = $a->blood_group;
         $this->status = $a->status;
@@ -347,6 +352,7 @@ class ApplicantForm extends Component
             'dob_eng' => $this->dob_eng,
             'dob_nep' => $this->dob_nep,
             'citizenship_number' => $this->citizenship_number,
+            'citizenship_issue_date' => $this->citizenship_issue_date,
             'IdNumber' => $this->IdNumber,
             'blood_group' => $this->blood_group,
             'status' => $this->status,
@@ -369,7 +375,6 @@ class ApplicantForm extends Component
             'current_work' => $this->current_work,
 
             'customer_id' => $this->customer_id,
-
         ];
     }
 

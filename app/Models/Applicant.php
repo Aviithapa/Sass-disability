@@ -15,7 +15,7 @@ class Applicant extends Model implements HasMedia
 {
     use SoftDeletes, HasFactory, InteractsWithMedia, LogsActivity;
 
-    protected $fillable = ['full_name_en', 'full_name_np', 'srn', 'sex', 'age', 'phone_number', 'dob_eng', 'dob_nep', 'citizenship_number', 'IdNumber', 'blood_group', 'disability_description', 'daily_effected_description', 'disability_cause', 'material_used', 'material_used_description', 'already_material_used', 'material_used_name', 'daily_work_without_other_help', 'daily_work_with_other_help', 'education_level', 'current_work', 'applied_date', 'disability_type_id', 'incapacitated_base_disability_type_id', 'status', 'approved_by', 'approved_date', 'created_by', 'customer_id'];
+    protected $fillable = ['full_name_en', 'full_name_np', 'srn', 'sex', 'age', 'phone_number', 'dob_eng', 'dob_nep', 'citizenship_number', 'IdNumber', 'blood_group', 'disability_description', 'daily_effected_description', 'disability_cause', 'material_used', 'material_used_description', 'already_material_used', 'material_used_name', 'daily_work_without_other_help', 'daily_work_with_other_help', 'education_level', 'current_work', 'applied_date', 'disability_type_id', 'incapacitated_base_disability_type_id', 'status', 'approved_by', 'approved_date', 'created_by', 'customer_id', 'citizenship_issue_date', 'card_number'];
 
     protected $casts = [
         'disability_cause' => 'array',
