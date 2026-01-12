@@ -725,7 +725,7 @@
                             </div>
 
                             <div class="mt-2 grid grid-cols-[1.2fr_0.8fr] gap-x-2 gap-y-1 leading-tight"
-                                style="font-size: 6.5px; line-height: 9px !important;">
+                                style="font-size: 6.5px; line-height: 10px !important;">
 
                                 <div>
                                     ID Card No :-
@@ -781,7 +781,7 @@
                             </div>
 
                             <div class="mt-1"
-                                style="font-size: 6px; text-align: right; !important; margin-right:10px; margin-bottom: -5px;">
+                                style="font-size: 6px; text-align: right; !important; margin-right:10px; margin-bottom: -10px;">
 
                                 <div class="font-bold underline mb-1" style="font-size: 5px !important;">
                                     ID CARD CERTIFYING OFFICIAL :
