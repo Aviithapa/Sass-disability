@@ -596,7 +596,7 @@
 
 
                             {{-- DETAILS --}}
-                            <div class="mt-2 grid grid-cols-2 gap-x-2 gap-y-1 leading-tight"
+                            <div class="mt-2 grid grid-cols-[1.2fr_0.8fr] gap-x-2 gap-y-1 leading-tight"
                                 style="font-size: 6.5px; line-height: 12px !important;">
 
                                 <div>
@@ -693,32 +693,31 @@
 
                                 {{-- Logo --}}
                                 <div class="col-span-3">
-                                    <img src="{{ $applicant?->customer->getFirstMediaUrl('logo') }}" height="30"
-                                        width="100" alt="Logo">
+                                    <img src="{{ $applicant?->customer->getFirstMediaUrl('logo') }}"
+                                        style="width: 38px; height: 38px;" alt="Logo">
                                 </div>
 
                                 {{-- Office Title + Stamp --}}
                                 <div class="col-span-6 text-center relative">
                                     <img src="{{ $applicant?->customer->getFirstMediaUrl('stamp') }}" alt="Stamp"
-                                        class="absolute  top-0" height="50" width="110"
-                                        style="margin-left: -45px; margin-top:-20px;">
+                                        class="absolute" style="margin-left: -20px; margin-top: 0px; width: 50px;">
 
-                                    <div class="text-red-600 font-bold text-xs leading-tight">
-                                        {!! $applicant->customer?->addressEn() !!}
+                                    <div class="text-red-600 font-bold leading-tight" style="font-size: 9px;">
+                                        {!! $applicant?->customer->addressEn() !!}
                                     </div>
                                 </div>
 
                                 {{-- Applicant Photo --}}
                                 <div class="col-span-3 text-right">
-                                    <img src="{{ $applicant->getFirstMediaUrl('photo') }}" height="100"
-                                        width="100" style="object-fit:contain" alt="Applicant Photo">
+                                    <img src="{{ $applicant->getFirstMediaUrl('photo') }}"
+                                        style="object-fit:contain; width: 38px; height: 38px;" alt="Applicant Photo">
                                 </div>
                             </div>
 
                             {{-- CARD TITLE --}}
-                            <div class="px-6 mt-1">
-                                <div class="text-white text-center text-xs font-bold py-2"
-                                    style="background: {{ $applicant->incapacitatedBaseDisabilityType->color }}">
+                            <div style="padding: 0px 30px;">
+                                <div class="text-white text-center font-bold  title"
+                                    style="font-size:8px; background: {{ $applicant->incapacitatedBaseDisabilityType->color }}; padding:1px;">
                                     DISABILITY IDENTITY CARD
                                 </div>
                             </div>
