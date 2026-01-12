@@ -595,7 +595,7 @@
                             </div>
 
                             {{-- DETAILS --}}
-                            <div class="mt-2 text-[7px] grid grid-cols-2 gap-x-2 gap-y-1 leading-tight">
+                            <div class="mt-2  grid grid-cols-2 gap-x-2 gap-y-1 leading-tight" style="font-size: 7px;">
 
                                 <div>
                                     परिचयपत्र नं :-
