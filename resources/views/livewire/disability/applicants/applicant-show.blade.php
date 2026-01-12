@@ -556,7 +556,7 @@
                 </style>
 
                 <div class="col-span-6">
-                    <div id="print-nepali-card" class="print-area">
+                    <div id="print-nepali-card" class="print-area" style="margin:0px;">
 
                         <div class="card p-3">
 
