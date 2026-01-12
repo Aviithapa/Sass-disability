@@ -556,7 +556,7 @@
                 </style>
 
                 <div class="col-span-6">
-                    <div id="print-nepali-card" class="print-area" style="margin:0px;">
+                    <div id="print-nepali-card" class="print-area" style="margin:0px !important;">
 
                         <div class="card p-3">
 
@@ -565,8 +565,8 @@
 
                                 {{-- Logo --}}
                                 <div class="col-span-3">
-                                    <img src="{{ $applicant?->customer->getFirstMediaUrl('logo') }}" height="30"
-                                        width="100" style="width: 40px;" alt="Logo">
+                                    <img src="{{ $applicant?->customer->getFirstMediaUrl('logo') }}" style="width: 40px;"
+                                        alt="Logo">
                                 </div>
 
                                 {{-- Office Title + Stamp --}}
@@ -582,14 +582,14 @@
 
                                 {{-- Applicant Photo --}}
                                 <div class="col-span-3 text-right">
-                                    <img src="{{ $applicant->getFirstMediaUrl('photo') }}" height="100" width="100"
+                                    <img src="{{ $applicant->getFirstMediaUrl('photo') }}"
                                         style="object-fit:contain; width: 40px;" alt="Applicant Photo">
                                 </div>
                             </div>
 
                             {{-- CARD TITLE --}}
                             <div class="px-6 mt-1">
-                                <div class="text-white text-center text-xs font-bold py-2 title"
+                                <div class="text-white text-center font-bold py-2 title"
                                     style="background: {{ $applicant->incapacitatedBaseDisabilityType->color }}; font-size:12px;">
                                     अपाङ्गता परिचय पत्र
                                 </div>
@@ -598,7 +598,7 @@
                             {{-- DETAILS --}}
                             <div class="mt-2 text-[8px] space-y-1">
 
-                                <div class="flex justify-between" style="font-size: 10px;">
+                                <div class="flex justify-between" style="font-size: 8px;">
                                     <span>
                                         परिचयपत्र नं :-
                                         <strong>{{ str_pad($applicant->card_number, 3, '0', STR_PAD_LEFT) }}</strong>
@@ -611,7 +611,7 @@
                                     </span>
                                 </div>
 
-                                <div class="flex justify-between">
+                                <div class="flex justify-between" style="font-size: 8px;">
                                     <span>
                                         नाम, थर :-
                                         <strong>{{ $applicant->full_name_np }}</strong>
@@ -622,7 +622,7 @@
                                     </span>
                                 </div>
 
-                                <div class="flex justify-between">
+                                <div class="flex justify-between" style="font-size: 8px;">
                                     <span>
                                         ठेगाना :
                                         {{ $applicant?->addresses[0]?->province->name_np }},
@@ -630,7 +630,7 @@
                                         {{ $applicant?->addresses[0]?->municipality->name_np }} वडा नं.
                                         <strong>{{ $applicant?->addresses[0]?->ward?->ward_number }}</strong>
                                     </span>
-                                    <span>
+                                    <span style="font-size: 8px;">
                                         लिङ्ग :
                                         <strong>
                                             {{ $applicant->sex === 'male' ? 'पुरुष' : ($applicant->sex === 'female' ? 'महिला' : 'अन्य') }}
@@ -638,7 +638,7 @@
                                     </span>
                                 </div>
 
-                                <div class="flex justify-between">
+                                <div class="flex justify-between" style="font-size: 8px;">
                                     <span>
                                         प्रकृतिको आधारमा :
                                         <strong>{{ $applicant->disabilityType?->name_nepali }}</strong>
@@ -649,7 +649,7 @@
                                     </span>
                                 </div>
 
-                                <div class="flex justify-between">
+                                <div class="flex justify-between" style="font-size: 8px;">
                                     <span>
                                         बाबु/आमा वा संरक्षक :
                                         <strong>{{ $applicant->guardians[0]?->name }}</strong>
@@ -662,31 +662,31 @@
                             </div>
 
                             {{-- CERTIFICATION --}}
-                            <div class="mt-3 text-[8px]">
+                            <div class="mt-3" style="font-size: 8px;">
 
-                                <div class="font-bold underline mb-1">
+                                <div class="font-bold underline mb-1" style="font-size: 8px;">
                                     परिचयपत्र प्रमाणित गर्ने :
                                 </div>
 
-                                <div class="grid grid-cols-12 items-center">
+                                <div class="grid grid-cols-12 items-center" style="font-size: 8px;">
 
-                                    <div class="col-span-3">
+                                    <div class="col-span-3" style="font-size: 8px;">
                                         नाम, थर <br>
                                         <strong>{{ $applicant?->customer?->firstActiveAdmin->name_nepali }}</strong>
                                     </div>
 
-                                    <div class="col-span-2">
+                                    <div class="col-span-2" style="font-size: 8px;">
                                         हस्ताक्षर <br>
                                         <img src="{{ $applicant?->customer?->firstActiveAdmin->getFirstMediaUrl('red_signature') }}"
                                             height="15" style="height: 30px;" alt="Signature">
                                     </div>
 
-                                    <div class="col-span-4 text-center">
+                                    <div class="col-span-4 text-center" style="font-size: 8px;">
                                         पद <br>
                                         <strong>{{ $applicant?->customer?->firstActiveAdmin->designation_nepali }}</strong>
                                     </div>
 
-                                    <div class="col-span-3 text-right">
+                                    <div class="col-span-3 text-right" style="font-size: 8px;">
                                         जारी मिति <br>
                                         <strong>{{ $applicant->approved_date }}</strong>
                                     </div>
