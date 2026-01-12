@@ -1,44 +1,3 @@
-<style>
-    /* CR80 Card Size */
-    @media print {
-        @page {
-            size: 85.6mm 54mm;
-            margin: 0;
-        }
-
-        body {
-            margin: 0;
-            padding: 0;
-        }
-
-        .print-card {
-            width: 85.6mm;
-            height: 54mm;
-            overflow: hidden;
-            box-sizing: border-box;
-            page-break-after: avoid;
-            page-break-inside: avoid;
-        }
-
-        /* Hide everything else */
-        body * {
-            visibility: hidden;
-        }
-
-        .print-card,
-        .print-card * {
-            visibility: visible;
-        }
-
-        .print-card {
-            position: absolute;
-            top: 0;
-            left: 0;
-        }
-    }
-</style>
-
-
 <div class="container job-details-wrapper">
     <div class="grid grid-cols-12 gap-3">
         <div class="col-span-9 xl:col-span-12 xl-80 box-col-12">
@@ -536,8 +495,60 @@
                         </button>
                     </div>
                 </div>
+                <style>
+                    /* PRINT SETTINGS FOR CARD PRINTER */
+                    @media print {
+
+                        @page {
+                            size: 85.6mm 54mm;
+                            /* CR80 card size */
+                            margin: 0;
+                        }
+
+                        html,
+                        body {
+                            width: 85.6mm;
+                            height: 54mm;
+                            margin: 0;
+                            padding: 0;
+                            overflow: hidden;
+                            background: #fff;
+                        }
+
+                        /* Hide everything */
+                        body * {
+                            visibility: hidden;
+                        }
+
+                        /* Show only print section */
+                        .print-area,
+                        .print-area * {
+                            visibility: visible;
+                        }
+
+                        .print-area .title {
+                            font-size: 2px;
+                        }
+
+                        .print-area {
+                            position: absolute;
+                            left: 0;
+                            top: 0;
+                            width: 85.6mm;
+                            height: 54mm;
+                            box-sizing: border-box;
+                        }
+
+                        /* Avoid printer scaling */
+                        img {
+                            max-width: 100%;
+                            max-height: 100%;
+                        }
+                    }
+                </style>
+
                 <div class="col-span-6">
-                    <div id="print-nepali-card">
+                    <div id="print-nepali-card" class="print-area">
 
                         <div class="card p-3">
 
@@ -570,7 +581,7 @@
 
                             {{-- CARD TITLE --}}
                             <div class="px-6 mt-1">
-                                <div class="text-white text-center text-xs font-bold py-2"
+                                <div class="text-white text-center text-xs font-bold py-2 title"
                                     style="background: {{ $applicant->incapacitatedBaseDisabilityType->color }}">
                                     अपाङ्गता परिचय पत्र
                                 </div>
@@ -643,7 +654,7 @@
                             </div>
 
                             {{-- CERTIFICATION --}}
-                            <div class="mt-3" style="font-size: 8px;">
+                            <div class="mt-3 text-[8px]">
 
                                 <div class="font-bold underline mb-1">
                                     परिचयपत्र प्रमाणित गर्ने :
@@ -659,7 +670,7 @@
                                     <div class="col-span-2">
                                         हस्ताक्षर <br>
                                         <img src="{{ $applicant?->customer?->firstActiveAdmin->getFirstMediaUrl('red_signature') }}"
-                                            height="15" alt="Signature" style="height: 15px;">
+                                            height="15" style="height: 30px;" alt="Signature">
                                     </div>
 
                                     <div class="col-span-4 text-center">
@@ -678,7 +689,7 @@
                     </div>
                 </div>
                 <div class="col-span-6">
-                    <div id="print-english-card">
+                    <div id="print-english-card" class="print-area">
 
                         <div class="card p-3">
 
@@ -789,7 +800,7 @@
                                     <div class="col-span-2">
                                         Signature <br>
                                         <img src="{{ $applicant?->customer?->firstActiveAdmin->getFirstMediaUrl('black_signature') }}"
-                                            height="15" style="height: 15px;" alt="Signature">
+                                            height="15" style="height: 30px;" alt="Signature">
                                     </div>
 
                                     <div class="col-span-4 text-center">
@@ -817,6 +828,8 @@
 
 </div>
 </div>
+
+
 
 <script>
     function printSection(sectionId) {
