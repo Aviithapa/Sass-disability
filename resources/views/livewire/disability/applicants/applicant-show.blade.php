@@ -572,7 +572,8 @@
                                 {{-- Office Title + Stamp --}}
                                 <div class="col-span-6 text-center relative">
                                     <img src="{{ $applicant?->customer->getFirstMediaUrl('stamp') }}" alt="Stamp"
-                                        class="absolute" style="margin-left: -20px; margin-top: 0px; width: 50px;">
+                                        class="absolute"
+                                        style="margin-left: -20px; margin-top: 0px; width: 50px; margin-top: -10px;">
 
                                     <div class="text-red-600 font-bold leading-tight" style="font-size: 9px;">
                                         {!! $applicant?->customer->addressNp() !!}
@@ -700,7 +701,8 @@
                                 {{-- Office Title + Stamp --}}
                                 <div class="col-span-6 text-center relative">
                                     <img src="{{ $applicant?->customer->getFirstMediaUrl('stamp') }}" alt="Stamp"
-                                        class="absolute" style="margin-left: -20px; margin-top: 0px; width: 50px;">
+                                        class="absolute"
+                                        style="margin-left: -20px; margin-top: 0px; width: 50px; margin-top: -10px;">
 
                                     <div class="text-red-600 font-bold leading-tight" style="font-size: 9px;">
                                         {!! $applicant?->customer->addressEn() !!}
@@ -722,94 +724,82 @@
                                 </div>
                             </div>
 
-                            {{-- DETAILS --}}
-                            <div class="mt-2 text-[8px] space-y-1">
+                            <div class="mt-2 grid grid-cols-[1.2fr_0.8fr] gap-x-2 gap-y-1 leading-tight"
+                                style="font-size: 6.5px; line-height: 12px !important;">
 
-                                <div class="flex justify-between">
-                                    <span>
-                                        ID Card No :-
-                                        <strong>{{ str_pad($applicant->card_number, 3, '0', STR_PAD_LEFT) }}</strong>
-                                    </span>
-                                    <span>
-                                        ID Card Type :
-                                        <strong class="text-base">
-                                            {{ $applicant->incapacitatedBaseDisabilityType?->name_english }}
-                                        </strong>
-                                    </span>
+                                <div>
+                                    ID Card No :-
+                                    <strong>{{ str_pad($applicant->card_number, 3, '0', STR_PAD_LEFT) }}</strong>
                                 </div>
 
-                                <div class="flex justify-between">
-                                    <span>
-                                        Full Name :-
-                                        <strong>{{ $applicant->full_name_en }}</strong>
-                                    </span>
-                                    <span>
-                                        Date of Birth :
-                                        <strong>{{ $applicant->dob_eng }}</strong>
-                                    </span>
+                                <div>
+                                    ID Card Type :
+                                    <strong class="text-base">
+                                        {{ $applicant->incapacitatedBaseDisabilityType?->name_english }}
+                                    </strong>
                                 </div>
 
-                                <div class="flex justify-between">
-                                    <span>
-                                        Address :
-                                        {{ $applicant?->addresses[0]?->province->name_en }},
-                                        {{ $applicant?->addresses[0]?->district->name_en }} District,
-                                        {{ $applicant?->addresses[0]?->municipality->name_en }} Ward No.
-                                        <strong>{{ $applicant?->addresses[0]?->ward?->ward_number }}</strong>
-                                    </span>
-                                    <span>
-                                        Sex :
-                                        <strong>
-                                            {{ $applicant->sex }}
-                                        </strong>
-                                    </span>
+                                <span>
+                                    Full Name :-
+                                    <strong>{{ $applicant->full_name_en }}</strong>
+                                </span>
+
+                                <span>
+                                    Date of Birth :
+                                    <strong>{{ $applicant->dob_eng }}</strong>
+                                </span>
+
+
+
+                                <span>
+                                    Sex :
+                                    <strong>
+                                        {{ $applicant->sex }}
+                                    </strong>
+                                </span>
+
+                                <span>
+                                    Type of Disability :
+                                    <strong>{{ $applicant->disabilityType?->name_english }}</strong>
+                                </span>
+
+                                <span>
+                                    Severity :
+                                    <strong>{{ $applicant->incapacitatedBaseDisabilityType?->severity_name_english }}</strong>
+                                </span>
+
+
+
+                                <div class="col-span-2">
+                                    Address :
+                                    {{ $applicant?->addresses[0]?->province->name_en }},
+                                    {{ $applicant?->addresses[0]?->district->name_en }} District,
+                                    {{ $applicant?->addresses[0]?->municipality->name_en }} Ward No.
+                                    <strong>{{ $applicant?->addresses[0]?->ward?->ward_number }}</strong>
                                 </div>
 
-                                <div class="flex justify-between">
-                                    <span>
-                                        Type of Disability :
-                                        <strong>{{ $applicant->disabilityType?->name_english }}</strong>
-                                    </span>
-                                    <span>
-                                        Severity :
-                                        <strong>{{ $applicant->incapacitatedBaseDisabilityType?->severity_name_english }}</strong>
-                                    </span>
-                                </div>
                             </div>
 
-                            {{-- CERTIFICATION --}}
-                            <div class="mt-3 text-[8px]">
+                            <div class="mt-1"
+                                style="font-size: 6px; text-align: right; margin-top: -10px !important; margin-right:10px;">
 
-                                <div class="font-bold underline mb-1">
+                                <div class="font-bold underline mb-1" style="font-size: 6px;">
                                     ID CARD CERTIFYING OFFICIAL :
                                 </div>
 
-                                <div class="grid grid-cols-12 items-center">
-
-                                    <div class="col-span-3">
-                                        Name <br>
-                                        <strong>{{ $applicant?->customer?->firstActiveAdmin->name }}</strong>
-                                    </div>
-
-                                    <div class="col-span-2">
-                                        Signature <br>
+                                <div class="col-span-2" style="font-size: 6px;">
+                                    <div class="col-span-2" style="font-size: 6px; margin-left:-10px; margin-top: -10px;">
                                         <img src="{{ $applicant?->customer?->firstActiveAdmin->getFirstMediaUrl('black_signature') }}"
-                                            height="15" style="height: 30px;" alt="Signature">
+                                            height="15" style="height: 20px;" alt="Signature">
                                     </div>
-
-                                    <div class="col-span-4 text-center">
-                                        Designation <br>
-                                        <strong>{{ $applicant?->customer?->firstActiveAdmin->designation }}</strong>
-                                    </div>
-
-                                    <div class="col-span-3 text-right">
-                                        Approved <br>
-                                        <strong>{{ $applicant->approved_date }}</strong>
-                                    </div>
-
-
+                                    <strong>{{ $applicant?->customer?->firstActiveAdmin->name }}</strong><br />
+                                    <span>{{ $applicant?->customer?->firstActiveAdmin->designation }}</span><br />
+                                    <span>{{ $applicant->approved_date }}</span>
                                 </div>
+
+
                             </div>
+
 
                         </div>
                     </div>
