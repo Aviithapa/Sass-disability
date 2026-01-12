@@ -574,7 +574,7 @@
                                     <img src="{{ $applicant?->customer->getFirstMediaUrl('stamp') }}" alt="Stamp"
                                         class="absolute  top-0" style="margin-left: -30px; margin-top: 1px; width: 40px;">
 
-                                    <div class="text-red-600 font-bold leading-tight" style="font-size: 10px;">
+                                    <div class="text-red-600 font-bold leading-tight" style="font-size: 9px;">
                                         {!! $applicant?->customer->addressNp() !!}
                                     </div>
                                 </div>
