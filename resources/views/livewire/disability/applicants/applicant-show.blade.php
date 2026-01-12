@@ -575,7 +575,7 @@
                                         class="absolute  top-0"
                                         style="margin-left: -30px; margin-top:-20px; width: 50px;">
 
-                                    <div class="text-red-600 font-bold text-xs leading-tight">
+                                    <div class="text-red-600 font-bold text-xs leading-tight" style="font-size: 12px;">
                                         {!! $applicant?->customer->addressNp() !!}
                                     </div>
                                 </div>
