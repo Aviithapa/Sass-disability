@@ -510,6 +510,7 @@
                         @page {
                             size: 85.6mm 54mm;
                             margin: 0;
+                            orientation: landscape;
                         }
 
                         html,
