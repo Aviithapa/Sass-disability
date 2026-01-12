@@ -594,6 +594,7 @@
                                 </div>
                             </div>
 
+
                             {{-- DETAILS --}}
                             <div class="mt-2 grid grid-cols-2 gap-x-2 gap-y-1 leading-tight" style="font-size: 6.5px;">
 
@@ -617,13 +618,7 @@
                                     <strong>{{ $applicant->dob_nep }}</strong>
                                 </div>
 
-                                <div class="col-span-2">
-                                    ठेगाना :
-                                    {{ $applicant?->addresses[0]?->province->name_np }},
-                                    {{ $applicant?->addresses[0]?->district->name_np }} जिल्ला,
-                                    {{ $applicant?->addresses[0]?->municipality->name_np }} वडा नं.
-                                    <strong>{{ $applicant?->addresses[0]?->ward?->ward_number }}</strong>
-                                </div>
+
 
                                 <div>
                                     लिङ्ग :
@@ -652,30 +647,36 @@
                                     <strong>{{ $applicant->citizenship_number }}</strong>
                                 </div>
 
+                                <div class="col-span-2">
+                                    ठेगाना :
+                                    {{ $applicant?->addresses[0]?->province->name_np }},
+                                    {{ $applicant?->addresses[0]?->district->name_np }} जिल्ला,
+                                    {{ $applicant?->addresses[0]?->municipality->name_np }} वडा नं.
+                                    <strong>{{ $applicant?->addresses[0]?->ward?->ward_number }}</strong>
+                                </div>
+
                             </div>
 
 
                             {{-- CERTIFICATION --}}
-                            <div class="mt-1" style="font-size: 6px;">
+                            <div class="mt-1" style="font-size: 6px; text-align: right; margin-top: -10px;">
 
                                 <div class="font-bold underline mb-1" style="font-size: 6px;">
                                     परिचयपत्र प्रमाणित गर्ने :
                                 </div>
 
-                                <div class="grid grid-cols-12 items-center" style="font-size: 6px;">
-
-                                    <div class="col-span-2" style="font-size: 6px;">
-                                        नाम, थर <br>
-                                        <strong>{{ $applicant?->customer?->firstActiveAdmin->name_nepali }}</strong><br />
-                                        <strong>{{ $applicant?->customer?->firstActiveAdmin->designation_nepali }}</strong><br />
-                                        <strong>{{ $applicant->approved_date }}</strong>
-                                    </div>
-
+                                <div class="col-span-2" style="font-size: 6px;">
+                                    नाम, थर <br>
                                     <div class="col-span-2" style="font-size: 6px; margin-left:-10px; margin-top: -10px;">
                                         <img src="{{ $applicant?->customer?->firstActiveAdmin->getFirstMediaUrl('red_signature') }}"
                                             height="15" style="height: 30px;" alt="Signature">
                                     </div>
+                                    <strong>{{ $applicant?->customer?->firstActiveAdmin->name_nepali }}</strong><br />
+                                    <strong>{{ $applicant?->customer?->firstActiveAdmin->designation_nepali }}</strong><br />
+                                    <strong>{{ $applicant->approved_date }}</strong>
                                 </div>
+
+
                             </div>
 
                         </div>
