@@ -596,7 +596,8 @@
 
 
                             {{-- DETAILS --}}
-                            <div class="mt-2 grid grid-cols-2 gap-x-2 gap-y-1 leading-tight" style="font-size: 6.5px;">
+                            <div class="mt-2 grid grid-cols-2 gap-x-2 gap-y-1 leading-tight"
+                                style="font-size: 6.5px; line-height: 12px !important;">
 
                                 <div>
                                     परिचयपत्र नं :-
@@ -659,7 +660,8 @@
 
 
                             {{-- CERTIFICATION --}}
-                            <div class="mt-1" style="font-size: 6px; text-align: right; margin-top: -30px;">
+                            <div class="mt-1"
+                                style="font-size: 6px; text-align: right; margin-top: -30px; margin-right:10px;">
 
                                 <div class="font-bold underline mb-1" style="font-size: 6px;">
                                     परिचयपत्र प्रमाणित गर्ने :
