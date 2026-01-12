@@ -781,7 +781,7 @@
                             </div>
 
                             <div class="mt-1"
-                                style="font-size: 6px; text-align: right; margin-top: -3px !important; margin-right:10px;">
+                                style="font-size: 6px; text-align: right; margin-top: -1px !important; margin-right:10px;">
 
                                 <div class="font-bold underline mb-1" style="font-size: 5px !important;">
                                     ID CARD CERTIFYING OFFICIAL :
