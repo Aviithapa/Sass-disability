@@ -561,7 +561,7 @@
                         <div class="card p-3">
 
                             {{-- HEADER --}}
-                            <div class="grid grid-cols-12 items-center mb-2">
+                            <div class="grid grid-cols-12 items-center mb-1">
 
                                 {{-- Logo --}}
                                 <div class="col-span-3">
@@ -572,7 +572,7 @@
                                 {{-- Office Title + Stamp --}}
                                 <div class="col-span-6 text-center relative">
                                     <img src="{{ $applicant?->customer->getFirstMediaUrl('stamp') }}" alt="Stamp"
-                                        class="absolute  top-0" style="margin-left: -30px; margin-top:5px; width: 50px;">
+                                        class="absolute  top-0" style="margin-left: -30px; margin-top: 2px; width: 50px;">
 
                                     <div class="text-red-600 font-bold leading-tight" style="font-size: 10px;">
                                         {!! $applicant?->customer->addressNp() !!}
@@ -587,7 +587,7 @@
                             </div>
 
                             {{-- CARD TITLE --}}
-                            <div class=" mt-1" style="padding: 0px 30px;">
+                            <div style="padding: 0px 30px;">
                                 <div class="text-white text-center font-bold  title"
                                     style="font-size:8px; background: {{ $applicant->incapacitatedBaseDisabilityType->color }}; padding:2px;">
                                     अपाङ्गता परिचय पत्र
