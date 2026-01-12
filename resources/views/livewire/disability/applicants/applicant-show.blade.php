@@ -572,8 +572,7 @@
                                 {{-- Office Title + Stamp --}}
                                 <div class="col-span-6 text-center relative">
                                     <img src="{{ $applicant?->customer->getFirstMediaUrl('stamp') }}" alt="Stamp"
-                                        class="absolute  top-0"
-                                        style="margin-left: -30px; margin-top:-20px; width: 50px;">
+                                        class="absolute  top-0" style="margin-left: -30px; margin-top:5px; width: 50px;">
 
                                     <div class="text-red-600 font-bold leading-tight" style="font-size: 10px;">
                                         {!! $applicant?->customer->addressNp() !!}
@@ -588,81 +587,76 @@
                             </div>
 
                             {{-- CARD TITLE --}}
-                            <div class="px-4 mt-1">
-                                <div class="text-white text-center font-bold py-2 title"
-                                    style="font-size:6px; background: {{ $applicant->incapacitatedBaseDisabilityType->color }};">
+                            <div class=" mt-1" style="padding: 0px 30px;">
+                                <div class="text-white text-center font-bold  title"
+                                    style="font-size:8px; background: {{ $applicant->incapacitatedBaseDisabilityType->color }}; padding:2px;">
                                     अपाङ्गता परिचय पत्र
                                 </div>
                             </div>
 
                             {{-- DETAILS --}}
-                            <div class="mt-2 text-[8px] space-y-1">
+                            <div class="mt-2 text-[7px] grid grid-cols-2 gap-x-2 gap-y-1 leading-tight">
 
-                                <div class="flex justify-between" style="font-size: 6px;">
-                                    <span>
-                                        परिचयपत्र नं :-
-                                        <strong>{{ str_pad($applicant->card_number, 3, '0', STR_PAD_LEFT) }}</strong>
-                                    </span>
-                                    <span>
-                                        परिचय पत्रको प्रकार :
-                                        <strong class="text-base">
-                                            {{ $applicant->incapacitatedBaseDisabilityType?->name_nepali }}
-                                        </strong>
-                                    </span>
+                                <div>
+                                    परिचयपत्र नं :-
+                                    <strong>{{ str_pad($applicant->card_number, 3, '0', STR_PAD_LEFT) }}</strong>
                                 </div>
 
-                                <div class="flex justify-between" style="font-size: 6px;">
-                                    <span>
-                                        नाम, थर :-
-                                        <strong>{{ $applicant->full_name_np }}</strong>
-                                    </span>
-                                    <span>
-                                        जन्म मिति :
-                                        <strong>{{ $applicant->dob_nep }}</strong>
-                                    </span>
+                                <div>
+                                    परिचय पत्रको प्रकार :
+                                    <strong>{{ $applicant->incapacitatedBaseDisabilityType?->name_nepali }}</strong>
                                 </div>
 
-                                <div class="flex justify-between" style="font-size: 6px;">
-                                    <span>
-                                        ठेगाना :
-                                        {{ $applicant?->addresses[0]?->province->name_np }},
-                                        {{ $applicant?->addresses[0]?->district->name_np }} जिल्ला,
-                                        {{ $applicant?->addresses[0]?->municipality->name_np }} वडा नं.
-                                        <strong>{{ $applicant?->addresses[0]?->ward?->ward_number }}</strong>
-                                    </span>
-                                    <span style="font-size: 6px;">
-                                        लिङ्ग :
-                                        <strong>
-                                            {{ $applicant->sex === 'male' ? 'पुरुष' : ($applicant->sex === 'female' ? 'महिला' : 'अन्य') }}
-                                        </strong>
-                                    </span>
+                                <div>
+                                    नाम, थर :-
+                                    <strong>{{ $applicant->full_name_np }}</strong>
                                 </div>
 
-                                <div class="flex justify-between" style="font-size: 6px;">
-                                    <span>
-                                        प्रकृतिको आधारमा :
-                                        <strong>{{ $applicant->disabilityType?->name_nepali }}</strong>
-                                    </span>
-                                    <span>
-                                        गम्भीरता :
-                                        <strong>{{ $applicant->incapacitatedBaseDisabilityType?->severity_name_nepali }}</strong>
-                                    </span>
+                                <div>
+                                    जन्म मिति :
+                                    <strong>{{ $applicant->dob_nep }}</strong>
                                 </div>
 
-                                <div class="flex justify-between" style="font-size: 6px;">
-                                    <span>
-                                        बाबु/आमा वा संरक्षक :
-                                        <strong>{{ $applicant->guardians[0]?->name }}</strong>
-                                    </span>
-                                    <span>
-                                        नागरिकता नं :
-                                        <strong>{{ $applicant->citizenship_number }}</strong>
-                                    </span>
+                                <div class="col-span-2">
+                                    ठेगाना :
+                                    {{ $applicant?->addresses[0]?->province->name_np }},
+                                    {{ $applicant?->addresses[0]?->district->name_np }} जिल्ला,
+                                    {{ $applicant?->addresses[0]?->municipality->name_np }} वडा नं.
+                                    <strong>{{ $applicant?->addresses[0]?->ward?->ward_number }}</strong>
                                 </div>
+
+                                <div>
+                                    लिङ्ग :
+                                    <strong>
+                                        {{ $applicant->sex === 'male' ? 'पुरुष' : ($applicant->sex === 'female' ? 'महिला' : 'अन्य') }}
+                                    </strong>
+                                </div>
+
+                                <div>
+                                    प्रकृतिको आधारमा :
+                                    <strong>{{ $applicant->disabilityType?->name_nepali }}</strong>
+                                </div>
+
+                                <div>
+                                    गम्भीरता :
+                                    <strong>{{ $applicant->incapacitatedBaseDisabilityType?->severity_name_nepali }}</strong>
+                                </div>
+
+                                <div>
+                                    बाबु/आमा वा संरक्षक :
+                                    <strong>{{ $applicant->guardians[0]?->name }}</strong>
+                                </div>
+
+                                <div>
+                                    नागरिकता नं :
+                                    <strong>{{ $applicant->citizenship_number }}</strong>
+                                </div>
+
                             </div>
 
+
                             {{-- CERTIFICATION --}}
-                            <div class="mt-3" style="font-size: 6px;">
+                            <div class="mt-1" style="font-size: 6px;">
 
                                 <div class="font-bold underline mb-1" style="font-size: 6px;">
                                     परिचयपत्र प्रमाणित गर्ने :
@@ -670,25 +664,16 @@
 
                                 <div class="grid grid-cols-12 items-center" style="font-size: 6px;">
 
-                                    <div class="col-span-3" style="font-size: 6px;">
+                                    <div class="col-span-2" style="font-size: 6px;">
                                         नाम, थर <br>
-                                        <strong>{{ $applicant?->customer?->firstActiveAdmin->name_nepali }}</strong>
+                                        <strong>{{ $applicant?->customer?->firstActiveAdmin->name_nepali }}</strong><br />
+                                        <strong>{{ $applicant?->customer?->firstActiveAdmin->designation_nepali }}</strong><br />
+                                        <strong>{{ $applicant->approved_date }}</strong>
                                     </div>
 
-                                    <div class="col-span-2" style="font-size: 6px;">
-                                        हस्ताक्षर <br>
+                                    <div class="col-span-2" style="font-size: 6px; margin-left:-30px;">
                                         <img src="{{ $applicant?->customer?->firstActiveAdmin->getFirstMediaUrl('red_signature') }}"
                                             height="15" style="height: 30px;" alt="Signature">
-                                    </div>
-
-                                    <div class="col-span-4 text-center" style="font-size: 6px;">
-                                        पद <br>
-                                        <strong>{{ $applicant?->customer?->firstActiveAdmin->designation_nepali }}</strong>
-                                    </div>
-
-                                    <div class="col-span-3 text-right" style="font-size: 6px;">
-                                        जारी मिति <br>
-                                        <strong>{{ $applicant->approved_date }}</strong>
                                     </div>
                                 </div>
                             </div>
