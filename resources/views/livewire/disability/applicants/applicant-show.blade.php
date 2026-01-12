@@ -1,3 +1,44 @@
+<style>
+    /* CR80 Card Size */
+    @media print {
+        @page {
+            size: 85.6mm 54mm;
+            margin: 0;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+        }
+
+        .print-card {
+            width: 85.6mm;
+            height: 54mm;
+            overflow: hidden;
+            box-sizing: border-box;
+            page-break-after: avoid;
+            page-break-inside: avoid;
+        }
+
+        /* Hide everything else */
+        body * {
+            visibility: hidden;
+        }
+
+        .print-card,
+        .print-card * {
+            visibility: visible;
+        }
+
+        .print-card {
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+    }
+</style>
+
+
 <div class="container job-details-wrapper">
     <div class="grid grid-cols-12 gap-3">
         <div class="col-span-9 xl:col-span-12 xl-80 box-col-12">
@@ -602,7 +643,7 @@
                             </div>
 
                             {{-- CERTIFICATION --}}
-                            <div class="mt-3 text-[8px]">
+                            <div class="mt-3" style="font-size: 8px;">
 
                                 <div class="font-bold underline mb-1">
                                     परिचयपत्र प्रमाणित गर्ने :
@@ -618,7 +659,7 @@
                                     <div class="col-span-2">
                                         हस्ताक्षर <br>
                                         <img src="{{ $applicant?->customer?->firstActiveAdmin->getFirstMediaUrl('red_signature') }}"
-                                            height="15" alt="Signature">
+                                            height="15" alt="Signature" style="height: 15px;">
                                     </div>
 
                                     <div class="col-span-4 text-center">
@@ -748,7 +789,7 @@
                                     <div class="col-span-2">
                                         Signature <br>
                                         <img src="{{ $applicant?->customer?->firstActiveAdmin->getFirstMediaUrl('black_signature') }}"
-                                            height="15" alt="Signature">
+                                            height="15" style="height: 15px;" alt="Signature">
                                     </div>
 
                                     <div class="col-span-4 text-center">
