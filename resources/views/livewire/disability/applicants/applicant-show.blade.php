@@ -725,7 +725,7 @@
                             </div>
 
                             <div class="mt-2 grid grid-cols-[1.2fr_0.8fr] gap-x-2 gap-y-1 leading-tight"
-                                style="font-size: 6.5px; line-height: 12px !important;">
+                                style="font-size: 6.5px; line-height: 9px !important;">
 
                                 <div>
                                     ID Card No :-
