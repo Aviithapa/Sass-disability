@@ -661,7 +661,7 @@
 
                             {{-- CERTIFICATION --}}
                             <div class="mt-1"
-                                style="font-size: 6px; text-align: right; margin-top: -30px; margin-right:10px;">
+                                style="font-size: 6px; text-align: right; margin-top: -40px; margin-right:10px;">
 
                                 <div class="font-bold underline mb-1" style="font-size: 6px;">
                                     परिचयपत्र प्रमाणित गर्ने :
