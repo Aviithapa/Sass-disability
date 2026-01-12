@@ -496,12 +496,19 @@
                     </div>
                 </div>
                 <style>
+                    .print-area {
+                        font-size: 10px;
+                    }
+
+                    .print-area {
+                        margin: 0px;
+                    }
+
                     /* PRINT SETTINGS FOR CARD PRINTER */
                     @media print {
 
                         @page {
                             size: 85.6mm 54mm;
-                            /* CR80 card size */
                             margin: 0;
                         }
 
@@ -558,14 +565,14 @@
                                 {{-- Logo --}}
                                 <div class="col-span-3">
                                     <img src="{{ $applicant?->customer->getFirstMediaUrl('logo') }}" height="30"
-                                        width="100" alt="Logo">
+                                        width="100" style="width: 40px;" alt="Logo">
                                 </div>
 
                                 {{-- Office Title + Stamp --}}
                                 <div class="col-span-6 text-center relative">
                                     <img src="{{ $applicant?->customer->getFirstMediaUrl('stamp') }}" alt="Stamp"
-                                        class="absolute  top-0" height="50" width="110"
-                                        style="margin-left: -45px; margin-top:-20px;">
+                                        class="absolute  top-0"
+                                        style="margin-left: -30px; margin-top:-20px; width: 50px;">
 
                                     <div class="text-red-600 font-bold text-xs leading-tight">
                                         {!! $applicant?->customer->addressNp() !!}
@@ -575,14 +582,14 @@
                                 {{-- Applicant Photo --}}
                                 <div class="col-span-3 text-right">
                                     <img src="{{ $applicant->getFirstMediaUrl('photo') }}" height="100" width="100"
-                                        style="object-fit:contain" alt="Applicant Photo">
+                                        style="object-fit:contain; width: 40px;" alt="Applicant Photo">
                                 </div>
                             </div>
 
                             {{-- CARD TITLE --}}
                             <div class="px-6 mt-1">
                                 <div class="text-white text-center text-xs font-bold py-2 title"
-                                    style="background: {{ $applicant->incapacitatedBaseDisabilityType->color }}">
+                                    style="background: {{ $applicant->incapacitatedBaseDisabilityType->color }}; font-size:12px;">
                                     अपाङ्गता परिचय पत्र
                                 </div>
                             </div>
@@ -590,7 +597,7 @@
                             {{-- DETAILS --}}
                             <div class="mt-2 text-[8px] space-y-1">
 
-                                <div class="flex justify-between">
+                                <div class="flex justify-between" style="font-size: 10px;">
                                     <span>
                                         परिचयपत्र नं :-
                                         <strong>{{ str_pad($applicant->card_number, 3, '0', STR_PAD_LEFT) }}</strong>
