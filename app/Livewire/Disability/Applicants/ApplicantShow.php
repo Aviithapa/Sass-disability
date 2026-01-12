@@ -21,7 +21,7 @@ class ApplicantShow extends Component
 
     public $incapacitated_base_disability_type_id, $disability_type_id;
     public $decision;
-    public $approved_date;
+    public $approved_date, $card_number;
 
     protected function rules()
     {

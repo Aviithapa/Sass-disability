@@ -541,7 +541,7 @@
                                 <div class="flex justify-between">
                                     <span>
                                         परिचयपत्र नं :-
-                                        <strong>{{ str_pad($applicant->srn, 3, '0', STR_PAD_LEFT) }}</strong>
+                                        <strong>{{ str_pad($applicant->card_number, 3, '0', STR_PAD_LEFT) }}</strong>
                                     </span>
                                     <span>
                                         परिचय पत्रको प्रकार :
@@ -682,7 +682,7 @@
                                 <div class="flex justify-between">
                                     <span>
                                         ID Card No :-
-                                        <strong>{{ str_pad($applicant->srn, 3, '0', STR_PAD_LEFT) }}</strong>
+                                        <strong>{{ str_pad($applicant->card_number, 3, '0', STR_PAD_LEFT) }}</strong>
                                     </span>
                                     <span>
                                         ID Card Type :
