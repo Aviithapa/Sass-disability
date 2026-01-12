@@ -788,7 +788,7 @@
                                 </div>
 
                                 <div class="col-span-2" style="font-size: 6px;">
-                                    <div class="col-span-2" style="font-size: 6px; margin-left:-10px; margin-top: -7px;">
+                                    <div class="col-span-2" style="font-size: 6px; margin-left:-10px; margin-top: -3px;">
                                         <img src="{{ $applicant?->customer?->firstActiveAdmin->getFirstMediaUrl('black_signature') }}"
                                             height="15" style="height: 20px;" alt="Signature">
                                     </div>
