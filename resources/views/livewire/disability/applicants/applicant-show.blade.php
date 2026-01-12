@@ -685,7 +685,7 @@
                     </div>
                 </div>
                 <div class="col-span-6">
-                    <div id="print-english-card" class="print-area">
+                    <div id="print-english-card" class="print-area" style="background: white !important;">
 
                         <div class="card p-3">
 
