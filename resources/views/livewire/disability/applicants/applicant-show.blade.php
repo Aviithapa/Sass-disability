@@ -572,7 +572,7 @@
                                 {{-- Office Title + Stamp --}}
                                 <div class="col-span-6 text-center relative">
                                     <img src="{{ $applicant?->customer->getFirstMediaUrl('stamp') }}" alt="Stamp"
-                                        class="absolute  top-0" style="margin-left: -20px; margin-top: 1px; width: 50px;">
+                                        class="absolute" style="margin-left: -20px; margin-top: 0px; width: 50px;">
 
                                     <div class="text-red-600 font-bold leading-tight" style="font-size: 9px;">
                                         {!! $applicant?->customer->addressNp() !!}
@@ -661,7 +661,7 @@
 
                             {{-- CERTIFICATION --}}
                             <div class="mt-1"
-                                style="font-size: 6px; text-align: right; margin-top: -20px !important; margin-right:10px;">
+                                style="font-size: 6px; text-align: right; margin-top: -10px !important; margin-right:10px;">
 
                                 <div class="font-bold underline mb-1" style="font-size: 6px;">
                                     परिचयपत्र प्रमाणित गर्ने :
