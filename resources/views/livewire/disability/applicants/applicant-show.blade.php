@@ -566,13 +566,13 @@
                                 {{-- Logo --}}
                                 <div class="col-span-3">
                                     <img src="{{ $applicant?->customer->getFirstMediaUrl('logo') }}"
-                                        style="width: 40px; height: 40px;" alt="Logo">
+                                        style="width: 38px; height: 38px;" alt="Logo">
                                 </div>
 
                                 {{-- Office Title + Stamp --}}
                                 <div class="col-span-6 text-center relative">
                                     <img src="{{ $applicant?->customer->getFirstMediaUrl('stamp') }}" alt="Stamp"
-                                        class="absolute  top-0" style="margin-left: -30px; margin-top: 2px; width: 50px;">
+                                        class="absolute  top-0" style="margin-left: -30px; margin-top: 1px; width: 40px;">
 
                                     <div class="text-red-600 font-bold leading-tight" style="font-size: 10px;">
                                         {!! $applicant?->customer->addressNp() !!}
@@ -582,20 +582,20 @@
                                 {{-- Applicant Photo --}}
                                 <div class="col-span-3 text-right">
                                     <img src="{{ $applicant->getFirstMediaUrl('photo') }}"
-                                        style="object-fit:contain; width: 40px; height: 40px;" alt="Applicant Photo">
+                                        style="object-fit:contain; width: 38px; height: 38px;" alt="Applicant Photo">
                                 </div>
                             </div>
 
                             {{-- CARD TITLE --}}
                             <div style="padding: 0px 30px;">
                                 <div class="text-white text-center font-bold  title"
-                                    style="font-size:8px; background: {{ $applicant->incapacitatedBaseDisabilityType->color }}; padding:2px;">
+                                    style="font-size:8px; background: {{ $applicant->incapacitatedBaseDisabilityType->color }}; padding:1px;">
                                     अपाङ्गता परिचय पत्र
                                 </div>
                             </div>
 
                             {{-- DETAILS --}}
-                            <div class="mt-2  grid grid-cols-2 gap-x-2 gap-y-1 leading-tight" style="font-size: 7px;">
+                            <div class="mt-2 grid grid-cols-2 gap-x-2 gap-y-1 leading-tight" style="font-size: 6.5px;">
 
                                 <div>
                                     परिचयपत्र नं :-
@@ -671,7 +671,7 @@
                                         <strong>{{ $applicant->approved_date }}</strong>
                                     </div>
 
-                                    <div class="col-span-2" style="font-size: 6px; margin-left:-30px;">
+                                    <div class="col-span-2" style="font-size: 6px; margin-left:-10px; margin-top: -10px;">
                                         <img src="{{ $applicant?->customer?->firstActiveAdmin->getFirstMediaUrl('red_signature') }}"
                                             height="15" style="height: 30px;" alt="Signature">
                                     </div>
