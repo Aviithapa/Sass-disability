@@ -565,8 +565,8 @@
 
                                 {{-- Logo --}}
                                 <div class="col-span-3">
-                                    <img src="{{ $applicant?->customer->getFirstMediaUrl('logo') }}" style="width: 40px;"
-                                        alt="Logo">
+                                    <img src="{{ $applicant?->customer->getFirstMediaUrl('logo') }}"
+                                        style="width: 40px; height: 20px;" alt="Logo">
                                 </div>
 
                                 {{-- Office Title + Stamp --}}
@@ -575,7 +575,7 @@
                                         class="absolute  top-0"
                                         style="margin-left: -30px; margin-top:-20px; width: 50px;">
 
-                                    <div class="text-red-600 font-bold text-xs leading-tight" style="font-size: 12px;">
+                                    <div class="text-red-600 font-bold text-xs leading-tight" style="font-size: 10px;">
                                         {!! $applicant?->customer->addressNp() !!}
                                     </div>
                                 </div>
@@ -583,14 +583,14 @@
                                 {{-- Applicant Photo --}}
                                 <div class="col-span-3 text-right">
                                     <img src="{{ $applicant->getFirstMediaUrl('photo') }}"
-                                        style="object-fit:contain; width: 40px;" alt="Applicant Photo">
+                                        style="object-fit:contain; width: 40px; height: 20px;" alt="Applicant Photo">
                                 </div>
                             </div>
 
                             {{-- CARD TITLE --}}
                             <div class="px-6 mt-1">
                                 <div class="text-white text-center font-bold py-2 title"
-                                    style="background: {{ $applicant->incapacitatedBaseDisabilityType->color }}; font-size:12px;">
+                                    style="background: {{ $applicant->incapacitatedBaseDisabilityType->color }}; font-size:8px;">
                                     अपाङ्गता परिचय पत्र
                                 </div>
                             </div>
