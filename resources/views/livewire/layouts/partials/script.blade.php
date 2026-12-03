@@ -15,6 +15,7 @@
 <script src="{{ asset('assets/js/tooltip-init.js') }}"></script>
 
 <script src="{{ asset('assets/js/script.js') }}"></script>
+<script src="{{ asset('assets/js/password-toggle.js') }}"></script>
 
 <script src="{{ asset('assets/js/sweetalert2/sweetalert2.js') }}"></script>
 
@@ -73,3 +74,14 @@
         font-weight: 500;
     }
 </style>
+
+@foreach (['success', 'error'] as $flashType)
+    @if (session($flashType))
+        <script>
+            document.addEventListener('DOMContentLoaded', () => Toast.fire({
+                icon: @json($flashType),
+                title: @json(session($flashType))
+            }));
+        </script>
+    @endif
+@endforeach

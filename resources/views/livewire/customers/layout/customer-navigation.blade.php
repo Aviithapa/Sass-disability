@@ -5,7 +5,8 @@
               <div class="user-image">
                   <div class="avatar">
                       <div class="common-align">
-                          <div><img id="output" src="{{ $customer->getFirstMediaUrl('logo') }}" alt="Profile Image">
+                          <div><img id="output" src="{{ $customer->getFirstMediaUrl('logo') }}" alt="Profile Image"
+                                  style="width: 100px; height: 100px; object-fit: contain;">
                               <div class="icon-wrapper" id="cancelButton"><i class="icofont icofont-error"></i></div>
                               <div class="icon-wrapper"><i class="icofont icofont-pencil-alt-5"></i></div>
                           </div>

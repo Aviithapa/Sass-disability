@@ -1,0 +1,9 @@
+/*
+ * Utility classes used by the views that are missing from the precompiled tailwind.css.
+ * Without them, uploaded images (logo, stamp, signatures, documents) render at their
+ * full original size and can take over the screen.
+ */
+.w-32 { width: 8rem; }
+.h-32 { height: 8rem; }
+.object-cover { object-fit: cover; }
+.object-contain { object-fit: contain; }

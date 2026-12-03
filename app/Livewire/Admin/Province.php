@@ -25,7 +25,7 @@ class Province extends Component
     {
         return ModelsProvince::where(function ($q) {
                 $q->where('name_en', 'like', "%{$this->search}%")->orWhere('name_np', 'like', "%{$this->search}%");
-            })
+})
             ->latest()
             ->get();
     }

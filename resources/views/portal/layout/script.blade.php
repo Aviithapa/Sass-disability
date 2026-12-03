@@ -15,6 +15,7 @@
 <script src="{{ asset('assets/js/tooltip-init.js') }}"></script>
 
 <script src="{{ asset('assets/js/script.js') }}"></script>
+<script src="{{ asset('assets/js/password-toggle.js') }}"></script>
 
 @if (session('success'))
     <script>

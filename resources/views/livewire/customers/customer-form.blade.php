@@ -4,7 +4,7 @@
         <div class="col-span-12 xl:col-span-12">
             <div class="card">
                 <div class="card-header">
-                    <h5>Customer Registration Form</h5>
+                    <h5>{{ $editingId ? 'Edit Customer' : 'Customer Registration Form' }}</h5>
                     <p class="f-m-light mt-1">Please register new customer.</p>
                 </div>
                 <div class="card-body">
@@ -91,28 +91,54 @@
                         </div>
 
                         <div class="col-span-12">
-                            <label>{{ __('photo') }} <span class="font-danger">*</span></label>
-                            @if ($editingId && $customer && $customer->getFirstMediaUrl('logo'))
-                                <div class="mb-2">
-                                    <img src="{{ $customer->getFirstMediaUrl('logo') }}" alt="Logo"
-                                        class="w-32 h-32 object-cover rounded">
-                                </div>
-                            @endif
-                            <input type="file" wire:model="logo" class="form-control" accept="image/*">
+                            <label>{{ __('photo') }} @unless ($editingId)<span class="font-danger">*</span>@endunless</label>
+                            <div class="flex gap-4 mb-2">
+                                @if ($editingId && $customer && $customer->getFirstMediaUrl('logo'))
+                                    <div>
+                                        <small class="block text-muted">Current</small>
+                                        <img src="{{ $customer->getFirstMediaUrl('logo') }}" alt="Logo"
+                                            class="w-32 h-32 object-cover rounded">
+                                    </div>
+                                @endif
+                                @if ($logo && !$errors->has('logo') && method_exists($logo, 'temporaryUrl'))
+                                    <div>
+                                        <small class="block text-success">New (saved when you submit)</small>
+                                        <img src="{{ $logo->temporaryUrl() }}" alt="New Logo"
+                                            class="w-32 h-32 object-cover rounded">
+                                    </div>
+                                @endif
+                            </div>
+                            <input type="file" wire:model="logo" id="logo-{{ $editingId ?? 'new' }}" class="form-control"
+                                accept="image/png,image/jpeg">
+                            <small class="text-muted">JPG or PNG, max 2 MB.</small>
+                            <div wire:loading wire:target="logo" class="text-sm text-primary">Uploading…</div>
                             @error('logo')
                                 <small class="font-danger">{{ $message }}</small>
                             @enderror
                         </div>
 
                         <div class="col-span-12">
-                            <label>{{ __('stamp') }} <span class="font-danger">*</span></label>
-                            @if ($editingId && $customer && $customer->getFirstMediaUrl('stamp'))
-                                <div class="mb-2">
-                                    <img src="{{ $customer->getFirstMediaUrl('stamp') }}" alt="Logo"
-                                        class="w-32 h-32 object-cover rounded">
-                                </div>
-                            @endif
-                            <input type="file" wire:model="stamp" class="form-control" accept="image/*">
+                            <label>{{ __('stamp') }} @unless ($editingId)<span class="font-danger">*</span>@endunless</label>
+                            <div class="flex gap-4 mb-2">
+                                @if ($editingId && $customer && $customer->getFirstMediaUrl('stamp'))
+                                    <div>
+                                        <small class="block text-muted">Current</small>
+                                        <img src="{{ $customer->getFirstMediaUrl('stamp') }}" alt="Stamp"
+                                            class="w-32 h-32 object-cover rounded">
+                                    </div>
+                                @endif
+                                @if ($stamp && !$errors->has('stamp') && method_exists($stamp, 'temporaryUrl'))
+                                    <div>
+                                        <small class="block text-success">New (saved when you submit)</small>
+                                        <img src="{{ $stamp->temporaryUrl() }}" alt="New Stamp"
+                                            class="w-32 h-32 object-cover rounded">
+                                    </div>
+                                @endif
+                            </div>
+                            <input type="file" wire:model="stamp" id="stamp-{{ $editingId ?? 'new' }}" class="form-control"
+                                accept="image/png,image/jpeg">
+                            <small class="text-muted">JPG or PNG, max 2 MB.</small>
+                            <div wire:loading wire:target="stamp" class="text-sm text-primary">Uploading…</div>
                             @error('stamp')
                                 <small class="font-danger">{{ $message }}</small>
                             @enderror
@@ -121,7 +147,11 @@
 
                         <!-- Submit -->
                         <div class="col-span-12 mt-4">
-                            <button type="submit" class="btn btn-primary text-white">Register Customer</button>
+                            <button type="submit" class="btn btn-primary text-white" wire:loading.attr="disabled"
+                                wire:target="save,logo,stamp">
+                                <span wire:loading.remove wire:target="save">{{ $editingId ? 'Update Customer' : 'Register Customer' }}</span>
+                                <span wire:loading wire:target="save">Saving…</span>
+                            </button>
                             <button type="button" wire:click="resetInput"
                                 class="btn btn-secondary  text-white">Reset</button>
                         </div>

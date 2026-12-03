@@ -64,8 +64,8 @@ class CustomerForm extends Component
             'website' => ['nullable', 'url'],
             'address' => ['required', 'string'],
             'municipality_id' => ['required', 'exists:municipalities,id'],
-            'logo' => $this->editingId ? 'nullable|image|mimes:jpg,jpeg,png|max:2048' : 'required|image|mimes:jpg,jpeg,png|max:4096',
-            'stamp' => $this->editingId ? 'nullable|image|mimes:jpg,jpeg,png|max:2048' : 'required|image|mimes:jpg,jpeg,png|max:4096',
+            'logo' => [$this->editingId ? 'nullable' : 'required', 'image', 'mimes:jpg,jpeg,png', 'max:2048'],
+            'stamp' => [$this->editingId ? 'nullable' : 'required', 'image', 'mimes:jpg,jpeg,png', 'max:2048'],
             'status' => ['required', Rule::in(array_column(CustomerStatus::cases(), 'value'))],
         ];
     }
@@ -85,6 +85,8 @@ class CustomerForm extends Component
     public function save()
     {
         $this->validate();
+
+        DB::beginTransaction();
 
         try {
             $municipality = Municipality::with('district')->findOrFail($this->municipality_id);
@@ -132,22 +134,38 @@ class CustomerForm extends Component
                 $customer->clearMediaCollection('stamp');
                 $customer->addMedia($this->stamp)->toMediaCollection('stamp');
             }
-            $this->resetInput();
-            $this->dispatch('alert', status: 'success', message: 'Customer saved successfully.');
+
+            DB::commit();
+
+            // Uploaded temp files have been moved into the media library; don't try to preview them again
+            $this->reset('logo', 'stamp');
+
+            session()->flash('success', $this->editingId ? 'Customer updated successfully.' : 'Customer saved successfully.');
 
             return redirect()->route('dashboard.customers.index');
         } catch (\Exception $e) {
             DB::rollBack();
-            Log::error('Applicant Save Error: ' . $e->getMessage(), [
+            Log::error('Customer Save Error: ' . $e->getMessage(), [
+                'customer_id' => $this->editingId,
                 'trace' => $e->getTraceAsString(),
             ]);
-            $this->dispatch('alert', status: 'error', message: 'Failed to save applicant. Please try again.');
+            $this->dispatch('alert', status: 'error', message: 'Failed to save customer. Please try again.');
         }
     }
 
     public function resetInput()
     {
-        $this->editingId = null;
+        $this->resetValidation();
+        $this->logo = null;
+        $this->stamp = null;
+
+        // On the edit page, "Reset" restores the saved values instead of turning the form into a create form.
+        if ($this->editingId) {
+            $this->customer = Customer::findOrFail($this->editingId);
+            $this->loadData();
+            return;
+        }
+
         $this->name = '';
         $this->email = '';
         $this->phone = null;

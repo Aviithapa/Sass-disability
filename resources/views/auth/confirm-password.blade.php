@@ -73,7 +73,6 @@
                                         <div class="form-input relative">
                                             <input class="form-control" type="password" name="password" required
                                                 placeholder="*********" />
-                                            <div class="show-hide"><span class="show"></span></div>
                                         </div>
                                         @error('password')
                                             <span class="text-danger text-sm">{{ $message }}</span>
@@ -125,6 +124,7 @@
     <!-- Theme js -->
     <script src="{{ asset('assets/js/script.js') }}"></script>
     <script src="{{ asset('assets/js/script1.js') }}"></script>
+    <script src="{{ asset('assets/js/password-toggle.js') }}"></script>
 </body>
 
 </html>

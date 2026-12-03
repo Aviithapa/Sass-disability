@@ -158,6 +158,7 @@
         <!-- Plugins JS Ends--><!-- Theme js-->
         <script src="../assets/js/script.js"></script>
         <script src="../assets/js/script1.js"></script>
+        <script src="{{ asset('assets/js/password-toggle.js') }}"></script>
         <script>
             const roleCards = document.querySelectorAll('.role-card');
             const roleInput = document.getElementById('roleInput');
